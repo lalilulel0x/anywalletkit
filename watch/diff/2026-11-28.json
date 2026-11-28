@@ -1,0 +1,458 @@
+{
+ "date": "2026-11-28",
+ "modules": 32,
+ "sources": 1028,
+ "changes": [
+  {
+   "module": "@anywalletkit/protocol-lending-morpho-evm",
+   "id": "sdks",
+   "label": "Morpho SDKs releases",
+   "type": "github-releases",
+   "what": "@morpho-org/morpho-ts-v4.5.1 → @morpho-org/morpho-sdk-v10.4.0 (2026-11-27)",
+   "link": "https://github.com/morpho-org/sdks/releases/tag/%40morpho-org/morpho-sdk-v10.4.0",
+   "before": {
+    "tag": "@morpho-org/morpho-ts-v4.5.1",
+    "name": "@morpho-org/morpho-ts-v4.5.1",
+    "at": "2026-11-26",
+    "url": "https://github.com/morpho-org/sdks/releases/tag/%40morpho-org/morpho-ts-v4.5.1",
+    "prerelease": false
+   },
+   "after": {
+    "tag": "@morpho-org/morpho-sdk-v10.4.0",
+    "name": "@morpho-org/morpho-sdk-v10.4.0",
+    "at": "2026-11-27",
+    "url": "https://github.com/morpho-org/sdks/releases/tag/%40morpho-org/morpho-sdk-v10.4.0",
+    "prerelease": false
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-omniston",
+   "id": "docs-omniston",
+   "label": "STON.fi docs · Omniston",
+   "type": "http-text",
+   "what": "page text changed (3327 → 3327 chars)",
+   "link": "https://docs.ston.fi/docs/developer-section/omniston",
+   "before": {
+    "hash": "752a14982cc85836",
+    "chars": 3327
+   },
+   "after": {
+    "hash": "ba4d8c349cd37e2f",
+    "chars": 3327
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-polygon",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Polygon",
+   "type": "evm-initialize",
+   "what": "0x3c499c…/0x698588… 490/5 0xf8e8193c… is no longer live",
+   "link": null,
+   "before": {
+    "lastBlock": 98061337,
+    "readAt": 98061337,
+    "calls": 10,
+    "listed": 100,
+    "seen": {
+     "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325": {
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f": 1
+    },
+    "pending": [
+     {
+      "id": "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325",
+      "label": "0x3c499c…/0x698588… 490/5",
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": true
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 98116244,
+    "readAt": 98116244,
+    "calls": 6,
+    "listed": 100,
+    "seen": {
+     "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325": {
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f": 2
+    },
+    "pending": [
+     {
+      "id": "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325",
+      "label": "0x3c499c…/0x698588… 490/5",
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-elysium",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Elysium",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x000000…/0xe45a35… 75/1 0xa9b7fbc6… at block 12106092 (not live yet)",
+   "link": null,
+   "before": {
+    "lastBlock": 11684734,
+    "readAt": 11684734,
+    "calls": 1,
+    "listed": 11,
+    "seen": {},
+    "deadRuns": {},
+    "pending": [],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 12243622,
+    "readAt": 12243622,
+    "calls": 1,
+    "listed": 11,
+    "seen": {
+     "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 75,
+      "tickSpacing": 1,
+      "block": 12106092,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xba864252c1cf2b288c70dd20b1c2dc70e1bfa5eeb543e5e19a330240bb9852ed": 1
+    },
+    "pending": [
+     {
+      "id": "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530",
+      "label": "0x000000…/0xe45a35… 75/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 75,
+      "tickSpacing": 1,
+      "block": 12106092,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-bnb-chain",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · BNB Chain",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x55d398…/0x8d0d00… 75500/755 0x7f7afb7a… at block 136191601 — live: rebuild the list + release; new hookless pool 0x55d398…/0x8d0d00… 30000/300 0x904d5603… at block 136188099 — live: rebuild the list + release; new hookless pool 0x55d398…/0x8d0d00… 200/2 0xbfa4e6c5… at block 136186675 (not live yet)",
+   "link": null,
+   "before": {
+    "lastBlock": 136071927,
+    "readAt": 136071927,
+    "calls": 31,
+    "listed": 75,
+    "seen": {},
+    "deadRuns": {},
+    "pending": [],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 136254883,
+    "readAt": 136254883,
+    "calls": 19,
+    "listed": 75,
+    "seen": {
+     "0xbfa4e6c5a9914c9687b0a3e70f7444dcba8835db1b7134acd6acf35146f10e9b": {
+      "currency0": "0x55d398326f99059ff775485246999027b3197955",
+      "currency1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "fee": 200,
+      "tickSpacing": 2,
+      "block": 136186675,
+      "live": false
+     },
+     "0x904d56032a7792e6b99981f8b8fe67fbf0b6e0c89742190ac16a9486fb16cea7": {
+      "currency0": "0x55d398326f99059ff775485246999027b3197955",
+      "currency1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "fee": 30000,
+      "tickSpacing": 300,
+      "block": 136188099,
+      "live": true
+     },
+     "0x7f7afb7aa7338cbf5608d6b4e63b6ba6d5ee87e16111c7d56b760912c640fb89": {
+      "currency0": "0x55d398326f99059ff775485246999027b3197955",
+      "currency1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "fee": 75500,
+      "tickSpacing": 755,
+      "block": 136191601,
+      "live": true
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0x7f7afb7aa7338cbf5608d6b4e63b6ba6d5ee87e16111c7d56b760912c640fb89",
+      "label": "0x55d398…/0x8d0d00… 75500/755",
+      "currency0": "0x55d398326f99059ff775485246999027b3197955",
+      "currency1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "fee": 75500,
+      "tickSpacing": 755,
+      "block": 136191601,
+      "live": true
+     },
+     {
+      "id": "0x904d56032a7792e6b99981f8b8fe67fbf0b6e0c89742190ac16a9486fb16cea7",
+      "label": "0x55d398…/0x8d0d00… 30000/300",
+      "currency0": "0x55d398326f99059ff775485246999027b3197955",
+      "currency1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "fee": 30000,
+      "tickSpacing": 300,
+      "block": 136188099,
+      "live": true
+     },
+     {
+      "id": "0xbfa4e6c5a9914c9687b0a3e70f7444dcba8835db1b7134acd6acf35146f10e9b",
+      "label": "0x55d398…/0x8d0d00… 200/2",
+      "currency0": "0x55d398326f99059ff775485246999027b3197955",
+      "currency1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "fee": 200,
+      "tickSpacing": 2,
+      "block": 136186675,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-base",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Base",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x000000…/0xcbb7c0… 400/4 0x24a06a87… at block 63291122 — live: rebuild the list + release; new hookless pool 0x000000…/0x833589… 3000/15 0x97fe5d67… at block 63293394 (not live yet)",
+   "link": null,
+   "before": {
+    "lastBlock": 63035685,
+    "readAt": 63035685,
+    "calls": 68,
+    "listed": 126,
+    "seen": {
+     "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947",
+      "label": "0x000000…/0x833589… 85/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 63447493,
+    "readAt": 63447493,
+    "calls": 42,
+    "listed": 126,
+    "seen": {
+     "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     },
+     "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fee": 400,
+      "tickSpacing": 4,
+      "block": 63291122,
+      "live": true
+     },
+     "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 3000,
+      "tickSpacing": 15,
+      "block": 63293394,
+      "live": false
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3",
+      "label": "0x000000…/0xcbb7c0… 400/4",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fee": 400,
+      "tickSpacing": 4,
+      "block": 63291122,
+      "live": true
+     },
+     {
+      "id": "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947",
+      "label": "0x000000…/0x833589… 85/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     },
+     {
+      "id": "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92",
+      "label": "0x000000…/0x833589… 3000/15",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 3000,
+      "tickSpacing": 15,
+      "block": 63293394,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-robinhood-chain",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Robinhood Chain",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x000000…/0x5fc536… 1900/19 0x009bc733… at block 124508670 (not live yet)",
+   "link": null,
+   "before": {
+    "lastBlock": 124392223,
+    "readAt": 124392223,
+    "calls": 88,
+    "listed": 33,
+    "seen": {
+     "0xe3d07334a1ebfe9d6bd6260d505157e3b4e0397a4aeab444627143ffc092eef1": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 250,
+      "tickSpacing": 3,
+      "block": 124198230,
+      "live": false
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0xe3d07334a1ebfe9d6bd6260d505157e3b4e0397a4aeab444627143ffc092eef1",
+      "label": "0x000000…/0x5fc536… 250/3",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 250,
+      "tickSpacing": 3,
+      "block": 124198230,
+      "live": false
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 125115222,
+    "readAt": 125115222,
+    "calls": 73,
+    "listed": 33,
+    "seen": {
+     "0xe3d07334a1ebfe9d6bd6260d505157e3b4e0397a4aeab444627143ffc092eef1": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 250,
+      "tickSpacing": 3,
+      "block": 124198230,
+      "live": false
+     },
+     "0x009bc733c6d4f09153a3388028f1fd7d7e33e6ad0dba12aecd66a5f4d678e8ed": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 1900,
+      "tickSpacing": 19,
+      "block": 124508670,
+      "live": false
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0x009bc733c6d4f09153a3388028f1fd7d7e33e6ad0dba12aecd66a5f4d678e8ed",
+      "label": "0x000000…/0x5fc536… 1900/19",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 1900,
+      "tickSpacing": 19,
+      "block": 124508670,
+      "live": false
+     },
+     {
+      "id": "0xe3d07334a1ebfe9d6bd6260d505157e3b4e0397a4aeab444627143ffc092eef1",
+      "label": "0x000000…/0x5fc536… 250/3",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 250,
+      "tickSpacing": 3,
+      "block": 124198230,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  }
+ ],
+ "errors": [
+  {
+   "module": "@anywalletkit/protocol-lending-kamino-solana",
+   "id": "docs-api",
+   "label": "Kamino docs · developers API",
+   "error": "HTTP 403",
+   "stale": true
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-cow",
+   "id": "docs-order-book-api",
+   "label": "CoW docs · Order Book API",
+   "error": "page text too short (12 chars) — selector or JS-rendered page",
+   "stale": false
+  }
+ ],
+ "repointed": []
+}

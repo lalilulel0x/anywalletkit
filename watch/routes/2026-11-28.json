@@ -27,353 +27,346 @@
  ],
  "results": [
   {
-   "id": "cctp:eth-usdc>base-usdc",
-   "provider": "cctp",
-   "status": "quoting",
-   "ms": 210,
-   "note": "out 99.9890 USDC"
-  },
-  {
    "id": "wrap:base-eth>base-weth",
    "provider": "wrap",
    "status": "quoting",
-   "ms": 215,
+   "ms": 206,
    "note": "out 0.0500000 WETH"
-  },
-  {
-   "id": "cctp:base-usdc>arb-usdc",
-   "provider": "cctp",
-   "status": "quoting",
-   "ms": 48,
-   "note": "out 99.9857 USDC"
-  },
-  {
-   "id": "uni:base-usdc>base-eth",
-   "provider": "uniswap",
-   "status": "quoting",
-   "ms": 466,
-   "note": "out 0.0604314 ETH"
   },
   {
    "id": "relay:arb-usdc>base-usdc",
    "provider": "relay",
    "status": "quoting",
-   "ms": 474,
+   "ms": 313,
    "note": "out 99.9693 USDC"
+  },
+  {
+   "id": "uni:base-usdc>base-eth",
+   "provider": "uniswap",
+   "status": "quoting",
+   "ms": 360,
+   "note": "out 0.0608333 ETH"
+  },
+  {
+   "id": "cctp:eth-usdc>base-usdc",
+   "provider": "cctp",
+   "status": "quoting",
+   "ms": 365,
+   "note": "out 99.9890 USDC"
   },
   {
    "id": "curve:eth-usdc>eth-usdt",
    "provider": "curve",
    "status": "quoting",
-   "ms": 512,
-   "note": "out 100.077 USDT"
+   "ms": 398,
+   "note": "out 100.072 USDT"
   },
   {
    "id": "curve:eth-usdc>eth-crvusd",
    "provider": "curve",
    "status": "quoting",
-   "ms": 39,
-   "note": "out 100.276 crvUSD"
-  },
-  {
-   "id": "ni:eth-usdc>base-usdc",
-   "provider": "near_intents",
-   "status": "quoting",
-   "ms": 609,
-   "note": "out 99.9731 USDC"
-  },
-  {
-   "id": "curve:eth-eth>eth-steth",
-   "provider": "curve",
-   "status": "quoting",
-   "ms": 30,
-   "note": "out 0.0500074 stETH"
-  },
-  {
-   "id": "relay:arb-usdc>ely-hype",
-   "provider": "relay",
-   "status": "quoting",
-   "ms": 133,
-   "note": "out 1.56082 HYPE"
-  },
-  {
-   "id": "curve:eth-crvusd>eth-scrvusd",
-   "provider": "curve",
-   "status": "quoting",
-   "ms": 30,
-   "note": "out 89.5731 scrvUSD"
+   "ms": 51,
+   "note": "out 100.347 crvUSD"
   },
   {
    "id": "wrap:elysium-hype>whype",
    "provider": "wrap",
    "status": "quoting",
-   "ms": 427,
+   "ms": 255,
    "note": "out 1.00000 WHYPE"
   },
   {
-   "id": "relay:base-eth>arb-eth",
+   "id": "curve:eth-eth>eth-steth",
+   "provider": "curve",
+   "status": "quoting",
+   "ms": 47,
+   "note": "out 0.0500086 stETH"
+  },
+  {
+   "id": "relay:arb-usdc>ely-hype",
    "provider": "relay",
    "status": "quoting",
-   "ms": 65,
-   "note": "out 0.0499826 ETH"
+   "ms": 201,
+   "note": "out 1.59670 HYPE"
+  },
+  {
+   "id": "curve:eth-crvusd>eth-scrvusd",
+   "provider": "curve",
+   "status": "quoting",
+   "ms": 48,
+   "note": "out 89.5679 scrvUSD"
+  },
+  {
+   "id": "cctp:base-usdc>arb-usdc",
+   "provider": "cctp",
+   "status": "quoting",
+   "ms": 192,
+   "note": "out 99.9857 USDC"
   },
   {
    "id": "curve:arb-usdc>arb-usdt0",
    "provider": "curve",
    "status": "quoting",
-   "ms": 83,
-   "note": "out 100.073 USDT0"
+   "ms": 70,
+   "note": "out 100.066 USDT0"
+  },
+  {
+   "id": "ni:eth-usdc>base-usdc",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 682,
+   "note": "out 99.9684 USDC"
+  },
+  {
+   "id": "relay:base-eth>arb-eth",
+   "provider": "relay",
+   "status": "quoting",
+   "ms": 130,
+   "note": "out 0.0499825 ETH"
   },
   {
    "id": "curve:base-usdc>base-crvusd",
    "provider": "curve",
    "status": "quoting",
-   "ms": 43,
-   "note": "out 100.439 crvUSD"
+   "ms": 45,
+   "note": "out 100.453 crvUSD"
+  },
+  {
+   "id": "uni4:monad-mon>monad-ausd",
+   "provider": "uniswap_v4",
+   "status": "quoting",
+   "ms": 735,
+   "note": "out 0.954757 AUSD"
   },
   {
    "id": "relay:eth-usdt>base-usdc",
    "provider": "relay",
    "status": "quoting",
-   "ms": 121,
-   "note": "out 99.8697 USDC"
-  },
-  {
-   "id": "bal:eth-usdc>eth-eth",
-   "provider": "balancer",
-   "status": "quoting",
-   "ms": 822,
-   "note": "out 0.0603165 ETH"
+   "ms": 173,
+   "note": "out 99.8741 USDC"
   },
   {
    "id": "relay:linea-eth>base-eth",
    "provider": "relay",
    "status": "quoting",
-   "ms": 96,
+   "ms": 137,
    "note": "out 0.0499527 ETH"
   },
   {
    "id": "cow:eth-usdc>eth-weth",
    "provider": "cow",
    "status": "quoting",
-   "ms": 913,
-   "note": "out 0.0604402 WETH"
-  },
-  {
-   "id": "uni4:monad-mon>monad-ausd",
-   "provider": "uniswap_v4",
-   "status": "quoting",
-   "ms": 946,
-   "note": "out 0.976361 AUSD"
+   "ms": 1165,
+   "note": "out 0.0608406 WETH"
   },
   {
    "id": "cow:base-usdc>base-weth",
    "provider": "cow",
    "status": "no-route",
-   "ms": 35,
+   "ms": 11,
    "note": "cow: rate limited (HTTP 429)"
   },
   {
-   "id": "th:eth-usdt>avax",
-   "provider": "thorchain",
+   "id": "bal:eth-usdc>eth-eth",
+   "provider": "balancer",
    "status": "quoting",
-   "ms": 1003,
-   "note": "out 15.2446 AVAX"
-  },
-  {
-   "id": "ni:base-usdc>arb-usdc",
-   "provider": "near_intents",
-   "status": "quoting",
-   "ms": 441,
-   "note": "out 99.9765 USDC"
+   "ms": 1271,
+   "note": "out 0.0606548 ETH"
   },
   {
    "id": "lifi:eth-usdc>base-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1294,
+   "ms": 1419,
    "note": "out 99.7500 USDC"
   },
   {
-   "id": "th:tron-usdt>eth",
+   "id": "ni:base-usdc>arb-usdc",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 1061,
+   "note": "out 99.9769 USDC"
+  },
+  {
+   "id": "th:eth-usdt>avax",
    "provider": "thorchain",
    "status": "quoting",
-   "ms": 292,
-   "note": "out 0.0601488 ETH"
+   "ms": 1721,
+   "note": "out 15.4435 AVAX"
   },
   {
    "id": "ni:btc>base-usdc",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 446,
-   "note": "out 118.979 USDC"
+   "ms": 497,
+   "note": "out 118.139 USDC"
   },
   {
-   "id": "th:eth>btc",
+   "id": "th:tron-usdt>eth",
    "provider": "thorchain",
    "status": "quoting",
-   "ms": 251,
-   "note": "out 0.00275108 BTC"
+   "ms": 733,
+   "note": "out 0.0606050 ETH"
   },
   {
    "id": "ni:sol>base-usdc",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 427,
-   "note": "out 35.5059 USDC"
-  },
-  {
-   "id": "ni:tron-usdt>base-usdc",
-   "provider": "near_intents",
-   "status": "quoting",
-   "ms": 595,
-   "note": "out 149.716 USDC"
+   "ms": 637,
+   "note": "out 35.1205 USDC"
   },
   {
    "id": "lifi:base-eth>arb-eth",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1329,
+   "ms": 1525,
    "note": "out 0.0498719 ETH"
   },
   {
-   "id": "ni:base-usdc>plasma-usdt0",
-   "provider": "near_intents",
+   "id": "th:eth>btc",
+   "provider": "thorchain",
    "status": "quoting",
-   "ms": 477,
-   "note": "out 99.8597 USDT0"
+   "ms": 635,
+   "note": "out 0.00275303 BTC"
   },
   {
    "id": "om:ton-usdt>base-usdc",
    "provider": "omniston",
    "status": "quoting",
-   "ms": 3085,
-   "note": "out 19.9429 USDC"
+   "ms": 3133,
+   "note": "out 19.9441 USDC"
   },
   {
-   "id": "ni:base-usdc>ton-usdt",
+   "id": "ni:tron-usdt>base-usdc",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 719,
-   "note": "out 100.010 USDT"
+   "ms": 643,
+   "note": "out 149.709 USDC"
+  },
+  {
+   "id": "ni:base-usdc>plasma-usdt0",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 485,
+   "note": "out 99.8478 USDT0"
   },
   {
    "id": "lifi:polygon-usdc>base-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1128,
+   "ms": 1174,
    "note": "out 99.7500 USDC"
   },
   {
-   "id": "ni:gram>ton-usdt",
+   "id": "ni:base-usdc>ton-usdt",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 792,
-   "note": "out 19.4143 USDT"
+   "ms": 783,
+   "note": "out 99.9984 USDT"
   },
   {
    "id": "lifi:base-usdc>base-eth",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 778,
-   "note": "out 0.0603228 ETH"
+   "ms": 899,
+   "note": "out 0.0606875 ETH"
   },
   {
    "id": "cow:arb-usdc>arb-weth",
    "provider": "cow",
    "status": "quoting",
-   "ms": 3586,
-   "note": "out 0.0604211 WETH"
+   "ms": 4094,
+   "note": "out 0.0608254 WETH"
   },
   {
    "id": "cow:base-eth>base-usdc",
    "provider": "cow",
    "status": "no-route",
-   "ms": 8,
+   "ms": 29,
    "note": "cow: rate limited (HTTP 429)"
   },
   {
-   "id": "ni:ton-usdt>base-usdc",
+   "id": "ni:gram>ton-usdt",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 713,
-   "note": "out 99.8785 USDC"
-  },
-  {
-   "id": "ni:base-usdc>op-usdc",
-   "provider": "near_intents",
-   "status": "quoting",
-   "ms": 804,
-   "note": "out 99.9694 USDC"
+   "ms": 763,
+   "note": "out 19.1361 USDT"
   },
   {
    "id": "om:base-usdc>ton-usdt",
    "provider": "omniston",
    "status": "quoting",
    "ms": 3001,
-   "note": "out 19.9757 USDT"
+   "note": "out 19.9752 USDT"
+  },
+  {
+   "id": "ni:ton-usdt>base-usdc",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 772,
+   "note": "out 99.8949 USDC"
+  },
+  {
+   "id": "ni:base-usdc>op-usdc",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 836,
+   "note": "out 99.9693 USDC"
   },
   {
    "id": "ni:base-usdc>polygon-usdc",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 476,
+   "ms": 581,
    "note": "out 99.9698 USDC"
   },
   {
    "id": "ni:base-usdc>avax-usdc",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 430,
-   "note": "out 99.9668 USDC"
+   "ms": 473,
+   "note": "out 99.9669 USDC"
   },
   {
    "id": "ni:base-usdc>scroll-usdt",
    "provider": "near_intents",
    "status": "quoting",
-   "ms": 846,
-   "note": "out 99.8596 USDT"
-  },
-  {
-   "id": "ni:base-usdc>monad-usdc",
-   "provider": "near_intents",
-   "status": "quoting",
-   "ms": 790,
-   "note": "out 99.7695 USDC"
-  },
-  {
-   "id": "lifi:base-usdc>plasma-usdt0",
-   "provider": "lifi",
-   "status": "quoting",
-   "ms": 4314,
-   "note": "out 99.8208 USDT0"
-  },
-  {
-   "id": "ni:base-usdc>bsc-usdt",
-   "provider": "near_intents",
-   "status": "quoting",
-   "ms": 426,
-   "note": "out 1500.93 USDT"
+   "ms": 899,
+   "note": "out 99.8477 USDT"
   },
   {
    "id": "om:gram>ton-usdt",
    "provider": "omniston",
    "status": "quoting",
-   "ms": 3001,
-   "note": "out 19.5116 USDT"
+   "ms": 3003,
+   "note": "out 19.2863 USDT"
+  },
+  {
+   "id": "lifi:base-usdc>plasma-usdt0",
+   "provider": "lifi",
+   "status": "quoting",
+   "ms": 4958,
+   "note": "out 99.7772 USDT0"
+  },
+  {
+   "id": "ni:base-usdc>monad-usdc",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 933,
+   "note": "out 99.7695 USDC"
+  },
+  {
+   "id": "ni:base-usdc>bsc-usdt",
+   "provider": "near_intents",
+   "status": "quoting",
+   "ms": 475,
+   "note": "out 1500.89 USDT"
   },
   {
    "id": "lifi:base-usdc>op-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1155,
-   "note": "out 99.7500 USDC"
-  },
-  {
-   "id": "lifi:base-usdc>worldchain-usdc",
-   "provider": "lifi",
-   "status": "quoting",
-   "ms": 1010,
+   "ms": 1270,
    "note": "out 99.7500 USDC"
   },
   {
@@ -381,48 +374,55 @@
    "provider": "omniston",
    "status": "quoting",
    "ms": 3002,
-   "note": "out 49.9343 USDT"
+   "note": "out 49.9388 USDT"
+  },
+  {
+   "id": "lifi:base-usdc>worldchain-usdc",
+   "provider": "lifi",
+   "status": "quoting",
+   "ms": 1278,
+   "note": "out 99.7500 USDC"
   },
   {
    "id": "lifi:base-usdc>sei-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1113,
+   "ms": 1281,
    "note": "out 99.7500 USDC"
   },
   {
    "id": "lifi:base-usdc>ink-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1333,
+   "ms": 1268,
    "note": "out 99.7500 USDC"
   },
   {
    "id": "lifi:base-usdc>xlayer-usdt0",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 2225,
-   "note": "out 99.7819 USDT0"
+   "ms": 2205,
+   "note": "out 99.7709 USDT0"
   },
   {
    "id": "lifi:base-usdc>celo-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1270,
+   "ms": 1460,
    "note": "out 99.6145 USDC"
   },
   {
    "id": "lifi:base-usdc>gnosis-usdc",
    "provider": "lifi",
    "status": "quoting",
-   "ms": 1674,
-   "note": "out 99.7198 USDC"
+   "ms": 5132,
+   "note": "out 99.4595 USDC"
   },
   {
    "id": "lifi:base-usdc>elysium-usdce",
    "provider": "lifi",
    "status": "no-route",
-   "ms": 40,
+   "ms": 147,
    "note": "lifi: No available quotes for the requested transfer"
   }
  ]
