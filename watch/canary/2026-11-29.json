@@ -1,0 +1,461 @@
+{
+ "date": "2026-11-29",
+ "counts": {
+  "ok": 43,
+  "warn": 13,
+  "fail": 4
+ },
+ "transitions": [
+  {
+   "id": "cow:42161",
+   "module": "cow",
+   "from": "ok",
+   "to": "fail",
+   "note": "ok 42161 eth-flow: createOrder estimates on-chain and goes out with the account's own estimate — estimate 57737, ownGasEstimate true | ok 42161 eth-flow: no such order exists yet (nothing was sent); status and refund say so — uid 0xb6f78f041f03036c216eb25b… | FAIL 42161 status: a fulfilled order rea"
+  }
+ ],
+ "failing": [
+  {
+   "id": "curve:100",
+   "status": "fail",
+   "note": "FAIL 100 Gnosis: router 1.1.0 ng5 code 0x38dc1cc4… weth ok | preflight pool check 2/2 | pools 2 | ok Curve.fi wxDAI/USDC/USDT [Curve.fi wxDAI/USDC/USDT] in 1000000000000000000 → out 999962, min 989962, simulated 999963, impact 0 bps | FAIL simulate USDCe/EURe: execution reverted: !balance | blockNum"
+  },
+  {
+   "id": "cow:42161",
+   "status": "fail",
+   "note": "ok 42161 eth-flow: createOrder estimates on-chain and goes out with the account's own estimate — estimate 57737, ownGasEstimate true | ok 42161 eth-flow: no such order exists yet (nothing was sent); status and refund say so — uid 0xb6f78f041f03036c216eb25b… | FAIL 42161 status: a fulfilled order rea"
+  },
+  {
+   "id": "cow:1",
+   "status": "fail",
+   "note": "ok 1 native buy: USDC → native coin dry quote — 25000000 → 15058308865289292 (min 14983017320962846), verified=true | FAIL 1 eth-flow: native → USDC quote — cow: rate limited (HTTP 429) | ok 1 status: a real fulfilled order reads as completed with its settlement hash; nothing to cancel — uid 0xda23a"
+  },
+  {
+   "id": "cow:8453",
+   "status": "fail",
+   "note": "ok 8453 native buy: USDC → native coin dry quote — 25000000 → 15054855834030321 (min 14979581554860170), verified=true | FAIL 8453 eth-flow: native → USDC quote — cow: rate limited (HTTP 429) | ok 8453 status: a real fulfilled order reads as completed with its settlement hash; nothing to cancel — ui"
+  }
+ ],
+ "results": [
+  {
+   "id": "ssv",
+   "module": "ssv",
+   "status": "ok",
+   "ms": 1468,
+   "note": ""
+  },
+  {
+   "id": "jito",
+   "module": "spl-stake-pool",
+   "status": "ok",
+   "ms": 1947,
+   "note": ""
+  },
+  {
+   "id": "lido",
+   "module": "lido",
+   "status": "ok",
+   "ms": 2651,
+   "note": ""
+  },
+  {
+   "id": "tonstakers",
+   "module": "tonstakers",
+   "status": "ok",
+   "ms": 3144,
+   "note": ""
+  },
+  {
+   "id": "native-stake",
+   "module": "native-stake",
+   "status": "ok",
+   "ms": 2410,
+   "note": ""
+  },
+  {
+   "id": "mellow:lido-earn-eth",
+   "module": "mellow",
+   "status": "ok",
+   "ms": 2736,
+   "note": ""
+  },
+  {
+   "id": "mellow:lido-earn-usd",
+   "module": "mellow",
+   "status": "ok",
+   "ms": 2098,
+   "note": ""
+  },
+  {
+   "id": "aave:1:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 2425,
+   "note": ""
+  },
+  {
+   "id": "aave:1:lido",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1088,
+   "note": ""
+  },
+  {
+   "id": "aave:1:etherfi",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1030,
+   "note": "quoteSupply → AaveError weETH: supply cap reached (0 base units left)."
+  },
+  {
+   "id": "aave:10:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 957,
+   "note": "quoteSupply → AaveError DAI: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:56:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 893,
+   "note": "quoteSupply → AaveError Cake: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:100:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1066,
+   "note": "quoteSupply → AaveError WETH: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:137:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1062,
+   "note": ""
+  },
+  {
+   "id": "aave:146:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1327,
+   "note": "quoteSupply → AaveError WETH: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:324:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1245,
+   "note": "quoteSupply → AaveError USDC: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:1088:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1415,
+   "note": "quoteSupply → AaveError m.DAI: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:1868:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 964,
+   "note": "quoteSupply → AaveError WETH: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "aave:5000:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1337,
+   "note": ""
+  },
+  {
+   "id": "aave:8453:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 986,
+   "note": ""
+  },
+  {
+   "id": "aave:9745:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1180,
+   "note": ""
+  },
+  {
+   "id": "aave:42161:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 980,
+   "note": "quoteSupply → AaveError DAI: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "native-monad",
+   "module": "native-monad",
+   "status": "ok",
+   "ms": 26193,
+   "note": ""
+  },
+  {
+   "id": "aave:42220:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1939,
+   "note": ""
+  },
+  {
+   "id": "aave:43114:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1425,
+   "note": "quoteSupply → AaveError DAI.e: supply cap reached (0 base units left)."
+  },
+  {
+   "id": "aave:57073:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1158,
+   "note": ""
+  },
+  {
+   "id": "aave:59144:core",
+   "module": "aave",
+   "status": "ok",
+   "ms": 1223,
+   "note": ""
+  },
+  {
+   "id": "aave:534352:core",
+   "module": "aave",
+   "status": "warn",
+   "ms": 1154,
+   "note": "quoteSupply → AaveError WETH: the reserve is frozen (withdraw and repay only)."
+  },
+  {
+   "id": "morpho:8453",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 2390,
+   "note": ""
+  },
+  {
+   "id": "morpho:1",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 4012,
+   "note": ""
+  },
+  {
+   "id": "morpho:42161",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 2778,
+   "note": ""
+  },
+  {
+   "id": "morpho:10",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 2894,
+   "note": ""
+  },
+  {
+   "id": "morpho:137",
+   "module": "morpho",
+   "status": "warn",
+   "ms": 3419,
+   "note": " quoteSupply → MorphoError Compound USDC: deposits are closed right now (caps reached or the receiver is gated)."
+  },
+  {
+   "id": "morpho:130",
+   "module": "morpho",
+   "status": "warn",
+   "ms": 3296,
+   "note": " quoteSupply → MorphoError Gauntlet WETH: deposits are closed right now (caps reached or the receiver is gated)."
+  },
+  {
+   "id": "morpho:999",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 3002,
+   "note": ""
+  },
+  {
+   "id": "morpho:747474",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 2944,
+   "note": ""
+  },
+  {
+   "id": "morpho:143",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 2980,
+   "note": ""
+  },
+  {
+   "id": "approvals:1",
+   "module": "approvals",
+   "status": "ok",
+   "ms": 1642,
+   "note": ""
+  },
+  {
+   "id": "morpho:4663",
+   "module": "morpho",
+   "status": "ok",
+   "ms": 3351,
+   "note": ""
+  },
+  {
+   "id": "approvals:8453",
+   "module": "approvals",
+   "status": "ok",
+   "ms": 1005,
+   "note": ""
+  },
+  {
+   "id": "approvals:42161",
+   "module": "approvals",
+   "status": "ok",
+   "ms": 983,
+   "note": ""
+  },
+  {
+   "id": "kamino",
+   "module": "kamino",
+   "status": "ok",
+   "ms": 6107,
+   "note": ""
+  },
+  {
+   "id": "curve:10",
+   "module": "curve",
+   "status": "ok",
+   "ms": 1865,
+   "note": ""
+  },
+  {
+   "id": "curve:1",
+   "module": "curve",
+   "status": "ok",
+   "ms": 12082,
+   "note": ""
+  },
+  {
+   "id": "curve:143",
+   "module": "curve",
+   "status": "ok",
+   "ms": 5794,
+   "note": ""
+  },
+  {
+   "id": "curve:196",
+   "module": "curve",
+   "status": "ok",
+   "ms": 3502,
+   "note": ""
+  },
+  {
+   "id": "curve:8453",
+   "module": "curve",
+   "status": "ok",
+   "ms": 5274,
+   "note": ""
+  },
+  {
+   "id": "curve:9745",
+   "module": "curve",
+   "status": "ok",
+   "ms": 3469,
+   "note": ""
+  },
+  {
+   "id": "curve:100",
+   "module": "curve",
+   "status": "fail",
+   "ms": 2656,
+   "note": "FAIL 100 Gnosis: router 1.1.0 ng5 code 0x38dc1cc4… weth ok | preflight pool check 2/2 | pools 2 | ok Curve.fi wxDAI/USDC/USDT [Curve.fi wxDAI/USDC/USDT] in 1000000000000000000 → out 999962, min 989962, simulated 999963, impact 0 bps | FAIL simulate USDCe/EURe: execution reverted: !balance | blockNum"
+  },
+  {
+   "id": "native-near",
+   "module": "native-near",
+   "status": "ok",
+   "ms": 78734,
+   "note": ""
+  },
+  {
+   "id": "scrvusd",
+   "module": "scrvusd",
+   "status": "ok",
+   "ms": 2616,
+   "note": ""
+  },
+  {
+   "id": "zeroex",
+   "module": "zeroex",
+   "status": "ok",
+   "ms": 1395,
+   "note": ""
+  },
+  {
+   "id": "relay",
+   "module": "relay",
+   "status": "ok",
+   "ms": 9738,
+   "note": ""
+  },
+  {
+   "id": "liquid-near",
+   "module": "liquid-near",
+   "status": "ok",
+   "ms": 95051,
+   "note": ""
+  },
+  {
+   "id": "curve:42161",
+   "module": "curve",
+   "status": "ok",
+   "ms": 21261,
+   "note": ""
+  },
+  {
+   "id": "across",
+   "module": "across",
+   "status": "ok",
+   "ms": 15809,
+   "note": ""
+  },
+  {
+   "id": "cow:42161",
+   "module": "cow",
+   "status": "fail",
+   "ms": 16642,
+   "note": "ok 42161 eth-flow: createOrder estimates on-chain and goes out with the account's own estimate — estimate 57737, ownGasEstimate true | ok 42161 eth-flow: no such order exists yet (nothing was sent); status and refund say so — uid 0xb6f78f041f03036c216eb25b… | FAIL 42161 status: a fulfilled order rea"
+  },
+  {
+   "id": "kyberswap",
+   "module": "kyberswap",
+   "status": "ok",
+   "ms": 59176,
+   "note": ""
+  },
+  {
+   "id": "cow:1",
+   "module": "cow",
+   "status": "fail",
+   "ms": 7450,
+   "note": "ok 1 native buy: USDC → native coin dry quote — 25000000 → 15058308865289292 (min 14983017320962846), verified=true | FAIL 1 eth-flow: native → USDC quote — cow: rate limited (HTTP 429) | ok 1 status: a real fulfilled order reads as completed with its settlement hash; nothing to cancel — uid 0xda23a"
+  },
+  {
+   "id": "cow:8453",
+   "module": "cow",
+   "status": "fail",
+   "ms": 6964,
+   "note": "ok 8453 native buy: USDC → native coin dry quote — 25000000 → 15054855834030321 (min 14979581554860170), verified=true | FAIL 8453 eth-flow: native → USDC quote — cow: rate limited (HTTP 429) | ok 8453 status: a real fulfilled order reads as completed with its settlement hash; nothing to cancel — ui"
+  }
+ ]
+}

@@ -64,7 +64,7 @@
      "eNLm5e5KVDX2vEcCkt75PpZ2GMfXcZES3QrFshgpVzp"
     ]
    },
-   "seenAt": "2026-11-28T15:30:49.943Z",
+   "seenAt": "2026-11-29T15:32:20.486Z",
    "changedAt": "2026-11-13T14:33:26.855Z"
   },
   "vaults": {
@@ -279,7 +279,7 @@
      "qoCFKVrNfFCJKxEaLBbXrWNpeMT2xyfUEjFqMyddheA"
     ]
    },
-   "seenAt": "2026-11-28T15:30:51.224Z",
+   "seenAt": "2026-11-29T15:32:20.959Z",
    "changedAt": "2026-11-23T18:03:22.971Z"
   },
   "farms-program": {
@@ -293,7 +293,7 @@
     "slot": 444035168,
     "authority": "CivjSDKgTpmkRNL4zYcmv9D9QqPJg6yTxBVxMGcXvMuY"
    },
-   "seenAt": "2026-11-28T15:30:50.058Z",
+   "seenAt": "2026-11-29T15:32:20.257Z",
    "changedAt": "2026-10-14T15:11:05.541Z"
   },
   "klend-program": {
@@ -307,7 +307,7 @@
     "slot": 472935074,
     "authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW"
    },
-   "seenAt": "2026-11-28T15:30:50.138Z",
+   "seenAt": "2026-11-29T15:32:20.324Z",
    "changedAt": "2026-11-23T18:03:22.958Z"
   },
   "docs-api": {
@@ -323,7 +323,7 @@
    "seenAt": "2026-11-16T15:40:53.642Z",
    "changedAt": "2026-11-15T13:55:15.325Z",
    "error": "HTTP 403",
-   "errorAt": "2026-11-28T15:30:50.660Z"
+   "errorAt": "2026-11-29T15:32:20.574Z"
   },
   "kvault-program": {
    "type": "solana-program",
@@ -336,7 +336,7 @@
     "slot": 461660004,
     "authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW"
    },
-   "seenAt": "2026-11-28T15:30:50.089Z",
+   "seenAt": "2026-11-29T15:32:20.218Z",
    "changedAt": "2026-11-04T09:35:50.921Z"
   },
   "klend": {
@@ -352,7 +352,7 @@
     "url": "https://github.com/Kamino-Finance/klend/releases/tag/release/v1.28.0",
     "prerelease": false
    },
-   "seenAt": "2026-11-28T15:30:50.005Z",
+   "seenAt": "2026-11-29T15:32:20.007Z",
    "changedAt": "2026-11-07T12:58:01.345Z"
   },
   "klend-sdk": {
@@ -367,7 +367,7 @@
     "url": "https://github.com/Kamino-Finance/klend-sdk/commit/6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
     "note": "default branch: Update klend-sdk"
    },
-   "seenAt": "2026-11-28T15:30:50.552Z",
+   "seenAt": "2026-11-29T15:32:20.582Z",
    "changedAt": "2026-10-20T10:24:16.203Z"
   }
  }

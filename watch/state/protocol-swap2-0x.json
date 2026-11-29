@@ -14,7 +14,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.167Z",
+   "seenAt": "2026-11-29T15:32:30.560Z",
    "changedAt": "2026-11-15T13:55:22.106Z"
   },
   "settler-in-force-ethereum": {
@@ -33,7 +33,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0xd2666ef1f105e504034cf87af517a121c59f46f4"
    },
-   "seenAt": "2026-11-28T15:30:58.168Z",
+   "seenAt": "2026-11-29T15:32:30.560Z",
    "changedAt": "2026-11-25T17:11:38.411Z"
   },
   "permit2-ethereum": {
@@ -47,7 +47,7 @@
     "codeHash": "6edcbff6f4da0cef",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.191Z",
+   "seenAt": "2026-11-29T15:32:30.606Z",
    "changedAt": "2026-11-15T13:55:22.119Z"
   },
   "wrapped-native-ethereum": {
@@ -61,7 +61,7 @@
     "codeHash": "a9817472fdcc178e",
     "bytes": 3124
    },
-   "seenAt": "2026-11-28T15:30:58.210Z",
+   "seenAt": "2026-11-29T15:32:30.643Z",
    "changedAt": "2026-11-15T13:55:22.122Z"
   },
   "registry-ethereum": {
@@ -78,7 +78,7 @@
     "beacon": null,
     "implCodeHash": "7a2d7f0df27be468"
    },
-   "seenAt": "2026-11-28T15:30:58.194Z",
+   "seenAt": "2026-11-29T15:32:30.609Z",
    "changedAt": "2026-11-15T13:55:22.123Z"
   },
   "registry-owner-optimism": {
@@ -94,7 +94,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.228Z",
+   "seenAt": "2026-11-29T15:32:30.741Z",
    "changedAt": "2026-11-15T13:55:22.176Z"
   },
   "settler-in-force-optimism": {
@@ -113,7 +113,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0x3e41fb68700e84f66fb4ee65367e45736cafc239"
    },
-   "seenAt": "2026-11-28T15:30:58.240Z",
+   "seenAt": "2026-11-29T15:32:30.762Z",
    "changedAt": "2026-11-25T17:11:38.500Z"
   },
   "registry-optimism": {
@@ -130,7 +130,7 @@
     "beacon": null,
     "implCodeHash": "59fef4c65905814f"
    },
-   "seenAt": "2026-11-28T15:30:58.238Z",
+   "seenAt": "2026-11-29T15:32:30.778Z",
    "changedAt": "2026-11-15T13:55:22.184Z"
   },
   "permit2-optimism": {
@@ -144,7 +144,7 @@
     "codeHash": "977d1ac2e903b062",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.252Z",
+   "seenAt": "2026-11-29T15:32:30.849Z",
    "changedAt": "2026-11-15T13:55:22.190Z"
   },
   "wrapped-native-optimism": {
@@ -158,7 +158,7 @@
     "codeHash": "0f05518544674703",
     "bytes": 2041
    },
-   "seenAt": "2026-11-28T15:30:58.250Z",
+   "seenAt": "2026-11-29T15:32:30.848Z",
    "changedAt": "2026-11-15T13:55:22.194Z"
   },
   "registry-owner-bsc": {
@@ -174,7 +174,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.297Z",
+   "seenAt": "2026-11-29T15:32:30.905Z",
    "changedAt": "2026-11-15T13:55:22.241Z"
   },
   "settler-taker-submitted": {
@@ -188,7 +188,7 @@
     "sha": "f6d69c751a",
     "url": "https://github.com/0xProject/0x-settler/blob/master/src/Settler.sol"
    },
-   "seenAt": "2026-11-28T15:30:58.321Z",
+   "seenAt": "2026-11-29T15:32:30.726Z",
    "changedAt": "2026-11-25T17:11:38.560Z"
   },
   "settler-in-force-bsc": {
@@ -207,7 +207,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0x3e62e6b1d3f22408f24f052b5451cdaee061badc"
    },
-   "seenAt": "2026-11-28T15:30:58.292Z",
+   "seenAt": "2026-11-29T15:32:30.909Z",
    "changedAt": "2026-11-25T17:11:38.572Z"
   },
   "settler-deployer": {
@@ -221,7 +221,7 @@
     "sha": "cf5a23363a",
     "url": "https://github.com/0xProject/0x-settler/blob/master/src/deployer/Deployer.sol"
    },
-   "seenAt": "2026-11-28T15:30:58.350Z",
+   "seenAt": "2026-11-29T15:32:30.704Z",
    "changedAt": "2026-11-15T13:55:22.250Z"
   },
   "registry-bsc": {
@@ -238,7 +238,7 @@
     "beacon": null,
     "implCodeHash": "2ffbceb58e62bbcd"
    },
-   "seenAt": "2026-11-28T15:30:58.300Z",
+   "seenAt": "2026-11-29T15:32:30.941Z",
    "changedAt": "2026-11-15T13:55:22.253Z"
   },
   "settler-actions": {
@@ -252,7 +252,7 @@
     "sha": "1a90cd8ac3",
     "url": "https://github.com/0xProject/0x-settler/blob/master/src/ISettlerActions.sol"
    },
-   "seenAt": "2026-11-28T15:30:58.298Z",
+   "seenAt": "2026-11-29T15:32:30.707Z",
    "changedAt": "2026-11-25T17:11:38.559Z"
   },
   "permit2-bsc": {
@@ -266,7 +266,7 @@
     "codeHash": "898031e75fd78eae",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.308Z",
+   "seenAt": "2026-11-29T15:32:30.998Z",
    "changedAt": "2026-11-15T13:55:22.256Z"
   },
   "wrapped-native-bsc": {
@@ -280,7 +280,7 @@
     "codeHash": "fa2cc55695081e99",
     "bytes": 3124
    },
-   "seenAt": "2026-11-28T15:30:58.306Z",
+   "seenAt": "2026-11-29T15:32:30.983Z",
    "changedAt": "2026-11-15T13:55:22.257Z"
   },
   "registry-polygon": {
@@ -297,7 +297,7 @@
     "beacon": null,
     "implCodeHash": "3fa1ea557f55ca94"
    },
-   "seenAt": "2026-11-28T15:30:58.348Z",
+   "seenAt": "2026-11-29T15:32:31.090Z",
    "changedAt": "2026-11-15T13:55:22.329Z"
   },
   "registry-owner-polygon": {
@@ -313,7 +313,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.339Z",
+   "seenAt": "2026-11-29T15:32:31.046Z",
    "changedAt": "2026-11-15T13:55:22.331Z"
   },
   "permit2-polygon": {
@@ -327,7 +327,7 @@
     "codeHash": "9d00ae84c1e424cd",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.354Z",
+   "seenAt": "2026-11-29T15:32:31.107Z",
    "changedAt": "2026-11-15T13:55:22.342Z"
   },
   "wrapped-native-polygon": {
@@ -341,7 +341,7 @@
     "codeHash": "4215c84e1e3cdd4e",
     "bytes": 3000
    },
-   "seenAt": "2026-11-28T15:30:58.351Z",
+   "seenAt": "2026-11-29T15:32:31.135Z",
    "changedAt": "2026-11-15T13:55:22.345Z"
   },
   "settler-in-force-base": {
@@ -360,7 +360,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
    },
-   "seenAt": "2026-11-28T15:30:58.422Z",
+   "seenAt": "2026-11-29T15:32:31.381Z",
    "changedAt": "2026-11-25T17:11:38.679Z"
   },
   "registry-owner-base": {
@@ -376,7 +376,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.425Z",
+   "seenAt": "2026-11-29T15:32:31.378Z",
    "changedAt": "2026-11-15T13:55:22.370Z"
   },
   "registry-base": {
@@ -393,7 +393,7 @@
     "beacon": null,
     "implCodeHash": "7b826f15b41aa458"
    },
-   "seenAt": "2026-11-28T15:30:58.427Z",
+   "seenAt": "2026-11-29T15:32:31.401Z",
    "changedAt": "2026-11-15T13:55:22.383Z"
   },
   "permit2-base": {
@@ -407,7 +407,7 @@
     "codeHash": "597df4c55f25c8ef",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.439Z",
+   "seenAt": "2026-11-29T15:32:31.385Z",
    "changedAt": "2026-11-15T13:55:22.388Z"
   },
   "wrapped-native-base": {
@@ -421,7 +421,7 @@
     "codeHash": "955cbb26fe57de04",
     "bytes": 2041
    },
-   "seenAt": "2026-11-28T15:30:58.449Z",
+   "seenAt": "2026-11-29T15:32:31.405Z",
    "changedAt": "2026-11-15T13:55:22.397Z"
   },
   "settler-in-force-polygon": {
@@ -440,7 +440,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0x43570b7d5ba5a452ef0fd9c232f5ad13ec656404"
    },
-   "seenAt": "2026-11-28T15:30:58.344Z",
+   "seenAt": "2026-11-29T15:32:31.061Z",
    "changedAt": "2026-11-25T17:11:38.690Z"
   },
   "registry-arbitrum": {
@@ -457,7 +457,7 @@
     "beacon": null,
     "implCodeHash": "3fa1ea557f55ca94"
    },
-   "seenAt": "2026-11-28T15:30:58.469Z",
+   "seenAt": "2026-11-29T15:32:31.567Z",
    "changedAt": "2026-11-15T13:55:22.436Z"
   },
   "settler-in-force-arbitrum": {
@@ -476,7 +476,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0x2a5db34853e857b488e9bac92f01a42370d685e6"
    },
-   "seenAt": "2026-11-28T15:30:58.463Z",
+   "seenAt": "2026-11-29T15:32:31.518Z",
    "changedAt": "2026-11-25T17:11:38.733Z"
   },
   "registry-owner-arbitrum": {
@@ -492,7 +492,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.459Z",
+   "seenAt": "2026-11-29T15:32:31.512Z",
    "changedAt": "2026-11-15T13:55:22.442Z"
   },
   "wrapped-native-arbitrum": {
@@ -506,7 +506,7 @@
     "codeHash": "d058f7f80f1da876",
     "bytes": 2092
    },
-   "seenAt": "2026-11-28T15:30:58.465Z",
+   "seenAt": "2026-11-29T15:32:31.550Z",
    "changedAt": "2026-11-15T13:55:22.466Z"
   },
   "permit2-arbitrum": {
@@ -520,7 +520,7 @@
     "codeHash": "6f7371c60f58dcfa",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.468Z",
+   "seenAt": "2026-11-29T15:32:31.568Z",
    "changedAt": "2026-11-15T13:55:22.466Z"
   },
   "permit2-avalanche": {
@@ -534,7 +534,7 @@
     "codeHash": "0272097335f2fcd9",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.957Z",
+   "seenAt": "2026-11-29T15:32:31.716Z",
    "changedAt": "2026-11-15T13:55:22.480Z"
   },
   "settler-in-force-avalanche": {
@@ -553,7 +553,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0x178055c9f4fc60bbdbfc7e6bd6d83474a5089187"
    },
-   "seenAt": "2026-11-28T15:30:59.322Z",
+   "seenAt": "2026-11-29T15:32:31.634Z",
    "changedAt": "2026-11-25T17:11:38.805Z"
   },
   "registry-owner-avalanche": {
@@ -569,7 +569,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:59.321Z",
+   "seenAt": "2026-11-29T15:32:31.644Z",
    "changedAt": "2026-11-15T13:55:22.486Z"
   },
   "wrapped-native-avalanche": {
@@ -583,7 +583,7 @@
     "codeHash": "561ff04aed88349c",
     "bytes": 3249
    },
-   "seenAt": "2026-11-28T15:30:58.581Z",
+   "seenAt": "2026-11-29T15:32:31.684Z",
    "changedAt": "2026-11-15T13:55:22.504Z"
   },
   "registry-avalanche": {
@@ -600,7 +600,7 @@
     "beacon": null,
     "implCodeHash": "2b6d30051461134d"
    },
-   "seenAt": "2026-11-28T15:30:59.115Z",
+   "seenAt": "2026-11-29T15:32:31.755Z",
    "changedAt": "2026-11-15T13:55:22.516Z"
   },
   "settler-previous-ethereum": {
@@ -619,7 +619,7 @@
     "call": "prev(uint128) [2]",
     "result": "0xaddc26a3854feabfd20d6bf658254088d83a425a"
    },
-   "seenAt": "2026-11-28T15:30:58.189Z",
+   "seenAt": "2026-11-29T15:32:30.601Z",
    "changedAt": "2026-11-27T16:38:15.437Z"
   },
   "settler-previous-optimism": {
@@ -638,7 +638,7 @@
     "call": "prev(uint128) [2]",
     "result": "0x11b9a527dfd522888a366c511a7bfd08c7d54df0"
    },
-   "seenAt": "2026-11-28T15:30:58.240Z",
+   "seenAt": "2026-11-29T15:32:30.846Z",
    "changedAt": "2026-11-27T16:38:15.600Z"
   },
   "settler-previous-bsc": {
@@ -657,7 +657,7 @@
     "call": "prev(uint128) [2]",
     "result": "0xd52e8e422a352ac1afdc2bd6ec533d41b20acb7b"
    },
-   "seenAt": "2026-11-28T15:30:58.303Z",
+   "seenAt": "2026-11-29T15:32:30.989Z",
    "changedAt": "2026-11-27T16:38:15.693Z"
   },
   "settler-previous-polygon": {
@@ -676,7 +676,7 @@
     "call": "prev(uint128) [2]",
     "result": "0x73dae2fdf839af5f6bc62890f65a4357937ccf04"
    },
-   "seenAt": "2026-11-28T15:30:58.340Z",
+   "seenAt": "2026-11-29T15:32:31.111Z",
    "changedAt": "2026-11-27T16:38:15.809Z"
   },
   "settler-previous-monad": {
@@ -695,7 +695,7 @@
     "call": "prev(uint128) [2]",
     "result": "0x031d28683ffc9936903a31670bc618b8bc9b65dd"
    },
-   "seenAt": "2026-11-28T15:30:58.384Z",
+   "seenAt": "2026-11-29T15:32:31.240Z",
    "changedAt": "2026-11-27T16:38:15.912Z"
   },
   "settler-in-force-monad": {
@@ -714,7 +714,7 @@
     "call": "ownerOf(uint256) [2]",
     "result": "0xf16d1df42e368e4dd873b1f92ed0670ff4c987eb"
    },
-   "seenAt": "2026-11-28T15:30:58.383Z",
+   "seenAt": "2026-11-29T15:32:31.235Z",
    "changedAt": "2026-11-27T16:38:15.919Z"
   },
   "registry-owner-monad": {
@@ -730,7 +730,7 @@
     "call": "owner()",
     "result": "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
    },
-   "seenAt": "2026-11-28T15:30:58.378Z",
+   "seenAt": "2026-11-29T15:32:31.213Z",
    "changedAt": "2026-11-27T16:38:15.924Z"
   },
   "wrapped-native-monad": {
@@ -744,7 +744,7 @@
     "codeHash": "b9c4d44e2f1bd82f",
     "bytes": 3249
    },
-   "seenAt": "2026-11-28T15:30:58.404Z",
+   "seenAt": "2026-11-29T15:32:31.286Z",
    "changedAt": "2026-11-27T16:38:15.944Z"
   },
   "permit2-monad": {
@@ -758,7 +758,7 @@
     "codeHash": "331eea57a7e644b2",
     "bytes": 9152
    },
-   "seenAt": "2026-11-28T15:30:58.398Z",
+   "seenAt": "2026-11-29T15:32:31.245Z",
    "changedAt": "2026-11-27T16:38:15.946Z"
   },
   "registry-monad": {
@@ -775,7 +775,7 @@
     "beacon": null,
     "implCodeHash": "a00badeeef7a0a03"
    },
-   "seenAt": "2026-11-28T15:30:58.411Z",
+   "seenAt": "2026-11-29T15:32:31.252Z",
    "changedAt": "2026-11-27T16:38:15.949Z"
   },
   "settler-previous-base": {
@@ -794,7 +794,7 @@
     "call": "prev(uint128) [2]",
     "result": "0x103502909141f7025a94b7b99a276dcd128e21a8"
    },
-   "seenAt": "2026-11-28T15:30:58.436Z",
+   "seenAt": "2026-11-29T15:32:31.388Z",
    "changedAt": "2026-11-27T16:38:16.098Z"
   },
   "settler-previous-arbitrum": {
@@ -813,7 +813,7 @@
     "call": "prev(uint128) [2]",
     "result": "0xf41429fc96ff446b8118359ba16854e07c393591"
    },
-   "seenAt": "2026-11-28T15:30:58.461Z",
+   "seenAt": "2026-11-29T15:32:31.520Z",
    "changedAt": "2026-11-27T16:38:16.198Z"
   },
   "settler-previous-avalanche": {
@@ -832,7 +832,7 @@
     "call": "prev(uint128) [2]",
     "result": "0x584a4e93f11331d318165b04099e53708b1fa915"
    },
-   "seenAt": "2026-11-28T15:30:58.928Z",
+   "seenAt": "2026-11-29T15:32:31.669Z",
    "changedAt": "2026-11-27T16:38:16.292Z"
   }
  }

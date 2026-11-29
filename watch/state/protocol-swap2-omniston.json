@@ -11,7 +11,7 @@
     "hash": "ba4d8c349cd37e2f",
     "chars": 3327
    },
-   "seenAt": "2026-11-28T15:31:09.127Z",
+   "seenAt": "2026-11-29T15:32:42.421Z",
    "changedAt": "2026-11-28T15:31:09.127Z"
   },
   "omniston-sdk": {
@@ -26,7 +26,7 @@
     "url": "https://github.com/ston-fi/omniston-sdk/commit/ae756abd35e2aafe4f6aa4a80e669d7ce84dcea5",
     "note": "default branch: release(sdk-react): v.0.8.13"
    },
-   "seenAt": "2026-11-28T15:31:09.457Z",
+   "seenAt": "2026-11-29T15:32:42.662Z",
    "changedAt": "2026-11-09T16:13:41.795Z"
   },
   "ton-escrow-minter-rev2-code": {
@@ -39,7 +39,7 @@
     "codeHash": "5b4ee4f1ae234a06",
     "state": "active"
    },
-   "seenAt": "2026-11-28T15:31:09.227Z",
+   "seenAt": "2026-11-29T15:32:42.295Z",
    "changedAt": "2026-11-13T14:33:41.085Z"
   },
   "ton-escrow-minter-rev2-data": {
@@ -52,7 +52,7 @@
    "meta": {
     "hash": "853978cb4754dcb9"
    },
-   "seenAt": "2026-11-28T15:31:08.958Z",
+   "seenAt": "2026-11-29T15:32:42.238Z",
    "changedAt": "2026-11-13T14:33:41.088Z"
   }
  }

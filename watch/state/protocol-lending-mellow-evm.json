@@ -15,7 +15,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-11-28T15:30:51.366Z",
+   "seenAt": "2026-11-29T15:32:21.202Z",
    "changedAt": "2026-10-14T15:10:30.832Z"
   },
   "vault-lido-earn-eth": {
@@ -32,7 +32,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-11-28T15:30:51.327Z",
+   "seenAt": "2026-11-29T15:32:21.058Z",
    "changedAt": "2026-10-14T15:10:30.850Z"
   },
   "vault-lido-conservative-earn-usd": {
@@ -49,7 +49,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-11-28T15:30:51.354Z",
+   "seenAt": "2026-11-29T15:32:21.191Z",
    "changedAt": "2026-10-14T15:10:30.853Z"
   },
   "vault-lido-earn-usd": {
@@ -66,7 +66,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-11-28T15:30:51.349Z",
+   "seenAt": "2026-11-29T15:32:21.157Z",
    "changedAt": "2026-10-14T15:10:30.853Z"
   },
   "vault-lido-strategy": {
@@ -83,7 +83,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-11-28T15:30:51.350Z",
+   "seenAt": "2026-11-29T15:32:21.168Z",
    "changedAt": "2026-10-14T15:10:30.854Z"
   },
   "registry-vaults": {
@@ -183,7 +183,7 @@
      "0xf785a3637Fb8DC057a2a23c925e83859Ef212c8d"
     ]
    },
-   "seenAt": "2026-11-28T15:30:51.560Z",
+   "seenAt": "2026-11-29T15:32:21.533Z",
    "changedAt": "2026-11-25T17:11:31.134Z"
   },
   "docs": {
@@ -196,7 +196,7 @@
     "hash": "bbb595e50a6c75a7",
     "chars": 1080
    },
-   "seenAt": "2026-11-28T15:30:51.425Z",
+   "seenAt": "2026-11-29T15:32:21.677Z",
    "changedAt": "2026-10-14T15:10:31.059Z"
   },
   "flexible-vaults": {
@@ -211,7 +211,7 @@
     "url": "https://github.com/mellow-finance/flexible-vaults/commit/359c7ed977a78c396a08aec7bf7381833253eedb",
     "note": "default branch: Merge pull request #148 from mellow-finance/deploy/musdep"
    },
-   "seenAt": "2026-11-28T15:30:51.906Z",
+   "seenAt": "2026-11-29T15:32:21.722Z",
    "changedAt": "2026-11-27T16:38:07.054Z"
   }
  }

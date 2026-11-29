@@ -1,0 +1,825 @@
+{
+ "date": "2026-11-29",
+ "modules": 32,
+ "sources": 1028,
+ "changes": [
+  {
+   "module": "@anywalletkit/protocol-lending-aave-evm",
+   "id": "address-book",
+   "label": "Aave address book releases",
+   "type": "github-releases",
+   "what": "v4.78.0 → v4.78.1 (2026-11-29)",
+   "link": "https://github.com/aave-dao/aave-address-book/releases/tag/v4.78.1",
+   "before": {
+    "tag": "v4.78.0",
+    "name": "v4.78.0",
+    "at": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-address-book/releases/tag/v4.78.0",
+    "prerelease": false
+   },
+   "after": {
+    "tag": "v4.78.1",
+    "name": "v4.78.1",
+    "at": "2026-11-29",
+    "url": "https://github.com/aave-dao/aave-address-book/releases/tag/v4.78.1",
+    "prerelease": false
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-ethereum",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Ethereum",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x56072c…/0xa0b869… 3000/1 0xd0c7f5ed… at block 26518710 (not live yet); listed pool 0x6c3ea9…/0xdAC17F… 2500/25 0x6dd38143… dead 3 runs in a row — removal candidate; listed pool 0x7Fc665…/0xDEf1CA… 30000/600 0xb16bd38e… dead 3 runs in a row — removal candidate; listed pool 0x1f9840…/0xD533a9… 30000/600 0xbe53a648… dead 3 runs in a row — removal candidate",
+   "link": null,
+   "before": {
+    "lastBlock": 26514623,
+    "readAt": 26514623,
+    "calls": 1,
+    "listed": 160,
+    "seen": {},
+    "deadRuns": {
+     "0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102": 2,
+     "0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611": 2,
+     "0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6": 2
+    },
+    "pending": [],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 26521813,
+    "readAt": 26521813,
+    "calls": 1,
+    "listed": 160,
+    "seen": {
+     "0xd0c7f5edfbe090273af9d9ada710400f2d4b587578d76b7560523920b9873555": {
+      "currency0": "0x56072c95faa701256059aa122697b133aded9279",
+      "currency1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "fee": 3000,
+      "tickSpacing": 1,
+      "block": 26518710,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102": 3,
+     "0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611": 3,
+     "0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6": 3
+    },
+    "pending": [
+     {
+      "id": "0xd0c7f5edfbe090273af9d9ada710400f2d4b587578d76b7560523920b9873555",
+      "label": "0x56072c…/0xa0b869… 3000/1",
+      "currency0": "0x56072c95faa701256059aa122697b133aded9279",
+      "currency1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "fee": 3000,
+      "tickSpacing": 1,
+      "block": 26518710,
+      "live": false
+     }
+    ],
+    "dead": [
+     {
+      "id": "0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611",
+      "label": "0x6c3ea9…/0xdAC17F… 2500/25",
+      "runs": 3
+     },
+     {
+      "id": "0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6",
+      "label": "0x7Fc665…/0xDEf1CA… 30000/600",
+      "runs": 3
+     },
+     {
+      "id": "0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102",
+      "label": "0x1f9840…/0xD533a9… 30000/600",
+      "runs": 3
+     }
+    ]
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-unichain",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Unichain",
+   "type": "evm-initialize",
+   "what": "listed pool 0x7DCC39…/0x94Cac3… 500/5 0x59a8b16d… dead 3 runs in a row — removal candidate",
+   "link": null,
+   "before": {
+    "lastBlock": 65131497,
+    "readAt": 65131497,
+    "calls": 1,
+    "listed": 54,
+    "seen": {},
+    "deadRuns": {
+     "0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7": 2
+    },
+    "pending": [],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 65217992,
+    "readAt": 65217992,
+    "calls": 1,
+    "listed": 54,
+    "seen": {},
+    "deadRuns": {
+     "0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7": 3
+    },
+    "pending": [],
+    "dead": [
+     {
+      "id": "0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7",
+      "label": "0x7DCC39…/0x94Cac3… 500/5",
+      "runs": 3
+     }
+    ]
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-x-layer",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · X Layer",
+   "type": "evm-initialize",
+   "what": "listed pool 0x4ae46a…/0xB6CEce… 8/1 0xc8a3e0db… dead 3 runs in a row — removal candidate",
+   "link": null,
+   "before": {
+    "lastBlock": 77110820,
+    "readAt": 77110820,
+    "calls": 9,
+    "listed": 19,
+    "seen": {
+     "0xe758573397ad186bdc8344b6200655bb14e9d74918b0cc50771c4fba8f27cd2d": {
+      "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
+      "currency1": "0xb6ceceab302e2e4948951ee7843fc24e92933061",
+      "fee": 30,
+      "tickSpacing": 1,
+      "block": 76985674,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8": 2
+    },
+    "pending": [
+     {
+      "id": "0xe758573397ad186bdc8344b6200655bb14e9d74918b0cc50771c4fba8f27cd2d",
+      "label": "0x4ae46a…/0xb6cece… 30/1",
+      "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
+      "currency1": "0xb6ceceab302e2e4948951ee7843fc24e92933061",
+      "fee": 30,
+      "tickSpacing": 1,
+      "block": 76985674,
+      "live": true
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 77197315,
+    "readAt": 77197315,
+    "calls": 9,
+    "listed": 19,
+    "seen": {
+     "0xe758573397ad186bdc8344b6200655bb14e9d74918b0cc50771c4fba8f27cd2d": {
+      "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
+      "currency1": "0xb6ceceab302e2e4948951ee7843fc24e92933061",
+      "fee": 30,
+      "tickSpacing": 1,
+      "block": 76985674,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8": 3
+    },
+    "pending": [
+     {
+      "id": "0xe758573397ad186bdc8344b6200655bb14e9d74918b0cc50771c4fba8f27cd2d",
+      "label": "0x4ae46a…/0xb6cece… 30/1",
+      "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
+      "currency1": "0xb6ceceab302e2e4948951ee7843fc24e92933061",
+      "fee": 30,
+      "tickSpacing": 1,
+      "block": 76985674,
+      "live": true
+     }
+    ],
+    "dead": [
+     {
+      "id": "0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8",
+      "label": "0x4ae46a…/0xB6CEce… 8/1",
+      "runs": 3
+     }
+    ]
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-polygon",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Polygon",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x1bfd67…/0xc2132d… 9000/90 0x7afdc9c6… at block 98169845 — live: rebuild the list + release; listed pool 0x8f3Cf7…/0xc2132D… 75/1 0xd083ab07… dead 3 runs in a row — removal candidate",
+   "link": null,
+   "before": {
+    "lastBlock": 98116244,
+    "readAt": 98116244,
+    "calls": 6,
+    "listed": 100,
+    "seen": {
+     "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325": {
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f": 2
+    },
+    "pending": [
+     {
+      "id": "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325",
+      "label": "0x3c499c…/0x698588… 490/5",
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": false
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 98173906,
+    "readAt": 98173906,
+    "calls": 6,
+    "listed": 100,
+    "seen": {
+     "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325": {
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": false
+     },
+     "0x7afdc9c666ce7f9138b34ea49f0feea070e705ad199e879c7aea56e919b73899": {
+      "currency0": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+      "currency1": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+      "fee": 9000,
+      "tickSpacing": 90,
+      "block": 98169845,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f": 3
+    },
+    "pending": [
+     {
+      "id": "0x7afdc9c666ce7f9138b34ea49f0feea070e705ad199e879c7aea56e919b73899",
+      "label": "0x1bfd67…/0xc2132d… 9000/90",
+      "currency0": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+      "currency1": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+      "fee": 9000,
+      "tickSpacing": 90,
+      "block": 98169845,
+      "live": true
+     },
+     {
+      "id": "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325",
+      "label": "0x3c499c…/0x698588… 490/5",
+      "currency0": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "currency1": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "fee": 490,
+      "tickSpacing": 5,
+      "block": 97995211,
+      "live": false
+     }
+    ],
+    "dead": [
+     {
+      "id": "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f",
+      "label": "0x8f3Cf7…/0xc2132D… 75/1",
+      "runs": 3
+     }
+    ]
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-monad",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Monad",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x000000…/0xe7cd86… 9000/90 0xe61e6612… at block 126401989 — live: rebuild the list + release; listed pool 0x000000…/0x000000… 10000/200 0x68be0d1f… dead 3 runs in a row — removal candidate; listed pool 0x000000…/0xEE8c0E… 2500/25 0xf9ef1ded… dead 3 runs in a row — removal candidate",
+   "link": null,
+   "before": {
+    "lastBlock": 126183667,
+    "readAt": 126183667,
+    "calls": 14,
+    "listed": 38,
+    "seen": {},
+    "deadRuns": {
+     "0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3": 2,
+     "0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b": 2
+    },
+    "pending": [],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 126470352,
+    "readAt": 126470352,
+    "calls": 15,
+    "listed": 38,
+    "seen": {
+     "0xe61e66129b20fb39c91c4628ae4d32a4eda6f4732addeea15eed5d9144510e8e": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe7cd86e13ac4309349f30b3435a9d337750fc82d",
+      "fee": 9000,
+      "tickSpacing": 90,
+      "block": 126401989,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3": 3,
+     "0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b": 3
+    },
+    "pending": [
+     {
+      "id": "0xe61e66129b20fb39c91c4628ae4d32a4eda6f4732addeea15eed5d9144510e8e",
+      "label": "0x000000…/0xe7cd86… 9000/90",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe7cd86e13ac4309349f30b3435a9d337750fc82d",
+      "fee": 9000,
+      "tickSpacing": 90,
+      "block": 126401989,
+      "live": true
+     }
+    ],
+    "dead": [
+     {
+      "id": "0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3",
+      "label": "0x000000…/0x000000… 10000/200",
+      "runs": 3
+     },
+     {
+      "id": "0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b",
+      "label": "0x000000…/0xEE8c0E… 2500/25",
+      "runs": 3
+     }
+    ]
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-arbitrum",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Arbitrum",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x13ad51…/0xfd086b… 100000/2 0xad21df53… at block 528448076 (not live yet); new hookless pool 0x13ad51…/0xfd086b… 500/1 0xd8304d0f… at block 528448253 (not live yet); listed pool 0x000000…/0xcb8b5C… 9000/90 0xa28e2de0… dead 3 runs in a row — removal candidate",
+   "link": null,
+   "before": {
+    "lastBlock": 528315347,
+    "readAt": 528315347,
+    "calls": 7,
+    "listed": 152,
+    "seen": {
+     "0x42161fedcaa93e68f1c52567ba15bed0a9a55e9bfc5c0b3348346b4e108da108": {
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "fee": 2500,
+      "tickSpacing": 25,
+      "block": 527651388,
+      "live": true
+     },
+     "0xf1c8cd82fefabd8634bb4b42edde505cfb58ba645f493e8c0e244bc274e3a143": {
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "fee": 375,
+      "tickSpacing": 4,
+      "block": 528015704,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f": 2
+    },
+    "pending": [
+     {
+      "id": "0x42161fedcaa93e68f1c52567ba15bed0a9a55e9bfc5c0b3348346b4e108da108",
+      "label": "0x2f2a25…/0x5d3a1f… 2500/25",
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "fee": 2500,
+      "tickSpacing": 25,
+      "block": 527651388,
+      "live": true
+     },
+     {
+      "id": "0xf1c8cd82fefabd8634bb4b42edde505cfb58ba645f493e8c0e244bc274e3a143",
+      "label": "0x2f2a25…/0x912ce5… 375/4",
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "fee": 375,
+      "tickSpacing": 4,
+      "block": 528015704,
+      "live": true
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 528592784,
+    "readAt": 528592784,
+    "calls": 7,
+    "listed": 152,
+    "seen": {
+     "0x42161fedcaa93e68f1c52567ba15bed0a9a55e9bfc5c0b3348346b4e108da108": {
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "fee": 2500,
+      "tickSpacing": 25,
+      "block": 527651388,
+      "live": true
+     },
+     "0xf1c8cd82fefabd8634bb4b42edde505cfb58ba645f493e8c0e244bc274e3a143": {
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "fee": 375,
+      "tickSpacing": 4,
+      "block": 528015704,
+      "live": true
+     },
+     "0xad21df535e36c34177b08290f4bf42282ee3b9ae748987ae818e2b7ccf3c0909": {
+      "currency0": "0x13ad51ed4f1b7e9dc168d8a00cb3f4ddd85efa60",
+      "currency1": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "fee": 100000,
+      "tickSpacing": 2,
+      "block": 528448076,
+      "live": false
+     },
+     "0xd8304d0f9c9e295977d3f6f2bc14594365b8c9e77fb69e5c925e38dd328ca75c": {
+      "currency0": "0x13ad51ed4f1b7e9dc168d8a00cb3f4ddd85efa60",
+      "currency1": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "fee": 500,
+      "tickSpacing": 1,
+      "block": 528448253,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f": 3
+    },
+    "pending": [
+     {
+      "id": "0x42161fedcaa93e68f1c52567ba15bed0a9a55e9bfc5c0b3348346b4e108da108",
+      "label": "0x2f2a25…/0x5d3a1f… 2500/25",
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "fee": 2500,
+      "tickSpacing": 25,
+      "block": 527651388,
+      "live": true
+     },
+     {
+      "id": "0xad21df535e36c34177b08290f4bf42282ee3b9ae748987ae818e2b7ccf3c0909",
+      "label": "0x13ad51…/0xfd086b… 100000/2",
+      "currency0": "0x13ad51ed4f1b7e9dc168d8a00cb3f4ddd85efa60",
+      "currency1": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "fee": 100000,
+      "tickSpacing": 2,
+      "block": 528448076,
+      "live": false
+     },
+     {
+      "id": "0xd8304d0f9c9e295977d3f6f2bc14594365b8c9e77fb69e5c925e38dd328ca75c",
+      "label": "0x13ad51…/0xfd086b… 500/1",
+      "currency0": "0x13ad51ed4f1b7e9dc168d8a00cb3f4ddd85efa60",
+      "currency1": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "fee": 500,
+      "tickSpacing": 1,
+      "block": 528448253,
+      "live": false
+     },
+     {
+      "id": "0xf1c8cd82fefabd8634bb4b42edde505cfb58ba645f493e8c0e244bc274e3a143",
+      "label": "0x2f2a25…/0x912ce5… 375/4",
+      "currency0": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      "currency1": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "fee": 375,
+      "tickSpacing": 4,
+      "block": 528015704,
+      "live": true
+     }
+    ],
+    "dead": [
+     {
+      "id": "0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f",
+      "label": "0x000000…/0xcb8b5C… 9000/90",
+      "runs": 3
+     }
+    ]
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-linea",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Linea",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0x176211…/0x1789e0… 49800/498 0xe7089eeb… at block 32741086 — live: rebuild the list + release",
+   "link": null,
+   "before": {
+    "lastBlock": 32735868,
+    "readAt": 32735868,
+    "calls": 1,
+    "listed": 13,
+    "seen": {},
+    "deadRuns": {},
+    "pending": [],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 32742867,
+    "readAt": 32742867,
+    "calls": 1,
+    "listed": 13,
+    "seen": {
+     "0xe7089eebfc84a88f87f5011b4cb699405c21db281847cc1ba73b511f881b3a33": {
+      "currency0": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+      "currency1": "0x1789e0043623282d5dcc7f213d703c6d8bafbb04",
+      "fee": 49800,
+      "tickSpacing": 498,
+      "block": 32741086,
+      "live": true
+     }
+    },
+    "deadRuns": {
+     "0x9d53e922cfa1b8f637bebd6919d05cd2fb4de5655918998d73f22df9921b16bc": 1
+    },
+    "pending": [
+     {
+      "id": "0xe7089eebfc84a88f87f5011b4cb699405c21db281847cc1ba73b511f881b3a33",
+      "label": "0x176211…/0x1789e0… 49800/498",
+      "currency0": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+      "currency1": "0x1789e0043623282d5dcc7f213d703c6d8bafbb04",
+      "fee": 49800,
+      "tickSpacing": 498,
+      "block": 32741086,
+      "live": true
+     }
+    ],
+    "dead": []
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-elysium",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Elysium",
+   "type": "evm-initialize",
+   "what": "new hookless pool 0xb47c4c…/0xe45a35… 9000/90 0xeb8bcf1f… at block 12640458 (not live yet)",
+   "link": null,
+   "before": {
+    "lastBlock": 12243622,
+    "readAt": 12243622,
+    "calls": 1,
+    "listed": 11,
+    "seen": {
+     "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 75,
+      "tickSpacing": 1,
+      "block": 12106092,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xba864252c1cf2b288c70dd20b1c2dc70e1bfa5eeb543e5e19a330240bb9852ed": 1
+    },
+    "pending": [
+     {
+      "id": "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530",
+      "label": "0x000000…/0xe45a35… 75/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 75,
+      "tickSpacing": 1,
+      "block": 12106092,
+      "live": false
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 12992322,
+    "readAt": 12992322,
+    "calls": 1,
+    "listed": 11,
+    "seen": {
+     "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 75,
+      "tickSpacing": 1,
+      "block": 12106092,
+      "live": false
+     },
+     "0xeb8bcf1f17384a5c8d32f71705596eb784fc2cea45cb4eec687aaf0b10b1baf0": {
+      "currency0": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 9000,
+      "tickSpacing": 90,
+      "block": 12640458,
+      "live": false
+     }
+    },
+    "deadRuns": {
+     "0xba864252c1cf2b288c70dd20b1c2dc70e1bfa5eeb543e5e19a330240bb9852ed": 2
+    },
+    "pending": [
+     {
+      "id": "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530",
+      "label": "0x000000…/0xe45a35… 75/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 75,
+      "tickSpacing": 1,
+      "block": 12106092,
+      "live": false
+     },
+     {
+      "id": "0xeb8bcf1f17384a5c8d32f71705596eb784fc2cea45cb4eec687aaf0b10b1baf0",
+      "label": "0xb47c4c…/0xe45a35… 9000/90",
+      "currency0": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+      "currency1": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+      "fee": 9000,
+      "tickSpacing": 90,
+      "block": 12640458,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-uniswap",
+   "id": "v4-pools-base",
+   "label": "Uniswap v4 hookless pools (Initialize + pinned list) · Base",
+   "type": "evm-initialize",
+   "what": "0x000000…/0xcbb7c0… 400/4 0x24a06a87… is no longer live",
+   "link": null,
+   "before": {
+    "lastBlock": 63447493,
+    "readAt": 63447493,
+    "calls": 42,
+    "listed": 126,
+    "seen": {
+     "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     },
+     "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fee": 400,
+      "tickSpacing": 4,
+      "block": 63291122,
+      "live": true
+     },
+     "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 3000,
+      "tickSpacing": 15,
+      "block": 63293394,
+      "live": false
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3",
+      "label": "0x000000…/0xcbb7c0… 400/4",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fee": 400,
+      "tickSpacing": 4,
+      "block": 63291122,
+      "live": true
+     },
+     {
+      "id": "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947",
+      "label": "0x000000…/0x833589… 85/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     },
+     {
+      "id": "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92",
+      "label": "0x000000…/0x833589… 3000/15",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 3000,
+      "tickSpacing": 15,
+      "block": 63293394,
+      "live": false
+     }
+    ],
+    "dead": []
+   },
+   "after": {
+    "lastBlock": 63879968,
+    "readAt": 63879968,
+    "calls": 44,
+    "listed": 126,
+    "seen": {
+     "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     },
+     "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fee": 400,
+      "tickSpacing": 4,
+      "block": 63291122,
+      "live": false
+     },
+     "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 3000,
+      "tickSpacing": 15,
+      "block": 63293394,
+      "live": false
+     }
+    },
+    "deadRuns": {},
+    "pending": [
+     {
+      "id": "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3",
+      "label": "0x000000…/0xcbb7c0… 400/4",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fee": 400,
+      "tickSpacing": 4,
+      "block": 63291122,
+      "live": false
+     },
+     {
+      "id": "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947",
+      "label": "0x000000…/0x833589… 85/1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 85,
+      "tickSpacing": 1,
+      "block": 62436661,
+      "live": false
+     },
+     {
+      "id": "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92",
+      "label": "0x000000…/0x833589… 3000/15",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 3000,
+      "tickSpacing": 15,
+      "block": 63293394,
+      "live": false
+     }
+    ],
+    "dead": []
+   }
+  }
+ ],
+ "errors": [
+  {
+   "module": "@anywalletkit/protocol-lending-kamino-solana",
+   "id": "docs-api",
+   "label": "Kamino docs · developers API",
+   "error": "HTTP 403",
+   "stale": true
+  },
+  {
+   "module": "@anywalletkit/protocol-swap2-cow",
+   "id": "docs-order-book-api",
+   "label": "CoW docs · Order Book API",
+   "error": "page text too short (12 chars) — selector or JS-rendered page",
+   "stale": false
+  }
+ ],
+ "repointed": []
+}

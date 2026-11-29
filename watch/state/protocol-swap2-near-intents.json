@@ -246,7 +246,7 @@
      "nep245:v2_1.omni.hot.tg:9745_3aL9skCy1yhPoDB8oKMmRHRN7SJW"
     ]
    },
-   "seenAt": "2026-11-28T15:31:08.275Z",
+   "seenAt": "2026-11-29T15:32:41.766Z",
    "changedAt": "2026-11-26T16:53:01.757Z"
   },
   "docs-1click-api": {
@@ -259,7 +259,7 @@
     "hash": "8f463cbb3d78f9e6",
     "chars": 1654
    },
-   "seenAt": "2026-11-28T15:31:08.257Z",
+   "seenAt": "2026-11-29T15:32:41.982Z",
    "changedAt": "2026-11-13T14:33:40.711Z"
   },
   "docs-chain-support": {
@@ -272,7 +272,7 @@
     "hash": "d3c1bbccd7ec3246",
     "chars": 7032
    },
-   "seenAt": "2026-11-28T15:31:08.411Z",
+   "seenAt": "2026-11-29T15:32:41.810Z",
    "changedAt": "2026-11-13T14:33:40.969Z"
   },
   "intents": {
@@ -288,7 +288,7 @@
     "url": "https://github.com/near/intents/releases/tag/wallet/v0.2.0",
     "prerelease": true
    },
-   "seenAt": "2026-11-28T15:31:08.073Z",
+   "seenAt": "2026-11-29T15:32:41.626Z",
    "changedAt": "2026-10-14T15:12:21.191Z"
   },
   "one-click-sdk-typescript": {
@@ -303,7 +303,7 @@
     "url": "https://github.com/defuse-protocol/one-click-sdk-typescript/commit/ae8b24e064785c8cba8081263e03e52fed4de089",
     "note": "default branch: fix virtual (#21)"
    },
-   "seenAt": "2026-11-28T15:31:08.748Z",
+   "seenAt": "2026-11-29T15:32:41.987Z",
    "changedAt": "2026-10-14T15:12:22.239Z"
   },
   "docs-changelog": {
@@ -316,7 +316,7 @@
     "hash": "6072e0f0c0d82afb",
     "chars": 6382
    },
-   "seenAt": "2026-11-28T15:31:07.953Z",
+   "seenAt": "2026-11-29T15:32:41.582Z",
    "changedAt": "2026-11-13T14:33:40.602Z"
   }
  }

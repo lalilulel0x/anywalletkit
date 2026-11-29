@@ -12,7 +12,7 @@
     "codeHash": "b5b576bcd8c9f517",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:46.621Z",
+   "seenAt": "2026-11-29T15:32:16.710Z",
    "changedAt": "2026-10-14T15:10:24.405Z"
   },
   "weth-gateway-ethereum-core": {
@@ -26,7 +26,7 @@
     "codeHash": "d0bdfd6d94577da3",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:46.606Z",
+   "seenAt": "2026-11-29T15:32:16.615Z",
    "changedAt": "2026-10-14T15:10:24.405Z"
   },
   "addresses-provider-ethereum-lido": {
@@ -43,7 +43,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.632Z",
+   "seenAt": "2026-11-29T15:32:16.740Z",
    "changedAt": "2026-10-14T15:10:24.418Z"
   },
   "weth-gateway-ethereum-etherfi": {
@@ -57,7 +57,7 @@
     "codeHash": "a1f6df67f836ce9b",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:46.642Z",
+   "seenAt": "2026-11-29T15:32:16.715Z",
    "changedAt": "2026-10-14T15:10:24.519Z"
   },
   "pool-ethereum-lido": {
@@ -74,7 +74,7 @@
     "beacon": null,
     "implCodeHash": "65d3a904990f7793"
    },
-   "seenAt": "2026-11-28T15:30:46.644Z",
+   "seenAt": "2026-11-29T15:32:16.754Z",
    "changedAt": "2026-11-11T14:17:44.887Z"
   },
   "addresses-provider-ethereum-core": {
@@ -91,7 +91,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.613Z",
+   "seenAt": "2026-11-29T15:32:16.629Z",
    "changedAt": "2026-10-14T15:10:24.558Z"
   },
   "pool-ethereum-core": {
@@ -108,7 +108,7 @@
     "beacon": null,
     "implCodeHash": "47e6aad54bb9e266"
    },
-   "seenAt": "2026-11-28T15:30:46.629Z",
+   "seenAt": "2026-11-29T15:32:16.672Z",
    "changedAt": "2026-11-11T14:17:44.853Z"
   },
   "pool-ethereum-etherfi": {
@@ -125,7 +125,7 @@
     "beacon": null,
     "implCodeHash": "6afc6dcfc95c363c"
    },
-   "seenAt": "2026-11-28T15:30:46.731Z",
+   "seenAt": "2026-11-29T15:32:16.841Z",
    "changedAt": "2026-10-14T15:10:24.593Z"
   },
   "addresses-provider-op-mainnet": {
@@ -142,7 +142,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.713Z",
+   "seenAt": "2026-11-29T15:32:16.916Z",
    "changedAt": "2026-10-14T15:10:24.862Z"
   },
   "addresses-provider-ethereum-etherfi": {
@@ -159,7 +159,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.655Z",
+   "seenAt": "2026-11-29T15:32:16.712Z",
    "changedAt": "2026-10-14T15:10:24.917Z"
   },
   "addresses-provider-bnb-chain": {
@@ -176,7 +176,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.750Z",
+   "seenAt": "2026-11-29T15:32:17.054Z",
    "changedAt": "2026-10-14T15:10:24.922Z"
   },
   "weth-gateway-op-mainnet": {
@@ -190,7 +190,7 @@
     "codeHash": "806c7bef0fb08523",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:46.736Z",
+   "seenAt": "2026-11-29T15:32:16.910Z",
    "changedAt": "2026-10-14T15:10:24.927Z"
   },
   "pool-op-mainnet": {
@@ -207,7 +207,7 @@
     "beacon": null,
     "implCodeHash": "a56ef30b823e1b5e"
    },
-   "seenAt": "2026-11-28T15:30:46.745Z",
+   "seenAt": "2026-11-29T15:32:16.985Z",
    "changedAt": "2026-11-11T14:17:44.946Z"
   },
   "pool-bnb-chain": {
@@ -224,7 +224,7 @@
     "beacon": null,
     "implCodeHash": "70bbb5f5dbb6fc31"
    },
-   "seenAt": "2026-11-28T15:30:46.756Z",
+   "seenAt": "2026-11-29T15:32:17.080Z",
    "changedAt": "2026-11-12T15:10:30.226Z"
   },
   "weth-gateway-bnb-chain": {
@@ -238,7 +238,7 @@
     "codeHash": "d186b12e423a9d6e",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:46.766Z",
+   "seenAt": "2026-11-29T15:32:16.988Z",
    "changedAt": "2026-10-14T15:10:25.132Z"
   },
   "addresses-provider-gnosis": {
@@ -255,7 +255,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.512Z",
+   "seenAt": "2026-11-29T15:32:17.173Z",
    "changedAt": "2026-10-14T15:10:25.270Z"
   },
   "pool-gnosis": {
@@ -272,7 +272,7 @@
     "beacon": null,
     "implCodeHash": "acd4adbe12dffe56"
    },
-   "seenAt": "2026-11-28T15:30:47.571Z",
+   "seenAt": "2026-11-29T15:32:17.203Z",
    "changedAt": "2026-11-12T15:10:30.484Z"
   },
   "weth-gateway-polygon": {
@@ -286,7 +286,7 @@
     "codeHash": "e22743fe5432c25c",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:46.801Z",
+   "seenAt": "2026-11-29T15:32:17.180Z",
    "changedAt": "2026-10-14T15:10:25.473Z"
   },
   "addresses-provider-polygon": {
@@ -303,7 +303,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.817Z",
+   "seenAt": "2026-11-29T15:32:17.200Z",
    "changedAt": "2026-10-14T15:10:25.534Z"
   },
   "weth-gateway-gnosis": {
@@ -317,7 +317,7 @@
     "codeHash": "d885340a86377935",
     "bytes": 5387
    },
-   "seenAt": "2026-11-28T15:30:47.238Z",
+   "seenAt": "2026-11-29T15:32:17.034Z",
    "changedAt": "2026-10-14T15:10:25.817Z"
   },
   "addresses-provider-zksync-era": {
@@ -334,7 +334,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.250Z",
+   "seenAt": "2026-11-29T15:32:17.428Z",
    "changedAt": "2026-10-14T15:10:26.149Z"
   },
   "pool-polygon": {
@@ -351,7 +351,7 @@
     "beacon": null,
     "implCodeHash": "556573427cf4adc5"
    },
-   "seenAt": "2026-11-28T15:30:46.824Z",
+   "seenAt": "2026-11-29T15:32:17.231Z",
    "changedAt": "2026-11-12T15:10:30.596Z"
   },
   "weth-gateway-zksync-era": {
@@ -365,7 +365,7 @@
     "codeHash": "b531d83d466aa961",
     "bytes": 22176
    },
-   "seenAt": "2026-11-28T15:30:47.196Z",
+   "seenAt": "2026-11-29T15:32:17.390Z",
    "changedAt": "2026-10-14T15:10:26.344Z"
   },
   "pool-zksync-era": {
@@ -382,7 +382,7 @@
     "beacon": null,
     "implCodeHash": "46acf4c367b68966"
    },
-   "seenAt": "2026-11-28T15:30:47.305Z",
+   "seenAt": "2026-11-29T15:32:17.499Z",
    "changedAt": "2026-10-14T15:10:26.690Z"
   },
   "addresses-provider-sonic": {
@@ -399,7 +399,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:46.965Z",
+   "seenAt": "2026-11-29T15:32:17.348Z",
    "changedAt": "2026-10-14T15:10:26.847Z"
   },
   "addresses-provider-metis": {
@@ -416,7 +416,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.582Z",
+   "seenAt": "2026-11-29T15:32:17.617Z",
    "changedAt": "2026-10-14T15:10:27.028Z"
   },
   "weth-gateway-sonic": {
@@ -430,7 +430,7 @@
     "codeHash": "b8a5b27dca5208fd",
     "bytes": 5387
    },
-   "seenAt": "2026-11-28T15:30:46.955Z",
+   "seenAt": "2026-11-29T15:32:17.372Z",
    "changedAt": "2026-10-14T15:10:27.091Z"
   },
   "pool-sonic": {
@@ -447,7 +447,7 @@
     "beacon": null,
     "implCodeHash": "272697a34d982faf"
    },
-   "seenAt": "2026-11-28T15:30:47.121Z",
+   "seenAt": "2026-11-29T15:32:17.458Z",
    "changedAt": "2026-10-14T15:10:27.178Z"
   },
   "addresses-provider-soneium": {
@@ -464,7 +464,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.550Z",
+   "seenAt": "2026-11-29T15:32:17.636Z",
    "changedAt": "2026-10-14T15:10:27.191Z"
   },
   "pool-metis": {
@@ -481,7 +481,7 @@
     "beacon": null,
     "implCodeHash": "8bc8ad1179134889"
    },
-   "seenAt": "2026-11-28T15:30:47.607Z",
+   "seenAt": "2026-11-29T15:32:17.643Z",
    "changedAt": "2026-10-14T15:10:27.370Z"
   },
   "weth-gateway-soneium": {
@@ -495,7 +495,7 @@
     "codeHash": "9f493510d4a97465",
     "bytes": 5387
    },
-   "seenAt": "2026-11-28T15:30:47.586Z",
+   "seenAt": "2026-11-29T15:32:17.631Z",
    "changedAt": "2026-10-14T15:10:27.571Z"
   },
   "addresses-provider-mantle": {
@@ -512,7 +512,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.879Z",
+   "seenAt": "2026-11-29T15:32:17.724Z",
    "changedAt": "2026-10-14T15:10:27.647Z"
   },
   "addresses-provider-base": {
@@ -529,7 +529,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.647Z",
+   "seenAt": "2026-11-29T15:32:17.823Z",
    "changedAt": "2026-10-14T15:10:27.713Z"
   },
   "weth-gateway-mantle": {
@@ -543,7 +543,7 @@
     "codeHash": "83af0019dce61ca5",
     "bytes": 5365
    },
-   "seenAt": "2026-11-28T15:30:47.817Z",
+   "seenAt": "2026-11-29T15:32:17.775Z",
    "changedAt": "2026-10-14T15:10:27.755Z"
   },
   "weth-gateway-base": {
@@ -557,7 +557,7 @@
     "codeHash": "b0e9997e21798f66",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:47.635Z",
+   "seenAt": "2026-11-29T15:32:17.809Z",
    "changedAt": "2026-10-14T15:10:28.009Z"
   },
   "pool-base": {
@@ -574,7 +574,7 @@
     "beacon": null,
     "implCodeHash": "09ed6bfd1143bf0d"
    },
-   "seenAt": "2026-11-28T15:30:47.684Z",
+   "seenAt": "2026-11-29T15:32:17.886Z",
    "changedAt": "2026-11-11T14:17:46.646Z"
   },
   "pool-soneium": {
@@ -591,7 +591,7 @@
     "beacon": null,
     "implCodeHash": "8fc264db400f31fe"
    },
-   "seenAt": "2026-11-28T15:30:47.624Z",
+   "seenAt": "2026-11-29T15:32:17.675Z",
    "changedAt": "2026-10-14T15:10:28.116Z"
   },
   "weth-gateway-plasma": {
@@ -605,7 +605,7 @@
     "codeHash": "5436029a6b6bfd44",
     "bytes": 5365
    },
-   "seenAt": "2026-11-28T15:30:47.901Z",
+   "seenAt": "2026-11-29T15:32:17.999Z",
    "changedAt": "2026-10-14T15:10:28.306Z"
   },
   "pool-plasma": {
@@ -622,7 +622,7 @@
     "beacon": null,
     "implCodeHash": "bb6bdcc7e99417d9"
    },
-   "seenAt": "2026-11-28T15:30:47.983Z",
+   "seenAt": "2026-11-29T15:32:18.020Z",
    "changedAt": "2026-11-12T15:10:32.554Z"
   },
   "pool-mantle": {
@@ -639,7 +639,7 @@
     "beacon": null,
     "implCodeHash": "bb5c04f8475607e2"
    },
-   "seenAt": "2026-11-28T15:30:47.905Z",
+   "seenAt": "2026-11-29T15:32:17.839Z",
    "changedAt": "2026-11-11T14:17:47.641Z"
   },
   "addresses-provider-plasma": {
@@ -656,7 +656,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.972Z",
+   "seenAt": "2026-11-29T15:32:17.957Z",
    "changedAt": "2026-10-14T15:10:28.314Z"
   },
   "addresses-provider-avalanche": {
@@ -673,7 +673,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:48.403Z",
+   "seenAt": "2026-11-29T15:32:18.311Z",
    "changedAt": "2026-10-14T15:10:28.533Z"
   },
   "addresses-provider-arbitrum": {
@@ -690,7 +690,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:47.864Z",
+   "seenAt": "2026-11-29T15:32:18.026Z",
    "changedAt": "2026-10-14T15:10:28.561Z"
   },
   "weth-gateway-avalanche": {
@@ -704,7 +704,7 @@
     "codeHash": "6ff0e736895e5bb8",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:48.089Z",
+   "seenAt": "2026-11-29T15:32:18.185Z",
    "changedAt": "2026-10-14T15:10:28.693Z"
   },
   "weth-gateway-arbitrum": {
@@ -718,7 +718,7 @@
     "codeHash": "8687cad7f6dc3b35",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:47.891Z",
+   "seenAt": "2026-11-29T15:32:17.931Z",
    "changedAt": "2026-10-14T15:10:28.716Z"
   },
   "pool-avalanche": {
@@ -735,7 +735,7 @@
     "beacon": null,
     "implCodeHash": "653b89d221b318f7"
    },
-   "seenAt": "2026-11-28T15:30:48.345Z",
+   "seenAt": "2026-11-29T15:32:18.347Z",
    "changedAt": "2026-11-12T15:10:32.970Z"
   },
   "addresses-provider-ink": {
@@ -752,7 +752,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:48.298Z",
+   "seenAt": "2026-11-29T15:32:18.299Z",
    "changedAt": "2026-10-14T15:10:29.052Z"
   },
   "pool-arbitrum": {
@@ -769,7 +769,7 @@
     "beacon": null,
     "implCodeHash": "4395f695cb788bab"
    },
-   "seenAt": "2026-11-28T15:30:47.909Z",
+   "seenAt": "2026-11-29T15:32:18.058Z",
    "changedAt": "2026-11-11T14:17:47.025Z"
   },
   "weth-gateway-ink": {
@@ -783,7 +783,7 @@
     "codeHash": "927fb30e28d86818",
     "bytes": 5387
    },
-   "seenAt": "2026-11-28T15:30:48.353Z",
+   "seenAt": "2026-11-29T15:32:18.308Z",
    "changedAt": "2026-10-14T15:10:29.230Z"
   },
   "addresses-provider-celo": {
@@ -800,7 +800,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:48.129Z",
+   "seenAt": "2026-11-29T15:32:18.260Z",
    "changedAt": "2026-10-14T15:10:29.645Z"
   },
   "addresses-provider-linea": {
@@ -817,7 +817,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:48.483Z",
+   "seenAt": "2026-11-29T15:32:18.499Z",
    "changedAt": "2026-10-14T15:10:29.681Z"
   },
   "pool-ink": {
@@ -834,7 +834,7 @@
     "beacon": null,
     "implCodeHash": "1bafe6bc87f18a10"
    },
-   "seenAt": "2026-11-28T15:30:48.430Z",
+   "seenAt": "2026-11-29T15:32:18.393Z",
    "changedAt": "2026-10-14T15:10:29.706Z"
   },
   "weth-gateway-linea": {
@@ -848,7 +848,7 @@
     "codeHash": "47e962e62d5e19f1",
     "bytes": 5565
    },
-   "seenAt": "2026-11-28T15:30:48.549Z",
+   "seenAt": "2026-11-29T15:32:18.468Z",
    "changedAt": "2026-10-14T15:10:29.801Z"
   },
   "pool-celo": {
@@ -865,7 +865,7 @@
     "beacon": null,
     "implCodeHash": "0b50ef43f813c6b4"
    },
-   "seenAt": "2026-11-28T15:30:48.180Z",
+   "seenAt": "2026-11-29T15:32:18.334Z",
    "changedAt": "2026-11-12T15:10:32.743Z"
   },
   "pool-linea": {
@@ -882,7 +882,7 @@
     "beacon": null,
     "implCodeHash": "e82902d105c74fea"
    },
-   "seenAt": "2026-11-28T15:30:48.800Z",
+   "seenAt": "2026-11-29T15:32:18.736Z",
    "changedAt": "2026-11-12T15:10:33.271Z"
   },
   "weth-gateway-scroll": {
@@ -896,7 +896,7 @@
     "codeHash": "da4e43167395d864",
     "bytes": 5428
    },
-   "seenAt": "2026-11-28T15:30:48.505Z",
+   "seenAt": "2026-11-29T15:32:18.445Z",
    "changedAt": "2026-10-14T15:10:30.077Z"
   },
   "addresses-provider-scroll": {
@@ -913,7 +913,7 @@
     "beacon": null,
     "implProbe": true
    },
-   "seenAt": "2026-11-28T15:30:48.870Z",
+   "seenAt": "2026-11-29T15:32:18.724Z",
    "changedAt": "2026-10-14T15:10:30.096Z"
   },
   "pool-scroll": {
@@ -930,7 +930,7 @@
     "beacon": null,
     "implCodeHash": "8e448c7c4e302ed6"
    },
-   "seenAt": "2026-11-28T15:30:48.961Z",
+   "seenAt": "2026-11-29T15:32:18.789Z",
    "changedAt": "2026-10-14T15:10:30.201Z"
   },
   "docs-addresses": {
@@ -1493,7 +1493,7 @@
     ],
     "problems": []
    },
-   "seenAt": "2026-11-28T15:30:49.152Z",
+   "seenAt": "2026-11-29T15:32:19.207Z",
    "changedAt": "2026-11-04T17:01:31.767Z"
   },
   "address-book": {
@@ -1501,16 +1501,16 @@
    "target": {
     "repo": "aave-dao/aave-address-book"
    },
-   "value": "v4.78.0",
+   "value": "v4.78.1",
    "meta": {
-    "tag": "v4.78.0",
-    "name": "v4.78.0",
-    "at": "2026-11-27",
-    "url": "https://github.com/aave-dao/aave-address-book/releases/tag/v4.78.0",
+    "tag": "v4.78.1",
+    "name": "v4.78.1",
+    "at": "2026-11-29",
+    "url": "https://github.com/aave-dao/aave-address-book/releases/tag/v4.78.1",
     "prerelease": false
    },
-   "seenAt": "2026-11-28T15:30:48.800Z",
-   "changedAt": "2026-11-27T16:38:04.337Z"
+   "seenAt": "2026-11-29T15:32:18.735Z",
+   "changedAt": "2026-11-29T15:32:18.735Z"
   },
   "aave-v3-origin": {
    "type": "github-releases",
@@ -1525,7 +1525,7 @@
     "url": "https://github.com/aave-dao/aave-v3-origin/releases/tag/v3.7.0",
     "prerelease": false
    },
-   "seenAt": "2026-11-28T15:30:48.800Z",
+   "seenAt": "2026-11-29T15:32:18.759Z",
    "changedAt": "2026-10-14T15:10:30.412Z"
   }
  }
