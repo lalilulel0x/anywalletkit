@@ -1,0 +1,39 @@
+name: dco
+# Every commit of an outside contributor's pull request carries a Developer
+# Certificate of Origin sign-off (`git commit -s`): a `Signed-off-by:` trailer
+# with the commit author's own email (CONTRIBUTING.md). Owner, members,
+# collaborators and dependabot are not checked. Reads commit metadata through
+# the API only; never checks out or runs the PR's code.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  sign-off:
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const commits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: context.payload.pull_request.number, per_page: 100 })
+            const missing = []
+            for (const c of commits) {
+              const email = (c.commit.author?.email ?? '').toLowerCase()
+              const trailers = [...c.commit.message.matchAll(/^Signed-off-by: .+ <([^>]+)>\s*$/gm)].map((m) => m[1].toLowerCase())
+              if (!email || !trailers.includes(email)) missing.push(`${c.sha.slice(0, 8)} ${c.commit.message.split('\n')[0].slice(0, 72)}`)
+            }
+            if (missing.length) {
+              core.setFailed([
+                `${missing.length} commit(s) without a sign-off matching the commit author's email (Developer Certificate of Origin, see CONTRIBUTING.md):`,
+                ...missing,
+                'Fix: git rebase --signoff origin/main && git push --force-with-lease',
+              ].join('\n'))
+            } else {
+              core.info(`${commits.length} commit(s) signed off`)
+            }

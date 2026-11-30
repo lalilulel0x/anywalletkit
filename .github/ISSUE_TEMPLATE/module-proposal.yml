@@ -7,8 +7,9 @@ body:
     attributes:
       value: |
         Module contributions will open to everyone later. For now they come in by application: tell us what you want
-        to build, and once we say yes you build it in your own repository and npm scope, run the conformance suite and
-        open one pull request that lists it in the registry ([CONTRIBUTING.md](https://github.com/ultratestbro/anywalletkit/blob/main/CONTRIBUTING.md)).
+        to build, and once we say yes you build it in your own repository and npm scope and list it in the registry, or,
+        for a core module we agree on, in a fork of this repository following the brief we post here
+        ([CONTRIBUTING.md](https://github.com/ultratestbro/anywalletkit/blob/main/CONTRIBUTING.md)).
         This issue is public: leave out anything you can't share yet.
   - type: input
     id: protocol
@@ -52,20 +53,31 @@ body:
       label: About you
       description: You or your team, and modules, SDKs or protocols you have built before (links).
     validations: { required: true }
+  - type: dropdown
+    id: home
+    attributes:
+      label: Where should it live
+      options:
+        - My own repository and npm scope (Community module in the registry)
+        - This repository, as a core module (by agreement)
+        - Not sure yet
+    validations: { required: true }
   - type: input
     id: npm
     attributes:
       label: npm scope
-      description: The module is published from your own repository under your own npm scope.
+      description: For a module in your own repository. A core module is published as @anywalletkit.
       placeholder: "@your-scope"
   - type: checkboxes
     id: commitments
     attributes:
       label: Commitments
       options:
-        - label: The module lives in my own repository and npm scope, under Apache-2.0 or MIT.
+        - label: It is built on the protocol's official API and contracts, under Apache-2.0 (or MIT in my own repository).
+          required: true
+        - label: I sign off every commit (Developer Certificate of Origin, `git commit -s`).
           required: true
         - label: I will be named as its maintainer and keep it working when the protocol changes.
           required: true
-        - label: It passes `@anywalletkit/conformance` before I ask for the registry entry.
+        - label: It passes `@anywalletkit/conformance` before I ask for a review.
           required: true
