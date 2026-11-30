@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
-import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
+import starlightTypeDoc from 'starlight-typedoc';
 import starlightLinksValidator from 'starlight-links-validator';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -18,6 +18,21 @@ const publicPackages = readdirSync(new URL('../../packages/', import.meta.url), 
     }
   })
   .map((d) => `../../packages/${d.name}`);
+
+// The sidebar's API group links each package's page, not every class and function: Starlight writes the whole
+// sidebar into every page, and the full TypeDoc tree (~3,600 links on each of ~3,600 pages) made one docs build
+// 3.4 GB (2026-11-30). A package's page lists its members; search finds every API page.
+const apiSidebar = {
+  label: 'API reference',
+  collapsed: true,
+  items: [
+    { label: 'Overview', link: '/api/' },
+    ...publicPackages
+      .map((dir) => JSON.parse(readFileSync(new URL(`${dir}/package.json`, import.meta.url), 'utf8')).name)
+      .sort()
+      .map((name) => ({ label: name.replace(/^@anywalletkit\//, ''), link: `/api/${name.replace(/^@/, '')}/` })),
+  ],
+};
 
 export default defineConfig({
   site: 'https://docs.anywallet.tech',
@@ -122,7 +137,7 @@ export default defineConfig({
         { label: 'Concepts', items: [{ autogenerate: { directory: 'concepts' } }] },
         { label: 'Build a wallet', items: [{ autogenerate: { directory: 'build-a-wallet' } }] },
         { label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },
-        typeDocSidebarGroup,
+        apiSidebar,
       ],
     }),
   ],
