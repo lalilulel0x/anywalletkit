@@ -12,7 +12,7 @@
     "codeHash": "0048ca3ceb2fb593",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.051Z",
+   "seenAt": "2026-11-30T19:06:46.313Z",
    "changedAt": "2026-10-14T15:10:43.732Z"
   },
   "vault-base": {
@@ -26,7 +26,7 @@
     "codeHash": "94cd32f2fed6d1a8",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.073Z",
+   "seenAt": "2026-11-30T19:06:46.310Z",
    "changedAt": "2026-10-14T15:10:43.734Z"
   },
   "vault-ethereum": {
@@ -40,7 +40,7 @@
     "codeHash": "a6592ba2aa09998e",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.052Z",
+   "seenAt": "2026-11-30T19:06:46.308Z",
    "changedAt": "2026-10-14T15:10:43.738Z"
   },
   "vault-gnosis": {
@@ -54,7 +54,7 @@
     "codeHash": "4d802a281a865c48",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.137Z",
+   "seenAt": "2026-11-30T19:06:46.341Z",
    "changedAt": "2026-10-14T15:10:43.749Z"
   },
   "vault-op-mainnet": {
@@ -68,7 +68,7 @@
     "codeHash": "cc78f7925076f815",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.048Z",
+   "seenAt": "2026-11-30T19:06:46.312Z",
    "changedAt": "2026-10-14T15:10:43.750Z"
   },
   "vault-avalanche": {
@@ -82,7 +82,7 @@
     "codeHash": "6a6cffdfe237ac06",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.125Z",
+   "seenAt": "2026-11-30T19:06:46.335Z",
    "changedAt": "2026-10-14T15:10:43.952Z"
   },
   "vault-arbitrum": {
@@ -96,7 +96,7 @@
     "codeHash": "df3645721132f4b1",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.106Z",
+   "seenAt": "2026-11-30T19:06:46.326Z",
    "changedAt": "2026-10-14T15:10:44.011Z"
   },
   "vault-plasma": {
@@ -110,7 +110,7 @@
     "codeHash": "51316f5e4175b83a",
     "bytes": 24475
    },
-   "seenAt": "2026-11-29T15:32:33.109Z",
+   "seenAt": "2026-11-30T19:06:46.326Z",
    "changedAt": "2026-10-14T15:10:44.028Z"
   },
   "vault-sonic": {
@@ -124,7 +124,7 @@
     "codeHash": "62c9fe2e954f55ce",
     "bytes": 24512
    },
-   "seenAt": "2026-11-29T15:32:33.196Z",
+   "seenAt": "2026-11-30T19:06:46.337Z",
    "changedAt": "2026-10-14T15:10:44.041Z"
   },
   "docs-vault": {
@@ -137,7 +137,7 @@
     "hash": "28b1909decc2ffde",
     "chars": 1381
    },
-   "seenAt": "2026-11-29T15:32:33.306Z",
+   "seenAt": "2026-11-30T19:06:46.554Z",
    "changedAt": "2026-10-14T15:10:44.955Z"
   },
   "docs-v2-deployments": {
@@ -150,7 +150,7 @@
     "hash": "b7c8d5aeccc99874",
     "chars": 1509
    },
-   "seenAt": "2026-11-29T15:32:33.303Z",
+   "seenAt": "2026-11-30T19:06:46.489Z",
    "changedAt": "2026-10-14T15:10:45.021Z"
   },
   "b-sdk": {
@@ -166,7 +166,7 @@
     "url": "https://github.com/balancer/b-sdk/releases/tag/%40balancer/sdk%406.2.0",
     "prerelease": false
    },
-   "seenAt": "2026-11-29T15:32:33.342Z",
+   "seenAt": "2026-11-30T19:06:46.629Z",
    "changedAt": "2026-10-14T15:12:15.509Z"
   },
   "balancer-v2-monorepo": {
@@ -180,7 +180,7 @@
     "url": "https://github.com/balancer/balancer-v2-monorepo/releases/tag/weighted-deployment",
     "note": "tags only"
    },
-   "seenAt": "2026-11-29T15:32:33.492Z",
+   "seenAt": "2026-11-30T19:06:46.700Z",
    "changedAt": "2026-10-14T15:12:15.946Z"
   }
  }
