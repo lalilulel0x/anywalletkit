@@ -10,6 +10,20 @@ release by itself: you take these changes when you bump. Each package's CHANGELO
 the lines marked **Breaking** are the ones that need something from you. This page groups them by what
 your app does.
 
+## 2026-11-30: KyberSwap limit orders
+
+Nothing is required: `protocol-swap2-kyberswap` 0.3.0 without the new options sends the same requests as 0.2.0.
+
+- **Limit orders.** `kyberswapProvider({rpcUrls, limitOrders: 'include'})` lets KyberSwap route through its own
+  limit orders. They pay where makers post orders above the pools, mostly on long-tail tokens (+15 to +59 bps
+  measured on DRV), and their fills outlasted the 30-second quote life in every measurement. This is the setting to
+  use when an approval sits between the quote and the swap.
+- **RFQ makers.** `rfq: 'include'` adds them, but measured RFQ added at most 7 bps, and a quote through an RFQ maker
+  lives 10 s, so a slower review ends in "quote expired". See the package README, "RFQ and limit orders".
+- A route through either is marked in `providerData.offchain`. A maker quote or order that no longer fills is
+  refused before signing as `quote_expired`.
+- `excludeRfqSources` is deprecated; `false` still means both `'include'`.
+
 ## 2026-11-28: one block per comparison round, gas estimates, reused allowances
 
 Nothing here needs a change in your app: without the new options the engine and the router behave as before
