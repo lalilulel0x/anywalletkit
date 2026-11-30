@@ -33,7 +33,9 @@ returns is checked on the device against the pinned router and the app's own req
 | `clientId` | `anywalletkit` | `x-client-id` (keyless only) and the build's `source` |
 | `defaultSlippageBps` | 50 | KyberSwap accepts under 2000 |
 | `quoteTtlMs` | 30 000 | how long a quote stays executable (the review fits; an approval mined meanwhile gets one re-quote) |
-| `excludeRfqSources` | `true` | RFQ / private market makers quote for seconds only |
+| `rfq` | `"exclude"` | RFQ market makers (`pmm-N`, Bebop, Native, Hashflow, …); see [RFQ and limit orders](#rfq-and-limit-orders) |
+| `limitOrders` | `"exclude"` | KyberSwap's own limit orders (`kyberswap-limit-order-v2`); see [RFQ and limit orders](#rfq-and-limit-orders) |
+| `excludeRfqSources` | `true` | deprecated: `false` = both of the above `"include"`; each of them, when set, wins for its own sources |
 | `excludedSources` | — | KyberSwap source ids |
 
 ## How a swap is checked
@@ -67,6 +69,121 @@ returns is checked on the device against the pinned router and the app's own req
   `quoteValues` as `providerData.priceImpactBps` — the value lost to pool impact and pool fees — so a near-total loss
   gets the "be careful" warning even when the app has no price for the token (2026-11-25 Unichain USDC → JUP: 7 824 bps).
   Information only, never a refusal; a token KyberSwap does not price carries none.
+
+## RFQ and limit orders
+
+Two kinds of KyberSwap liquidity are not pools: **RFQ market makers** (the sources KyberSwap tags "RFQ sources":
+`pmm-N`, Bebop, Native, Hashflow, Swaap, …), whose firm quote is signed when the route is built, and KyberSwap's own
+**limit orders** (`kyberswap-limit-order-v2`), makers' signed orders kept off-chain and co-signed by KyberSwap when the
+route is built. Both are left out by default. KyberSwap's `excludeRFQSources=true` (0.2.0, and the default here)
+leaves out both together; checked 2026-11-30 on Ethereum DRV → USDC: with it, no limit-order hop; with the RFQ sources
+excluded by name instead, the limit order stays in the route.
+
+```ts
+kyberswapProvider({rpcUrls, limitOrders: 'include'})               // limit orders, no RFQ (recommended, below)
+kyberswapProvider({rpcUrls, rfq: 'include', limitOrders: 'include'}) // everything KyberSwap offers this client
+```
+
+| `rfq` | `limitOrders` | `GET /routes` asks |
+|---|---|---|
+| exclude | exclude | `excludeRFQSources=true` — the 0.2.0 request, byte for byte |
+| exclude | include | `excludedSources=` the chain's RFQ sources (`KYBER_RFQ_SOURCES`, read from KyberSwap's source list 2026-11-30) |
+| include | exclude | `excludedSources=kyberswap-limit-order-v2` |
+| include | include | no source filter |
+
+The app's own `excludedSources` are added to the list. The execution quote asks `/routes` with the same filters as
+the dry one, so the route reviewed and the route built draw on the same liquidity.
+
+What changes for a route that uses either kind (`kyberSourceKind` reads each hop's `poolType` — "orderbook" for an
+RFQ maker, "limit-order" — or its source id; a new `pmm-N` KyberSwap adds after the list was read is still
+recognised):
+
+- `providerData.offchain` is `"rfq"`, `"limit-order"` or `"rfq,limit-order"`.
+- `validUntilMs` is at most `KYBER_RFQ_TTL_MS` (10 s) with an RFQ hop, `KYBER_LIMIT_ORDER_TTL_MS` (30 s) with a limit
+  order, and never more than `quoteTtlMs`. The API states no expiry for either; the figures are the measurement below.
+  An approval mined after the quote ran out gets the engine's one re-quote, on the same allowance (no new approval).
+- The execution quote's `destAmount` is the build's `amountOut` when that is lower than the route's (the maker signs,
+  or KyberSwap falls back to the pool it names after the maker — `pmm-19/uniswapv3` — only at build); a build under
+  the quote's minimum is refused (`price_check_failed`).
+- Nothing else is relaxed: the same `swap()`, router, executor, flags, input split, receiver and minimum checks
+  (every RFQ and limit-order build measured passed `checkKyberTransaction` unchanged), the same simulation before any
+  approval and again before signing, `exactAllowanceOnly` on the generic-build routers.
+- A swap whose maker quote or limit order no longer fills reverts in the pre-signing simulation and is refused as
+  `quote_expired` ("the limit order in this route no longer fills (expired or taken). Nothing was sent; refresh the
+  quote."); the router's minimum check stays `price_check_failed`. Recorded: `fixtures/offchain`.
+
+What this client gets: keyless, and with an API key, a route of RFQ sources alone is refused (`40011 filtered
+liquidity sources`) on Ethereum, Base, BNB Smart Chain and Arbitrum; RFQ makers show up only as hops inside mixed
+routes, and not every minute (on 2026-11-30 they were in 8 of the 20 routes below at 11:38–11:44 UTC, and in none
+of six of those pairs, asked every 9 s for two minutes, at 11:53).
+
+### Measured (2026-11-30)
+
+Price: 20 pairs on Ethereum, Base, Arbitrum and BNB Smart Chain, `GET /routes` in the four settings one after the
+other (the first to the last 1–10 s apart, median 3 s: four pairs at a time shared the public API's 3 requests per
+second), each against today's route (both excluded), in bps of `amountOut`. Differences of about 1 bps are those
+seconds (proprietary AMMs reprice every block), not the setting.
+
+| Chain | Swap | Size | Limit orders only | RFQ only | Both | Off-chain hops in "both" |
+|---|---|---|---|---|---|---|
+| Ethereum | ETH → USDC | $1,661 | +0.1 | +0.0 | +0.1 | — |
+| Ethereum | ETH → USDC | $83,070 | −0.4 | −0.4 | +0.5 | — |
+| Ethereum | USDC → ETH | $199,976 | −0.2 | −0.4 | −0.3 | — |
+| Ethereum | USDT → USDC | $499,742 | +0.0 | +0.0 | +0.0 | — |
+| Ethereum | WBTC → USDC | $178,882 | +0.0 | +0.0 | +0.0 | — |
+| Ethereum | PEPE → ETH | $3,506 | +0.0 | +0.0 | +0.0 | — |
+| Ethereum | DRV → USDC | $23,806 | **+15.1** | +0.0 | **+15.1** | limit order |
+| Base | ETH → USDC | $49,819 | +0.8 | +0.6 | +0.6 | Bebop |
+| Base | USDC → ETH | $995 | +0.7 | +0.5 | +0.5 | — |
+| Base | USDC → cbBTC | $99,456 | +0.2 | +0.0 | +0.1 | — |
+| Base | AERO → USDC | $19,012 | +0.1 | −0.3 | +0.1 | — |
+| Base | USDC → VIRTUAL | $19,891 | +0.9 | −2.0 | **+7.3** | Bebop, pmm-8, pmm-19, pmm-21 |
+| Arbitrum | ETH → USDC | $49,853 | +0.0 | +0.0 | −0.9 | Native |
+| Arbitrum | USDC → WBTC | $99,997 | +0.7 | +0.0 | +0.0 | pmm-13 |
+| Arbitrum | USDT0 → USDC | $199,757 | +0.0 | +0.0 | +0.0 | pmm-13 |
+| Arbitrum | ARB → USDC | $10,898 | +0.0 | +0.0 | +0.2 | pmm-13 |
+| BNB Smart Chain | BNB → USDT | $55,213 | +0.0 | +0.0 | −0.3 | — |
+| BNB Smart Chain | USDT → BNB | $49,950 | −0.0 | +0.1 | +0.5 | — |
+| BNB Smart Chain | CAKE → USDT | $30,781 | +0.1 | +0.0 | **+1.4** | pmm-19 |
+| BNB Smart Chain | USDT → BTCB | $49,885 | −0.1 | −0.7 | −1.0 | pmm-13 |
+
+The same DRV → USDC swap read +46 and +59 bps through a limit order earlier that day (reported first by cp0x: another
+KyberSwap interface 0.17 % over this module on 64 000 DRV, its route through `kyberswap-limit-order-v2`); KNC → USDC
+routes through a limit order too. Limit orders pay where makers post orders above the pools, mostly long-tail tokens; on
+majors neither kind moved the price by more than the noise.
+
+Execution: for every route with an off-chain hop (and today's route as a control), `POST /route/build` right after the
+quote for a throwaway sender = recipient, and that one calldata run with `eth_simulateV1` (sender funded by a state
+override, a token input approved exactly in the same simulated block; nothing sent) 0, 10, 30 and 60 s after the
+quote; plus the quote's route built afresh 10, 30 and 60 s after it and run at once. Arbitrum USDC → WBTC is left out:
+today's route reverted there too, so its reverts are not the RFQ maker's.
+
+| Route | Calldata from the quote runs at 0 / 10 / 30 / 60 s | Built afresh at 10 / 30 / 60 s, runs |
+|---|---|---|
+| pools only (control) | 18/18 at 0 s, 18/18 at 60 s | — |
+| with a limit order | 2/2, 2/2, 2/2, 2/2 | 1/1, 1/1, 1/1 |
+| with an RFQ maker | 5/7, 5/7, **4/7**, 4/7 | 5/7, 5/7, 5/7 |
+
+- Limit orders: one DRV → USDC calldata followed to 300 s ran up to 91 s, paying 0.17 % less at 61 s and 0.38 % less
+  at 91 s (parts of the orders gone, still above the minimum), and reverted ("Call failed") from 121 s — the recording
+  in `fixtures/offchain`.
+- RFQ: two of the seven RFQ routes never ran (Base USDC → VIRTUAL through five makers; Arbitrum ARB → USDC through
+  `pmm-13`), not from the quote and not built afresh: the simulation right after the build refuses them before any
+  approval. One (BNB Smart Chain CAKE → USDT through `pmm-19`) ran at 11 s and reverted at 30 s: with an approval in
+  between, that swap fails after the user paid for the approval — hence the 10-second life, which sends such a swap
+  to a re-quote after the approval instead. One fresh build failed outright (`4222 quoted amount is smaller than
+  estimated`): a refusal, as for any route.
+
+### Which setting
+
+For an app with an approval between the quote and the signature (30–60 s): **`limitOrders: "include"`, `rfq:
+"exclude"`.** Limit orders are where the price is (+15 to +59 bps on the long tail, nothing lost on majors), and their
+fills lasted well past the 30 s quote life in every measurement. RFQ added at most 7 bps on 2 of 20 pairs, two of
+seven RFQ routes did not execute at all, and one expired inside an approval's time; with RFQ included the 10-second
+life also means a review longer than 10 s ends in "quote expired" before anything is signed.
+
+RFQ for listing only (dry quotes with `rfq: "include"`, execution without) is not offered: the list would show a price
+the execution quote, asking without RFQ, may not reach.
 
 ## Gas: `gasEstimate`
 

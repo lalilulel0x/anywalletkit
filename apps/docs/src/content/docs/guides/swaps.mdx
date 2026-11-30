@@ -352,6 +352,13 @@ const kyber = kyberswapProvider({ apiKey: process.env.KYBERSWAP_API_KEY, rpcUrls
   router can warn about a bad route even when your app has no price for the tokens.
 - `destAmount` is KyberSwap's quote, a ceiling: executed outputs come a few basis points under it, and
   KyberSwap keeps any output above the quote.
+- **Limit orders and RFQ makers.** Both are left out by default. `limitOrders: 'include'` adds KyberSwap's
+  limit orders, which pay where makers post orders above the pools, mostly on long-tail tokens (+15 to +59
+  bps measured on DRV). `rfq: 'include'` adds RFQ market makers. Such a route is marked in
+  `providerData.offchain` and lives shorter: 10 s with an RFQ maker, 30 s with a limit order. A maker quote or
+  order that no longer fills is refused as `quote_expired` before signing. Checks are unchanged. For an app
+  with an approval before the swap, use `limitOrders: 'include'` and leave RFQ out; the package README has the
+  measurements.
 
 ### CoW Protocol
 

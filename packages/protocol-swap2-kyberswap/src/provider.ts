@@ -5,7 +5,7 @@ import type {Asset, CrossChainProvider, IntentRef, IntentStatus, Quote, QuotePar
 import {ccAssetByToken} from "@anywalletkit/swap2-assets";
 import {WRAPPED_NATIVE} from "@anywalletkit/protocol-swap2-wrap/provider";
 import {describeKyberActivity} from "./activity.js";
-import {KYBER_NATIVE, KYBER_ROUTER_ABI, KYBER_ROUTER_V2, KYBER_ROUTER_V3, checkKyberTransaction, kyberApiSlippage, kyberChain, kyberExactAllowanceOnly, kyberMinimum, kyberNativeSwaps} from "./router.js";
+import {KYBER_LIMIT_ORDER_SOURCES, KYBER_NATIVE, KYBER_RFQ_SOURCES, KYBER_ROUTER_ABI, KYBER_ROUTER_V2, KYBER_ROUTER_V3, checkKyberTransaction, kyberApiSlippage, kyberChain, kyberExactAllowanceOnly, kyberMinimum, kyberNativeSwaps, kyberSourceKind} from "./router.js";
 
 /**
  * KyberSwap Aggregator (docs.kyberswap.com) as a same-chain swap2 provider: exact-input swaps on the chains in
@@ -62,11 +62,36 @@ export interface KyberswapProviderConfig {
   defaultSlippageBps?: number;
   quoteTtlMs?: number;
   timeoutMs?: number;
-  /** Leave RFQ / private-market-maker sources out of routes (short-lived quotes; default true). */
+  /**
+   * RFQ market makers (KyberSwap's "RFQ sources": `pmm-N`, Bebop, Native, Hashflow, …), whose firm quote is signed
+   * when the route is built. Default "exclude". See the README ("RFQ and limit orders") for what including them costs.
+   */
+  rfq?: KyberSourceSetting;
+  /** KyberSwap's own limit orders (`kyberswap-limit-order-v2`), filled from an off-chain order book. Default "exclude". */
+  limitOrders?: KyberSourceSetting;
+  /**
+   * @deprecated Use `rfq` and `limitOrders`. `false` includes both (KyberSwap's `excludeRFQSources` leaves out RFQ
+   * makers and limit orders together); each of `rfq` / `limitOrders` overrides it for its own sources.
+   */
   excludeRfqSources?: boolean;
   /** KyberSwap source ids to leave out of routes. */
   excludedSources?: readonly string[];
 }
+
+/** Whether a kind of off-chain liquidity may be in a route. */
+export type KyberSourceSetting = "exclude" | "include";
+
+/**
+ * How long a quote whose route uses an RFQ maker stays executable, at most. The API states no expiry; measured
+ * 2026-11-30 (README, "RFQ and limit orders"): one of seven RFQ routes built at the quote ran at 11 s and reverted at
+ * 30 s. The module's `quoteTtlMs` still caps it.
+ */
+export const KYBER_RFQ_TTL_MS = 10_000;
+/**
+ * The same for a route through a KyberSwap limit order: every limit-order route built at the quote still ran at 60 s
+ * (the one followed further: at 91 s, reverting from 121 s). The module's `quoteTtlMs` (default 30 s) still caps it.
+ */
+export const KYBER_LIMIT_ORDER_TTL_MS = 30_000;
 
 interface RouteSummary {
   tokenIn?: string;
@@ -77,7 +102,7 @@ interface RouteSummary {
   amountOutUsd?: string;
   gas?: string;
   extraFee?: {feeAmount?: string; feeReceiver?: string; chargeFeeBy?: string; isInBps?: boolean};
-  route?: {pool?: string; exchange?: string}[][];
+  route?: {pool?: string; exchange?: string; poolType?: string}[][];
   routeID?: string;
   [k: string]: unknown;
 }
@@ -88,6 +113,9 @@ const same = (a: unknown, b: string): boolean => isAddr(a) && a.toLowerCase() ==
 const sameText = (a: string, b: string): boolean => a.length === b.length && a.toLowerCase() === b.toLowerCase();
 const sameAmount = (a: string, b: string): boolean => /^\d{1,80}$/.test(a) && /^\d{1,80}$/.test(b) && BigInt(a) === BigInt(b);
 const apiToken = (t: string): string => (t === ZERO ? KYBER_NATIVE : t);
+/** "rfq" / "limit-order" / both, as a refusal names them. */
+const offchainName = (offchain: string): string =>
+  offchain.includes("rfq") && offchain.includes("limit-order") ? "market maker's quote or limit order" : offchain.includes("rfq") ? "market maker's quote" : "limit order";
 /** An API text as it may appear in a refusal: one line, at most 120 characters. */
 const short = (s: unknown): string => String(s ?? "").replace(/\s+/g, " ").slice(0, 120);
 
@@ -140,6 +168,14 @@ function revertString(e: unknown): string | null {
 }
 
 export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossChainProvider {
+  const legacy: KyberSourceSetting = config.excludeRfqSources === false ? "include" : "exclude";
+  const setting = (v: unknown, name: string): KyberSourceSetting => {
+    if (v === undefined) return legacy;
+    if (v !== "exclude" && v !== "include") throw new TypeError(`kyberswap: ${name} must be "exclude" or "include"`);
+    return v;
+  };
+  const rfqSetting = setting(config.rfq, "rfq");
+  const limitOrderSetting = setting(config.limitOrders, "limitOrders");
   const baseUrl = (config.baseUrl ?? (config.apiKey ? GATEWAY_BASE_URL : PUBLIC_BASE_URL)).replace(/\/+$/, "");
   const clientId = config.clientId ?? "anywalletkit";
   const slippageDefault = config.defaultSlippageBps ?? DEFAULT_SLIPPAGE_BPS;
@@ -206,11 +242,26 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
     return {ok: true, data: body.data as Record<string, unknown>};
   }
 
-  type RoutesResult = {ok: true; summary: RouteSummary; amountOut: bigint; sources: string[]} | {ok: false; why: string; info?: Swap2RefusalReason | Swap2RefusalInfo};
+  /**
+   * The source filters of every `GET /routes`, dry or for execution, so the route reviewed and the route built draw on
+   * the same liquidity. Both excluded (the default): `excludeRFQSources=true`, as in 0.2.0. Limit orders without RFQ:
+   * the chain's RFQ sources (`KYBER_RFQ_SOURCES`) in `excludedSources`; RFQ without limit orders: the limit-order source
+   * there instead; both included: no filter.
+   */
+  function sourceFilters(q: URLSearchParams, chainId: number): void {
+    const excluded: string[] = [];
+    if (rfqSetting === "exclude" && limitOrderSetting === "exclude") q.set("excludeRFQSources", "true");
+    else if (rfqSetting === "exclude") excluded.push(...(Object.prototype.hasOwnProperty.call(KYBER_RFQ_SOURCES, chainId) ? KYBER_RFQ_SOURCES[chainId]! : []));
+    else if (limitOrderSetting === "exclude") excluded.push(...KYBER_LIMIT_ORDER_SOURCES);
+    for (const s of config.excludedSources ?? []) if (!excluded.includes(s)) excluded.push(s);
+    if (excluded.length) q.set("excludedSources", excluded.join(","));
+  }
+
+  type Offchain = {rfq: boolean; limitOrder: boolean};
+  type RoutesResult = {ok: true; summary: RouteSummary; amountOut: bigint; sources: string[]; offchain: Offchain} | {ok: false; why: string; info?: Swap2RefusalReason | Swap2RefusalInfo};
   async function routes(chainId: number, tokenIn: string, tokenOut: string, amountIn: bigint, signal?: AbortSignal): Promise<RoutesResult> {
     const q = new URLSearchParams({tokenIn: apiToken(tokenIn), tokenOut: apiToken(tokenOut), amountIn: amountIn.toString(), gasInclude: "true"});
-    if (config.excludeRfqSources ?? true) q.set("excludeRFQSources", "true");
-    if (config.excludedSources?.length) q.set("excludedSources", config.excludedSources.join(","));
+    sourceFilters(q, chainId);
     const r = await api(`${baseUrl}/${kyberChain(chainId)!.slug}/api/v1/routes?${q}`, {method: "GET"}, signal);
     if (!r.ok) return r;
     const summary = r.data.routeSummary as RouteSummary | undefined;
@@ -228,18 +279,24 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
     }
     const amountOut = uint(summary.amountOut);
     if (amountOut === null || amountOut <= 0n) return {ok: false, why: "the route pays nothing", info: "no_route"};
-    const sources = [...new Set((summary.route ?? []).flat().map((h) => h?.exchange).filter((x): x is string => typeof x === "string"))].slice(0, 6).map((s) => s.slice(0, 40));
-    return {ok: true, summary, amountOut, sources};
+    const hops = Array.isArray(summary.route) ? summary.route.flat().filter((h) => h && typeof h === "object") : [];
+    const sources = [...new Set(hops.map((h) => h.exchange).filter((x): x is string => typeof x === "string"))].slice(0, 6).map((s) => s.slice(0, 40));
+    const kinds = new Set(hops.map((h) => kyberSourceKind(chainId, h.exchange, h.poolType)));
+    return {ok: true, summary, amountOut, sources, offchain: {rfq: kinds.has("rfq"), limitOrder: kinds.has("limit-order")}};
   }
 
-  /** Why the swap reverts for `sender` now: the price (the router's minimum check), the wallet's input, or the revert as it is. */
-  async function revertReason(chainId: number, sender: string, quoted: NonNullable<Quote["txRequest"]>, e: unknown): Promise<Error> {
+  /**
+   * Why the swap reverts for `sender` now: the price (the router's minimum check), the wallet's input, an RFQ quote or
+   * limit order in the route that no longer fills, or the revert as it is.
+   */
+  async function revertReason(chainId: number, sender: string, quoted: NonNullable<Quote["txRequest"]>, e: unknown, offchain?: string): Promise<Error> {
     const text = revertString(e);
     if (text && /return amount is not enough|min return/i.test(text)) {
       return refusal("price_check_failed", "kyberswap: the price moved past your minimum. Nothing was sent; refresh the quote.");
     }
     const lack = await inputShortfall(chainId, sender, quoted).catch(() => null);
     if (lack) return refusal("simulation_failed", lack);
+    if (offchain) return refusal("quote_expired", `kyberswap: the ${offchainName(offchain)} in this route no longer fills (expired or taken). Nothing was sent; refresh the quote.`);
     return refusal("simulation_failed", `kyberswap: the swap would revert now (${short(text ?? (e instanceof Error ? e.message : "revert"))}). Nothing was sent; refresh the quote.`);
   }
 
@@ -394,6 +451,9 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
 
       // The route's own gas figure, for comparing routes; execution still sends the account's own estimate.
       const gasEstimate = kyberGasEstimate(r.summary.gas);
+      // A route through an RFQ maker or a limit order lives no longer than that liquidity (KYBER_RFQ_TTL_MS, KYBER_LIMIT_ORDER_TTL_MS).
+      const offchain = [...(r.offchain.rfq ? ["rfq"] : []), ...(r.offchain.limitOrder ? ["limit-order"] : [])].join(",");
+      const life = Math.min(ttl, ...(r.offchain.rfq ? [KYBER_RFQ_TTL_MS] : []), ...(r.offchain.limitOrder ? [KYBER_LIMIT_ORDER_TTL_MS] : []));
       const base = {
         provider: "kyberswap",
         intentId: `kyberswap:${chainId}`,
@@ -407,7 +467,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
         ...(gasEstimate !== undefined ? {gasEstimate, gasEstimateSource: "venue" as const} : {}),
         etaSeconds: 15,
         reliability: 0.95,
-        validUntilMs: Date.now() + ttl,
+        validUntilMs: Date.now() + life,
       } satisfies Partial<Quote>;
       const providerData: Record<string, string> = {
         amountOut: r.amountOut.toString(),
@@ -415,6 +475,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
         apiSlippageBps: String(apiBps),
         ...(typeof r.summary.routeID === "string" ? {routeId: r.summary.routeID.slice(0, 80)} : {}),
         ...(r.sources.length ? {sources: r.sources.join(",")} : {}),
+        ...(offchain ? {offchain} : {}),
       };
       // The router's quoteValues reads priceImpactBps into the user's "be careful" warning (Unichain USDC → JUP: −78 %).
       const lossBps = kyberValueLossBps(r.summary.amountInUsd, r.summary.amountOutUsd);
@@ -441,6 +502,15 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
       if (!built.ok) return refuse(`build: ${built.why}`, built.info);
       const b = built.data;
       if (uint(b.amountIn) !== amountIn) return refuse("the build spends another amount", "price_check_failed");
+      // An RFQ maker signs (or the route falls back to the pool KyberSwap named after it) only now, and a limit order is
+      // picked now: the build's amountOut is what this route pays, never more than the quote shown.
+      let destAmount = r.amountOut;
+      if (offchain) {
+        const builtOut = uint(b.amountOut);
+        if (builtOut === null) return refuse("malformed build response", "upstream_unavailable");
+        if (builtOut < minOut || builtOut < floor) return refuse(`the ${offchainName(offchain)} came in under the minimum when the route was built (${builtOut} < ${minOut}); refresh the quote`, "price_check_failed");
+        if (builtOut < destAmount) destAmount = builtOut;
+      }
       if (same(b.routerAddress, KYBER_ROUTER_V3)) return refuse("Kyber router V3 not supported yet", "policy_refused");
       const value = uint(b.transactionValue ?? "0");
       if (value === null || typeof b.data !== "string") return refuse("malformed build response", "upstream_unavailable");
@@ -476,6 +546,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
       }
       return {
         ...base,
+        destAmount: destAmount.toString(),
         minDestAmount: decoded.minReturnAmount.toString(),
         txRequest: {
           to: KYBER_ROUTER_V2,
@@ -504,7 +575,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
       try {
         await rpc(chainId, "eth_call", [{from: sender, to: quoted.to, data: quoted.data, value: `0x${BigInt(quoted.value ?? "0").toString(16)}`}, "latest"]);
       } catch (e) {
-        if ((e as {rpc?: boolean}).rpc) throw await revertReason(chainId, sender, quoted, e);
+        if ((e as {rpc?: boolean}).rpc) throw await revertReason(chainId, sender, quoted, e, typeof quote.providerData?.offchain === "string" ? quote.providerData.offchain : undefined);
         throw withReason(new Error("kyberswap: the swap cannot be simulated (no RPC answered). Nothing was sent; try again."), refusalOf(e) ?? "upstream_unavailable");
       }
     },

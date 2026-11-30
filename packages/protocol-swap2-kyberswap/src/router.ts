@@ -59,6 +59,54 @@ export const KYBER_CHAINS: Readonly<Record<number, {slug: string; name: string; 
   99901: {slug: "elysium", name: "Elysium", build: "lite"},
 });
 
+/** KyberSwap's own limit orders: makers' signed orders kept off-chain, filled on-chain by the executor (the active source id). */
+export const KYBER_LIMIT_ORDER_SOURCES: readonly string[] = Object.freeze(["kyberswap-limit-order-v2"]);
+
+/**
+ * KyberSwap's RFQ sources per chain — private market makers whose firm quote is signed when the route is built: the
+ * sources tagged "RFQ sources" in KyberSwap's own source list (`ks-setting.kyberswap.com/api/v1/dexes`, read
+ * 2026-11-30). `excludeRFQSources=true` leaves out these and the limit orders together; this list is how the provider
+ * asks for limit orders without RFQ (`limitOrders: "include"`, `rfq: "exclude"`). An empty list: the chain had no RFQ
+ * source. A source KyberSwap adds later is still recognised in a route by `kyberSourceKind` (its `poolType`, or an
+ * RFQ-like id), so the quote is marked and timed as RFQ; only the request would not leave it out.
+ */
+export const KYBER_RFQ_SOURCES: Readonly<Record<number, readonly string[]>> = Object.freeze({
+  1: ["bebop", "clear-rfq", "hashflow-v3", "native-v1", "native-v2", "pmm-1", "pmm-10", "pmm-11", "pmm-12", "pmm-18", "pmm-2", "pmm-20", "pmm-3", "pmm-4", "pmm-5", "pmm-6", "pmm-7", "pmm-8", "swaap-v2"],
+  8453: ["bebop", "hashflow-v3", "native-v1", "native-v2", "pmm-1", "pmm-13", "pmm-14", "pmm-18", "pmm-19", "pmm-2", "pmm-20", "pmm-21", "pmm-4", "pmm-5", "pmm-8"],
+  56: ["bebop", "hashflow-v3", "native-v1", "native-v2", "pmm-1", "pmm-10", "pmm-13", "pmm-18", "pmm-19", "pmm-2", "pmm-20", "pmm-5", "pmm-8", "swaap-v2"],
+  42161: ["bebop", "hashflow-v3", "native-v1", "native-v2", "pmm-13", "pmm-2", "pmm-21", "pmm-5", "pmm-6", "pmm-7", "pmm-8", "swaap-v2"],
+  10: ["bebop", "pmm-13", "swaap-v2"],
+  137: ["bebop", "native-v1", "pmm-5", "pmm-8", "swaap-v2"],
+  43114: ["bebop", "dexalot", "hashflow-v3", "native-v1", "pmm-4", "swaap-v2"],
+  59144: ["native-v1", "swaap-v2"],
+  146: ["swaap-v2"],
+  80094: ["bebop"],
+  130: [],
+  999: ["bebop"],
+  9745: [],
+  143: ["native-v2", "swaap-v2"],
+  4326: [],
+  4663: ["bebop", "native-v2", "pmm-18", "pmm-19", "pmm-20", "swaap-v2"],
+  5042: ["pmm-13"],
+  99901: [],
+});
+
+/** Source ids that look like RFQ wherever KyberSwap lists them (a source added after the list above was read). */
+const RFQ_LIKE = /^(?:pmm-\d+|kyber-pmm|native-v\d+|bebop|hashflow(?:-v\d+)?|swaap-v\d+|clipper|dexalot|mx-trading|[a-z0-9-]*-rfq|rfq-[a-z0-9-]*)$/;
+
+/**
+ * What a route hop's liquidity is: an RFQ market maker, a KyberSwap limit order, or anything else (a pool, a
+ * proprietary AMM). Read from the hop as `GET /routes` returns it: `poolType` ("orderbook" for an RFQ maker,
+ * "limit-order" for a limit order) or the source id — the part before "/" when KyberSwap names a fallback after it
+ * ("pmm-19/uniswapv3": the maker, and the pool the route falls back to when the maker does not sign).
+ */
+export function kyberSourceKind(chainId: number, exchange: unknown, poolType?: unknown): "rfq" | "limit-order" | "pool" {
+  const id = typeof exchange === "string" ? exchange.split("/")[0]! : "";
+  if (poolType === "limit-order" || /^kyberswap-limit-order(?:-v\d+)?$/.test(id)) return "limit-order";
+  const listed = Object.prototype.hasOwnProperty.call(KYBER_RFQ_SOURCES, chainId) ? KYBER_RFQ_SOURCES[chainId]! : [];
+  return poolType === "orderbook" || listed.includes(id) || RFQ_LIKE.test(id) ? "rfq" : "pool";
+}
+
 /** The chain entry for an id, never an inherited property. */
 export function kyberChain(chainId: number): (typeof KYBER_CHAINS)[number] | undefined {
   return Object.prototype.hasOwnProperty.call(KYBER_CHAINS, chainId) ? KYBER_CHAINS[chainId] : undefined;
