@@ -2,9 +2,17 @@
 
 Thanks for your interest in Any Wallet Kit.
 
-## Pull requests: not accepted yet
+## Modules: by application for now
 
-The SDK is pre-1.0 and its module contribution process is not open yet. Pull requests from outside the core team are closed automatically, with a pointer back here. Please don't take it personally: when contributions open, this file will describe how a module gets in (conformance suites, a registry entry and a named maintainer).
+Module contributions will open to everyone later. While the SDK is pre-1.0 they come in by application:
+
+1. **Apply** with the [Module proposal](https://github.com/ultratestbro/anywalletkit/issues/new?template=module-proposal.yml) form: the protocol, the chains, its official API and contracts, and who will maintain the module.
+2. **Once accepted**, build the module in your own repository and npm scope ([Build your own module](https://docs.anywallet.tech/build-with-ai/own-module/)), on the protocol's official API and contracts, and run `@anywalletkit/conformance` against it.
+3. **Publish it** to npm from your repository's CI with provenance, and swap a small amount through it once on mainnet.
+4. **Open one pull request** that adds it to `registry/external.json` (and the `registry/modules.json` that `pnpm registry` writes). Link the conformance run, the npm package and the transaction.
+5. We review it, merge it, and the module is listed as Community.
+
+Other pull requests from outside the core team are closed automatically, with a pointer back here; an accepted applicant's pull requests stay open.
 
 ## Issues: welcome
 

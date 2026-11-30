@@ -1,7 +1,10 @@
 name: pr-policy
-# Outside pull requests are not accepted yet (CONTRIBUTING.md): close them with
-# a pointer to issues. Runs on pull_request_target but never checks out or runs
-# the PR's code — it only comments and closes.
+# Outside pull requests are by application for now (CONTRIBUTING.md): close
+# them with a pointer to the Module proposal form. An accepted applicant's
+# GitHub login goes into the repository variable INVITED_CONTRIBUTORS, a JSON
+# array (`gh variable set INVITED_CONTRIBUTORS --body '["login"]'`), and their
+# pull requests stay open. Runs on pull_request_target but never checks out or
+# runs the PR's code — it only comments and closes.
 # Dependabot's PRs stay open (its author_association is NONE): they go through
 # the normal `ci` checks and the owner's review like any other change. The PR
 # author's login is set by GitHub, so no outside PR can pass as dependabot[bot].
@@ -15,7 +18,7 @@ permissions:
 
 jobs:
   close:
-    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) && !contains(fromJSON(vars.INVITED_CONTRIBUTORS || '[]'), github.event.pull_request.user.login) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -24,8 +27,8 @@ jobs:
             const { owner, repo } = context.repo
             const number = context.payload.pull_request.number
             await github.rest.issues.createComment({ owner, repo, issue_number: number, body: [
-              'Thanks for taking the time! Any Wallet Kit does not accept outside pull requests yet, so this one is closed automatically.',
+              'Thanks for taking the time! Module contributions to Any Wallet Kit are by application for now (they will open to everyone later), so this pull request is closed automatically.',
               '',
-              'Please open an issue instead — bug reports and module requests are welcome there. Security problems go through private vulnerability reporting (see SECURITY.md), never a public issue or PR.',
+              'To build a module, apply with the Module proposal form: https://github.com/ultratestbro/anywalletkit/issues/new?template=module-proposal.yml — the steps are in CONTRIBUTING.md. Bug reports and requests are welcome as issues. Security problems go through private vulnerability reporting (see SECURITY.md), never a public issue or PR.',
             ].join('\n') })
             await github.rest.pulls.update({ owner, repo, pull_number: number, state: 'closed' })

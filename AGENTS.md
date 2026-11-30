@@ -526,7 +526,7 @@ venue contracts), quote before every write, log hashes and addresses only, call 
   plus `describeProtocolBehaviour` for swap2 modules and `createMockAccount()` for unit tests.
 - Ship a `module.json` (`name`, `type`, `chains`, `tier: "community"`, `maintainers` as GitHub handles (`"@you"`), `conformance: "0.x"`,
   `repo`, `description`, `addedAt`). Modules live in **your own repository and npm scope**; the SDK
-  repo does not accept pull requests yet. The registry lists external modules from `registry/external.json`.
+  repo takes outside pull requests by application only for now (CONTRIBUTING.md). The registry lists external modules from `registry/external.json`.
 
 ## Pitfalls
 

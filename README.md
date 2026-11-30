@@ -190,7 +190,7 @@ reproducible from `commit` alone).
 
 ## Contributing and security
 
-Outside pull requests are not accepted yet — issues are welcome
+Module contributions are by application for now and will open to everyone later; issues are welcome
 ([CONTRIBUTING.md](CONTRIBUTING.md)). Report vulnerabilities privately:
 [SECURITY.md](SECURITY.md).
 
