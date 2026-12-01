@@ -10,6 +10,16 @@ release by itself: you take these changes when you bump. Each package's CHANGELO
 the lines marked **Breaking** are the ones that need something from you. This page groups them by what
 your app does.
 
+## 2026-12-01: Layerswap
+
+Nothing to change in code unless you opt in.
+
+- **New: `@anywalletkit/protocol-swap2-layerswap`**: Layerswap cross-chain transfers from 45 EVM chains, Solana, TON,
+  Tron and Bitcoin to any chain Layerswap serves. Keyless (`layerswapProvider()`; an API key only attributes swaps),
+  and `remoteProvider({name: 'layerswap', baseUrl, ...layerswapPins})` behind a backend. Its execution quote creates
+  the swap at Layerswap (an unfunded one expires after 6 h), so ask for it when the user is about to confirm. A Solana
+  account signs through `sendSerializedTransaction`. See [Swaps → Layerswap](/guides/swaps/#layerswap).
+
 ## 2026-11-30: KyberSwap limit orders
 
 Nothing is required: `protocol-swap2-kyberswap` 0.3.0 without the new options sends the same requests as 0.2.0.

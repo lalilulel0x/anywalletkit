@@ -216,6 +216,8 @@ const layerswap = layerswapProvider() // or { apiKey } on a server, or { baseUrl
   any deposit-address venue. Funds are with Layerswap between the deposit and the payout.
 - **Unfilled swaps** are refunded to the source address in the source token, minus the refund's
   network fee; status reports `refund-pending` / `refunded`. Keep the swap id for support.
+- **Solana accounts** sign Layerswap's transaction through `sendSerializedTransaction`; with
+  `wallet-solana`, map it to `account.sendSerialized(tx, serializedGuardFromExecution(expect))`.
 - **Behind a backend:** `remoteProvider({ name: 'layerswap', baseUrl, ...layerswapPins })`.
 
 ### 0x

@@ -1,5 +1,0 @@
----
-"@anywalletkit/protocol-swap2-layerswap": minor
----
-
-New module: Layerswap cross-chain transfers from 45 EVM chains, Solana, TON, Tron and Bitcoin to any chain Layerswap serves. EVM pays the pinned Layerswap Depository (exact approval; `depositERC20` / `depositNative` rebuilt byte for byte with a pinned solver receiver); Solana signs Layerswap's prepared legacy transfer after it is read instruction by instruction (one transfer of the input to the deposit address, the swap's memo, token accounts derived on the device); TON and Tron send a transfer with the swap's memo; Bitcoin pays a deposit address minted for the swap. The swap record (networks, tokens, recipient, sender, amount) is held to the request at creation, before the build and before the signature, and the deposit's memo must name that swap; Solana priority fees are capped; integrator fees and gas top-ups that were not asked for are refused; one deposit per swap; `layerswapPins` with an on-device `verifyQuote` for `remoteProvider`.
