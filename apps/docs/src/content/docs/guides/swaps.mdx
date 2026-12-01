@@ -52,6 +52,7 @@ app, and each provider also works on its own without the router.
 | `jupiter` | Solana aggregator (Metis) | Same-chain Solana swaps; instructions from Jupiter's `/build`, checked and assembled locally, no Jupiter fee; key optional |
 | `fynd` | EVM aggregator (Propeller Heads) | Same-chain swaps on Ethereum, Base, Arbitrum, BNB Chain, Polygon, Unichain, Robinhood Chain, Arc and Elysium through the Tycho router; key or your own Fynd server. Its outputs are under the [Fynd License](https://github.com/propeller-heads/fynd/blob/main/LICENSE.md): read it before you ship |
 | `relay` | Intents (Relay depository) | EVM → EVM bridging and cross-chain swaps on 29 chains, native coin and ERC-20; the order is verified on the device and the deposit built locally; no key ([below](#relay)) |
+| `layerswap` | Solver bridge (Layerswap) | From 45 EVM chains, Solana, TON, Tron and Bitcoin to any chain Layerswap serves — USDT between TON, Tron and EVM chains, BTC into WBTC, USDC between EVM chains and Solana; every swap read back and its deposit checked on the device; no key needed ([below](#layerswap)) |
 | `zeroex` | EVM aggregator (0x Swap API v2) | Same-chain swaps on Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche, BNB Smart Chain and Monad through Permit2 and the 0x Settler; needs a 0x API key on your backend, and an RPC for the chain ([below](#0x)) |
 | `kyberswap` | EVM aggregator (KyberSwap) | Same-chain swaps on 18 EVM chains through MetaAggregationRouterV2, no integrator fee; keyless or an API key on your backend; the calldata is checked on the device and simulated before any approval ([below](#kyberswap)) |
 | `across` | Intents (Across SpokePool) | EVM → EVM bridging of the same asset (USDC, USDT / USDT0, ETH, WBTC) between 17 chains, filled by Across relayers in seconds; a plain deposit built and verified on the device; API key on your server ([below](#across)) |
@@ -184,6 +185,38 @@ const relay = relayProvider() // or { baseUrl: 'https://your-backend.example/rel
   other quotes.
 - **One deposit per order.** Cleared order ids are remembered for the JS realm; pass `clearedStore`
   to keep them across app restarts.
+
+### Layerswap
+
+`@anywalletkit/protocol-swap2-layerswap` talks to Layerswap's v2 API. Layerswap is a solver bridge:
+one source transaction funds a swap Layerswap keeps under an id, and Layerswap pays the recipient
+on the destination chain from its own liquidity (or refunds the source address). The deposit names
+only the swap, so the module holds Layerswap's record of it to the request — networks, tokens,
+recipient, sender and amount — when the swap is created, before the build and right before the
+signature, and checks the deposit itself (the memo must name this swap):
+
+```ts
+import { layerswapProvider } from '@anywalletkit/protocol-swap2-layerswap'
+
+const layerswap = layerswapProvider() // or { apiKey } on a server, or { baseUrl } for your proxy
+```
+
+| Source | What the account signs |
+|---|---|
+| EVM (45 chains) | an exact approval to the pinned Layerswap Depository, then `depositERC20` / `depositNative`, rebuilt byte for byte with a pinned receiver |
+| Solana | Layerswap's prepared transfer, read instruction by instruction: one transfer of the input to the deposit address, the swap's memo |
+| TON, Tron | a transfer (TON, jetton, TRX, TRC-20) to Layerswap's address with the swap's memo |
+| Bitcoin | a send of the input to the address minted for the swap |
+
+- **Quotes.** Display quotes create nothing (`GET /quote`); the execution quote creates the swap and
+  is the one reviewed (Layerswap prices again at creation). An integrator fee or a gas top-up the
+  module did not ask for is refused.
+- **Trust.** Where Layerswap pays out is its own record: the read-back refuses a swap created for
+  another recipient, but an API that answers one record and pays from another is trusted, as with
+  any deposit-address venue. Funds are with Layerswap between the deposit and the payout.
+- **Unfilled swaps** are refunded to the source address in the source token, minus the refund's
+  network fee; status reports `refund-pending` / `refunded`. Keep the swap id for support.
+- **Behind a backend:** `remoteProvider({ name: 'layerswap', baseUrl, ...layerswapPins })`.
 
 ### 0x
 

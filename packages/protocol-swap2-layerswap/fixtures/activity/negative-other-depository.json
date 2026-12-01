@@ -1,0 +1,31 @@
+{
+  "note": "The same selector on the other LayerswapDepository deployment (0x8f00…B038, whitelisting only its own owner): not the pinned contract, so not recognized (synthetic, built from the 2026-12-01 deposit above)",
+  "own": [
+    "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb"
+  ],
+  "tx": {
+    "chain": "eip155:1",
+    "hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "time": 1796066543,
+    "status": "confirmed",
+    "address": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+    "from": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+    "to": "0x8f00775a2f77be88770e2be1a9143aa31d44b038",
+    "nativeValue": "38994158002586123",
+    "transfers": [
+      {
+        "token": null,
+        "from": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+        "to": "0x8f00775a2f77be88770e2be1a9143aa31d44b038",
+        "amount": "38994158002586123"
+      }
+    ],
+    "call": {
+      "to": "0x8f00775a2f77be88770e2be1a9143aa31d44b038",
+      "selector": "0x80a6de92"
+    }
+  },
+  "expect": {
+    "kind": "bridge"
+  }
+}

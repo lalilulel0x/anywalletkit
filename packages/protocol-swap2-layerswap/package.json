@@ -1,0 +1,48 @@
+{
+  "name": "@anywalletkit/protocol-swap2-layerswap",
+  "version": "0.0.0",
+  "description": "Layerswap cross-chain transfers for Any Wallet Kit: from EVM through the pinned Layerswap Depository (call rebuilt byte for byte, receiver pinned), from Solana (the prepared transfer read instruction by instruction), TON and Tron (transfer with the swap's memo) and Bitcoin (a deposit address per swap), to any chain Layerswap serves — every swap read back and held to the request before a deposit is signed.",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.anywallet.tech",
+  "bugs": { "url": "https://github.com/ultratestbro/anywalletkit/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/ultratestbro/anywalletkit.git", "directory": "packages/protocol-swap2-layerswap" },
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./config": { "types": "./dist/config.d.ts", "import": "./dist/config.js", "require": "./dist/config.cjs" },
+    "./verify": { "types": "./dist/verify.d.ts", "import": "./dist/verify.js", "require": "./dist/verify.cjs" },
+    "./provider": { "types": "./dist/provider.d.ts", "import": "./dist/provider.js", "require": "./dist/provider.cjs" },
+    "./pins": { "types": "./dist/pins.d.ts", "import": "./dist/pins.js", "require": "./dist/pins.cjs" },
+    "./protocol": { "types": "./dist/protocol.d.ts", "import": "./dist/protocol.js", "require": "./dist/protocol.cjs" },
+    "./activity": { "types": "./dist/activity.d.ts", "import": "./dist/activity.js", "require": "./dist/activity.cjs" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "module.json"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@anywalletkit/protocol-swap2-core": "workspace:*",
+    "@anywalletkit/swap2-assets": "workspace:*",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "viem": "^2.57.2"
+  },
+  "peerDependencies": { "@anywalletkit/core": "workspace:*" },
+  "devDependencies": {
+    "@types/node": "^22",
+    "vitest": "^5.1.0",
+    "@anywalletkit/conformance": "workspace:*",
+    "@anywalletkit/core": "workspace:*"
+  },
+  "keywords": ["swap2", "bridge", "layerswap", "cross-chain", "solana", "ton", "tron", "bitcoin", "anywalletkit"],
+  "publishConfig": { "access": "public", "provenance": true }
+}

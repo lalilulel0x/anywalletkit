@@ -1,0 +1,182 @@
+{
+  "module": "@anywalletkit/protocol-swap2-layerswap",
+  "sources": [
+    {
+      "id": "networks",
+      "type": "http-json",
+      "url": "https://api.layerswap.io/api/v2/networks",
+      "path": "data",
+      "itemKey": "name",
+      "label": "Layerswap networks (api.layerswap.io/api/v2/networks): chains, tokens, decimals"
+    },
+    {
+      "id": "openapi",
+      "type": "http-text",
+      "url": "https://api.layerswap.io/swagger/v2/swagger.json",
+      "label": "Layerswap v2 OpenAPI (request and response fields)"
+    },
+    {
+      "id": "depository-source",
+      "type": "github-file",
+      "repo": "layerswap/layerswap-depository",
+      "path": "evm/src/LayerswapDepository.sol",
+      "label": "LayerswapDepository.sol (deposit functions, whitelist)"
+    },
+    {
+      "id": "docs-depository",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/api/funding/depository.md",
+      "label": "Layerswap docs · fund via the Depository"
+    },
+    {
+      "id": "docs-solana",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/api/funding/networks/solana.md",
+      "label": "Layerswap docs · Solana deposit (legacy transaction, memo)"
+    },
+    {
+      "id": "docs-ton",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/api/funding/networks/ton.md",
+      "label": "Layerswap docs · TON deposit (comment)"
+    },
+    {
+      "id": "docs-tron",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/api/funding/networks/tron.md",
+      "label": "Layerswap docs · Tron deposit (memo in raw_data.data)"
+    },
+    {
+      "id": "docs-bitcoin",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/api/funding/networks/bitcoin.md",
+      "label": "Layerswap docs · Bitcoin deposit"
+    },
+    {
+      "id": "docs-lifecycle",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/concepts/swap-lifecycle.md",
+      "label": "Layerswap docs · swap lifecycle and statuses"
+    },
+    {
+      "id": "docs-errors",
+      "type": "http-text",
+      "url": "https://docs.layerswap.io/api/errors.md",
+      "label": "Layerswap docs · error codes"
+    },
+    {
+      "id": "depository-code-1",
+      "type": "evm-code",
+      "chainId": 1,
+      "address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "label": "LayerswapDepository code · Ethereum"
+    },
+    {
+      "id": "depository-whitelist-1",
+      "type": "evm-call",
+      "chainId": 1,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "getWhitelistedAddresses()",
+      "decode": "raw",
+      "label": "LayerswapDepository getWhitelistedAddresses() · Ethereum (pinned: 0x2fc6…befe, 0x08b0…1e65)"
+    },
+    {
+      "id": "depository-code-8453",
+      "type": "evm-code",
+      "chainId": 8453,
+      "address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "label": "LayerswapDepository code · Base"
+    },
+    {
+      "id": "depository-whitelist-8453",
+      "type": "evm-call",
+      "chainId": 8453,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "getWhitelistedAddresses()",
+      "decode": "raw",
+      "label": "LayerswapDepository getWhitelistedAddresses() · Base (pinned: 0x2fc6…befe, 0x08b0…1e65)"
+    },
+    {
+      "id": "depository-code-42161",
+      "type": "evm-code",
+      "chainId": 42161,
+      "address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "label": "LayerswapDepository code · Arbitrum"
+    },
+    {
+      "id": "depository-whitelist-42161",
+      "type": "evm-call",
+      "chainId": 42161,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "getWhitelistedAddresses()",
+      "decode": "raw",
+      "label": "LayerswapDepository getWhitelistedAddresses() · Arbitrum (pinned: 0x2fc6…befe, 0x08b0…1e65)"
+    },
+    {
+      "id": "depository-code-10",
+      "type": "evm-code",
+      "chainId": 10,
+      "address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "label": "LayerswapDepository code · OP Mainnet"
+    },
+    {
+      "id": "depository-whitelist-10",
+      "type": "evm-call",
+      "chainId": 10,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "getWhitelistedAddresses()",
+      "decode": "raw",
+      "label": "LayerswapDepository getWhitelistedAddresses() · OP Mainnet (pinned: 0x2fc6…befe, 0x08b0…1e65)"
+    },
+    {
+      "id": "depository-code-56",
+      "type": "evm-code",
+      "chainId": 56,
+      "address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "label": "LayerswapDepository code · BNB Chain"
+    },
+    {
+      "id": "depository-whitelist-56",
+      "type": "evm-call",
+      "chainId": 56,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "getWhitelistedAddresses()",
+      "decode": "raw",
+      "label": "LayerswapDepository getWhitelistedAddresses() · BNB Chain (pinned: 0x2fc6…befe, 0x08b0…1e65)"
+    },
+    {
+      "id": "depository-code-137",
+      "type": "evm-code",
+      "chainId": 137,
+      "address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "label": "LayerswapDepository code · Polygon"
+    },
+    {
+      "id": "depository-whitelist-137",
+      "type": "evm-call",
+      "chainId": 137,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "getWhitelistedAddresses()",
+      "decode": "raw",
+      "label": "LayerswapDepository getWhitelistedAddresses() · Polygon (pinned: 0x2fc6…befe, 0x08b0…1e65)"
+    },
+    {
+      "id": "depository-owner-1",
+      "type": "evm-call",
+      "chainId": 1,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "owner()",
+      "decode": "address",
+      "label": "LayerswapDepository owner() · Ethereum"
+    },
+    {
+      "id": "depository-paused-1",
+      "type": "evm-call",
+      "chainId": 1,
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "signature": "paused()",
+      "decode": "bool",
+      "label": "LayerswapDepository paused() · Ethereum"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ per-package `README.md` (shipped inside each npm package). Do not invent APIs.
 
 An open multichain wallet SDK in TypeScript. One seed (or an external signer) gives accounts on
 EVM (30+ networks), Solana, TON, Tron, Bitcoin, NEAR and Zcash. Protocol modules add swaps and
-bridges (one router over 18 venues), staking, lending, approvals, history and names. React Native
+bridges (one router over 20 venues), staking, lending, approvals, history and names. React Native
 (Hermes) is the primary target; Node ≥ 20 works without polyfills. ESM + CJS, types included.
 
 All packages are `@anywalletkit/*` **on npm** (https://www.npmjs.com/org/anywalletkit), published from
@@ -34,7 +34,7 @@ into the app; never install from GitHub.
 | Seed on the phone (Face ID / passcode) | `secure-storage-react-native` (Expo module: dev build, not Expo Go) |
 | Encrypted backup file / iCloud backup | `seed-vault`, `backup-cloud` |
 | Hermes polyfills | `runtime-hermes` |
-| Swaps and bridges | `protocol-swap2-router` + providers: `protocol-swap2-{lifi,near-intents,thorchain,chainflip,cctp,usdt0,stargate,uniswap,balancer,curve,cow,wrap,jupiter,omniston,fynd,relay,symbiosis,0x,across,kyberswap}`; engine/types in `protocol-swap2-core`; token catalog `swap2-assets` |
+| Swaps and bridges | `protocol-swap2-router` + providers: `protocol-swap2-{lifi,near-intents,thorchain,chainflip,cctp,usdt0,stargate,uniswap,balancer,curve,cow,wrap,jupiter,omniston,fynd,relay,symbiosis,0x,across,kyberswap,layerswap}`; engine/types in `protocol-swap2-core`; token catalog `swap2-assets` |
 | Earn | `protocol-staking-{lido-evm,ssv-evm,tonstakers-ton,spl-stake-pool-solana,native-solana,native-monad,native-near,liquid-near}`, `protocol-lending-{aave-evm,morpho-evm,mellow-evm,kamino-solana,curve-evm}` |
 | Safety and data | `tx-preview-evm`, `tx-preview-solana`, `shutter`, `protocol-approvals-evm`, `history-evm`, `names-ens`, `networks`, `tokens` |
 | dApp connection | `walletconnect-ton` (WalletConnect for TON dApps); `extension-kit` (browser extension) |
@@ -305,6 +305,13 @@ const { status, transactions } = await swaps.getSwap2Status(id)   // poll every 
   always named to Relay (the caller's, else 2 %); one deposit per order (`clearedStore` to survive restarts). Routes that
   swap on the source chain first, order fees, app fees, gas top-ups, destination calls and non-EVM chains are refused. Behind a backend:
   `remoteProvider({ name: 'relay', baseUrl, ...relayPins })`.
+- Layerswap (`layerswapProvider({ apiKey?, baseUrl? })`, no key needed): from 45 EVM chains, Solana, TON, Tron and
+  Bitcoin to any chain Layerswap serves. EVM pays the pinned Layerswap Depository (exact approval, call rebuilt byte for
+  byte, receiver pinned); Solana signs Layerswap's prepared legacy transfer after it is read instruction by instruction;
+  TON / Tron send a transfer with the swap's memo; Bitcoin pays a deposit address per swap. The execution quote CREATES
+  the swap (unfunded swaps expire after 6 h); the swap record is read back and held to the request before the build and
+  before the signature. Layerswap holds the funds until it pays out or refunds the source address. Behind a backend:
+  `remoteProvider({ name: 'layerswap', baseUrl, ...layerswapPins })`.
 - 0x (`zeroExProvider({ apiKey, rpcUrls })` on your server, `zeroExRemoteProvider({ baseUrl, rpcUrls })` in the app;
   conventional env names `ZEROEX_ENABLED` / `ZEROEX_API_KEY`): same-chain exact-input swaps on Ethereum, Base,
   Arbitrum, Optimism, Polygon, Avalanche, BNB Smart Chain and Monad (in the default table since 0.2.0: drop a

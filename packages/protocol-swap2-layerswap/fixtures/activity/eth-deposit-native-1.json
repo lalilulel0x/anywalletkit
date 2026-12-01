@@ -1,0 +1,41 @@
+{
+  "note": "Layerswap depositNative of 0.0390 ETH into the pinned Ethereum Depository (public tx 2026-12-01, swap sequence 0x1ac9bca, receiver 0x2fc6…befe; the depositor is `own`)",
+  "own": [
+    "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb"
+  ],
+  "tx": {
+    "chain": "eip155:1",
+    "hash": "0x254b303a38f2035bdda275add33fae97dab607ba5c779f4989af7f7a54643fe0",
+    "time": 1796066543,
+    "status": "confirmed",
+    "address": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+    "from": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "nativeValue": "38994158002586123",
+    "transfers": [
+      {
+        "token": null,
+        "from": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+        "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+        "amount": "38994158002586123"
+      }
+    ],
+    "fee": "19195652735478",
+    "call": {
+      "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+      "selector": "0x80a6de92"
+    },
+    "block": "26530158"
+  },
+  "expect": {
+    "kind": "bridge",
+    "title": "Bridged ETH",
+    "assetsOut": [
+      {
+        "token": null,
+        "amount": "38994158002586123"
+      }
+    ],
+    "counterparty": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+  }
+}

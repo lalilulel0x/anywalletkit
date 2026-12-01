@@ -1,0 +1,1816 @@
+{
+ "_note": "Layerswap v2 responses of three FUNDED runs on 2026-12-01 (keyless, through this module and the SDK wallets; all three completed on Arbitrum). The wallet's addresses (and the Solana sender's token account), the swap ids, sequence numbers (EVM deposit id, Solana memo, TON comment), creation times and Solana blockhashes are stand-ins, consistent across each case; the on-chain hashes are left out. Every other field, encoding and byte is as Layerswap answered. node URLs, logos and explorer templates removed.",
+ "base-depository-usdc": {
+  "request": {
+   "source_network": "BASE_MAINNET",
+   "source_token": "USDC",
+   "destination_network": "ARBITRUM_MAINNET",
+   "destination_token": "USDC",
+   "amount": 0.1,
+   "source_address": "0xBbb4377dF6FEeA2a22d194e82Adcdc92A36c1D55",
+   "destination_address": "0xBbb4377dF6FEeA2a22d194e82Adcdc92A36c1D55",
+   "refund_address": "0xBbb4377dF6FEeA2a22d194e82Adcdc92A36c1D55",
+   "refuel": false,
+   "use_depository": true
+  },
+  "create": {
+   "deposit_actions": [
+    {
+     "step": "deposit",
+     "status": "action_required",
+     "type": "transfer",
+     "to_address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+     "amount": 0,
+     "order": 0,
+     "amount_in_base_units": "0",
+     "network": {
+      "name": "BASE_MAINNET",
+      "display_name": "Base",
+      "chain_id": "8453",
+      "type": "evm",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "token": {
+       "symbol": "ETH",
+       "display_asset": "ETH",
+       "asset": "ETH",
+       "contract": null,
+       "decimals": 18,
+       "price_in_usd": 1709.35564560316,
+       "precision": 8,
+       "listing_date": "2023-08-02T10:56:49.590891+00:00",
+       "source_rank": 1,
+       "destination_rank": 1,
+       "group": "ETH",
+       "supports_gasless_deposit": false,
+       "gasless_standard": "none"
+      },
+      "metadata": {
+       "listing_date": "2024-09-25T14:56:46.809+00:00",
+       "evm_oracle_contract": "0x420000000000000000000000000000000000000F",
+       "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+       "evm_balance_viewer_contract": "0xb65a146b7C2D5BEec6EE8a5F38C467b5A88b26Dc"
+      },
+      "deposit_methods": [
+       "deposit_address",
+       "wallet"
+      ]
+     },
+     "token": {
+      "symbol": "USDC",
+      "display_asset": "USDC",
+      "asset": "USDC",
+      "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6,
+      "price_in_usd": 0.999513735023401,
+      "precision": 6,
+      "listing_date": "2023-09-14T16:21:22.07463+00:00",
+      "source_rank": 0,
+      "destination_rank": 0,
+      "group": "USDC",
+      "supports_gasless_deposit": true,
+      "gasless_standard": "eip3009"
+     },
+     "fee_token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2023-08-02T10:56:49.590891+00:00",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "call_data": "0xf4371f630000000000000000000000000000000000000000000000000000000000bc4b21000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000000000000000000000000000000000000000186a0",
+     "gas_limit": "74860",
+     "encoded_args": [
+      "0x0000000000000000000000000000000000000000000000000000000000bc4b21",
+      "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "0x2fc617e933a52713247ce25730f6695920b3befe",
+      "0x186a0"
+     ]
+    }
+   ],
+   "swap": {
+    "integrator_fee_splits": [],
+    "id": "11111111-1111-4111-8111-111111111111",
+    "created_date": "2026-12-01T00:00:00.0000000+00:00",
+    "source_network": {
+     "name": "BASE_MAINNET",
+     "display_name": "Base",
+     "chain_id": "8453",
+     "type": "evm",
+     "source_rank": 1,
+     "destination_rank": 1,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2023-08-02T10:56:49.590891+00:00",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2024-09-25T14:56:46.809+00:00",
+      "evm_oracle_contract": "0x420000000000000000000000000000000000000F",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xb65a146b7C2D5BEec6EE8a5F38C467b5A88b26Dc"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2023-09-14T16:21:22.07463+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "destination_address": "0xbbb4377df6feea2a22d194e82adcdc92a36c1d55",
+    "status": "user_transfer_pending",
+    "fail_reason": null,
+    "use_deposit_address": false,
+    "metadata": {
+     "sequence_number": 12340001
+    },
+    "transactions": []
+   },
+   "quote": {
+    "integrator_fee_splits": [],
+    "fee_sponsorship_percentage": 0,
+    "source_network": {
+     "name": "BASE_MAINNET",
+     "display_name": "Base",
+     "chain_id": "8453",
+     "type": "evm",
+     "source_rank": 1,
+     "destination_rank": 1,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2023-08-02T10:56:49.590891+00:00",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2024-09-25T14:56:46.809+00:00",
+      "evm_oracle_contract": "0x420000000000000000000000000000000000000F",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xb65a146b7C2D5BEec6EE8a5F38C467b5A88b26Dc"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2023-09-14T16:21:22.07463+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "receive_amount": 0.095813,
+    "fee_discount": 0,
+    "min_receive_amount": 0.095813,
+    "blockchain_fee": 0.002184,
+    "service_fee": 0.002004,
+    "avg_completion_time": "00:00:03.6699641",
+    "refuel_in_source": 0,
+    "slippage": 0,
+    "rate": 1,
+    "path": [
+     {
+      "provider": "LAYERSWAP",
+      "order": 0
+     }
+    ],
+    "total_fee": 0.004188,
+    "total_fee_in_usd": 0.004185
+   },
+   "refuel": null,
+   "reward": null
+  },
+  "read": {
+   "deposit_actions": [],
+   "swap": {
+    "integrator_fee_splits": [],
+    "id": "11111111-1111-4111-8111-111111111111",
+    "created_date": "2026-12-01T00:00:00.000000+00:00",
+    "source_network": {
+     "name": "BASE_MAINNET",
+     "display_name": "Base",
+     "chain_id": "8453",
+     "type": "evm",
+     "source_rank": 1,
+     "destination_rank": 1,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2023-08-02T10:56:49.590891+00:00",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2024-09-25T14:56:46.809+00:00",
+      "evm_oracle_contract": "0x420000000000000000000000000000000000000F",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xb65a146b7C2D5BEec6EE8a5F38C467b5A88b26Dc"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2023-09-14T16:21:22.07463+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "destination_address": "0xbbb4377df6feea2a22d194e82adcdc92a36c1d55",
+    "status": "user_transfer_pending",
+    "fail_reason": null,
+    "use_deposit_address": false,
+    "metadata": {
+     "sequence_number": 12340001
+    },
+    "transactions": []
+   },
+   "quote": {
+    "integrator_fee_splits": [],
+    "fee_sponsorship_percentage": 0,
+    "source_network": {
+     "name": "BASE_MAINNET",
+     "display_name": "Base",
+     "chain_id": "8453",
+     "type": "evm",
+     "source_rank": 1,
+     "destination_rank": 1,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2023-08-02T10:56:49.590891+00:00",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2024-09-25T14:56:46.809+00:00",
+      "evm_oracle_contract": "0x420000000000000000000000000000000000000F",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xb65a146b7C2D5BEec6EE8a5F38C467b5A88b26Dc"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2023-09-14T16:21:22.07463+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "receive_amount": 0.095813,
+    "fee_discount": 0,
+    "min_receive_amount": 0.095813,
+    "blockchain_fee": 0.002184,
+    "service_fee": 0.002004,
+    "avg_completion_time": "00:00:03.6699641",
+    "refuel_in_source": 0,
+    "slippage": 0,
+    "rate": 1,
+    "path": [
+     {
+      "provider": "LAYERSWAP",
+      "order": 0
+     }
+    ],
+    "total_fee": 0.004188,
+    "total_fee_in_usd": 0.004185
+   },
+   "refuel": null,
+   "reward": null
+  },
+  "depositActions": [
+   {
+    "step": "deposit",
+    "status": "action_required",
+    "type": "transfer",
+    "to_address": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "amount": 0,
+    "order": 0,
+    "amount_in_base_units": "0",
+    "network": {
+     "name": "BASE_MAINNET",
+     "display_name": "Base",
+     "chain_id": "8453",
+     "type": "evm",
+     "source_rank": 1,
+     "destination_rank": 1,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1709.35564560316,
+      "precision": 8,
+      "listing_date": "2023-08-02T10:56:49.590891+00:00",
+      "source_rank": 1,
+      "destination_rank": 1,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2024-09-25T14:56:46.809+00:00",
+      "evm_oracle_contract": "0x420000000000000000000000000000000000000F",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xb65a146b7C2D5BEec6EE8a5F38C467b5A88b26Dc"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "decimals": 6,
+     "price_in_usd": 0.999513735023401,
+     "precision": 6,
+     "listing_date": "2023-09-14T16:21:22.07463+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "fee_token": {
+     "symbol": "ETH",
+     "display_asset": "ETH",
+     "asset": "ETH",
+     "contract": null,
+     "decimals": 18,
+     "price_in_usd": 1709.35564560316,
+     "precision": 8,
+     "listing_date": "2023-08-02T10:56:49.590891+00:00",
+     "source_rank": 1,
+     "destination_rank": 1,
+     "group": "ETH",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "call_data": "0xf4371f630000000000000000000000000000000000000000000000000000000000bc4b21000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000000000000000000000000000000000000000186a0",
+    "gas_limit": "74860",
+    "encoded_args": [
+     "0x0000000000000000000000000000000000000000000000000000000000bc4b21",
+     "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "0x2fc617e933a52713247ce25730f6695920b3befe",
+     "0x186a0"
+    ]
+   }
+  ],
+  "outcome": {
+   "final": "completed",
+   "amountIn": "100000"
+  }
+ },
+ "solana-wallet-usdc": {
+  "request": {
+   "source_network": "SOLANA_MAINNET",
+   "source_token": "USDC",
+   "destination_network": "ARBITRUM_MAINNET",
+   "destination_token": "USDC",
+   "amount": 0.1,
+   "source_address": "3Te1e5HNW9sKtekLNZb87gKEHZDgSFXyVTcUEx857cqr",
+   "destination_address": "0xBbb4377dF6FEeA2a22d194e82Adcdc92A36c1D55",
+   "refund_address": "3Te1e5HNW9sKtekLNZb87gKEHZDgSFXyVTcUEx857cqr",
+   "refuel": false
+  },
+  "create": {
+   "deposit_actions": [
+    {
+     "step": "deposit",
+     "status": "action_required",
+     "type": "transfer",
+     "to_address": "2ZUoHEPcN7bsSXw6YTj85CMrU8xNtcYNGiSMXPLomaa2",
+     "amount": 0.1,
+     "order": 0,
+     "amount_in_base_units": "100000",
+     "network": {
+      "name": "SOLANA_MAINNET",
+      "display_name": "Solana",
+      "chain_id": "",
+      "type": "solana",
+      "source_rank": 7,
+      "destination_rank": 9,
+      "token": {
+       "symbol": "SOL",
+       "display_asset": "SOL",
+       "asset": "SOL",
+       "contract": null,
+       "decimals": 9,
+       "price_in_usd": 73.7512817848627,
+       "precision": 9,
+       "listing_date": "2023-09-14T16:44:58.549571+00:00",
+       "source_rank": 48,
+       "destination_rank": 36,
+       "group": "SOL",
+       "supports_gasless_deposit": false,
+       "gasless_standard": "none"
+      },
+      "metadata": {
+       "listing_date": "2023-02-20T20:00:00+00:00"
+      },
+      "deposit_methods": [
+       "deposit_address",
+       "wallet"
+      ]
+     },
+     "token": {
+      "symbol": "USDC",
+      "display_asset": "USDC",
+      "asset": "USDC",
+      "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "price_in_usd": 0.999507434115909,
+      "precision": 6,
+      "listing_date": "2023-02-21T13:05:40.147669+00:00",
+      "source_rank": 0,
+      "destination_rank": 0,
+      "group": "USDC",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "fee_token": {
+      "symbol": "SOL",
+      "display_asset": "SOL",
+      "asset": "SOL",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 73.7512817848627,
+      "precision": 9,
+      "listing_date": "2023-09-14T16:44:58.549571+00:00",
+      "source_rank": 48,
+      "destination_rank": 36,
+      "group": "SOL",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "call_data": "AAEAAgUkilLJPoO8/hQdLO3uvH8AK+VDYlozM4omqTxjrZewzTwc7VyaYPKhA79OgDw58SDAbhXBRc6OxbpdVHG1YS91c45iVr4aQR7PcO64iWK9MhYcx/Tb1lL4MQM42LqcL4EFSlNQ+F3IgtYUpVZyeIopbd8eq6vQpgZ4iEky9O72oAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpGZuJmstFFzdQTqXZg7VGvoKLDjA1l6LCZo9Y7yc8VlMCBAMCAQAJA6CGAQAAAAAAAwEADzQyMDAwMDAxMjM0MDAwMg==",
+     "encoded_args": []
+    }
+   ],
+   "swap": {
+    "integrator_fee_splits": [],
+    "id": "22222222-2222-4222-8222-222222222222",
+    "created_date": "2026-12-01T00:00:00.0000000+00:00",
+    "source_network": {
+     "name": "SOLANA_MAINNET",
+     "display_name": "Solana",
+     "chain_id": "",
+     "type": "solana",
+     "source_rank": 7,
+     "destination_rank": 9,
+     "token": {
+      "symbol": "SOL",
+      "display_asset": "SOL",
+      "asset": "SOL",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 73.7512817848627,
+      "precision": 9,
+      "listing_date": "2023-09-14T16:44:58.549571+00:00",
+      "source_rank": 48,
+      "destination_rank": 36,
+      "group": "SOL",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-02-20T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2023-02-21T13:05:40.147669+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "destination_address": "0xbbb4377df6feea2a22d194e82adcdc92a36c1d55",
+    "status": "user_transfer_pending",
+    "fail_reason": null,
+    "use_deposit_address": false,
+    "metadata": {
+     "sequence_number": 420000012340002
+    },
+    "transactions": []
+   },
+   "quote": {
+    "integrator_fee_splits": [],
+    "fee_sponsorship_percentage": 0,
+    "source_network": {
+     "name": "SOLANA_MAINNET",
+     "display_name": "Solana",
+     "chain_id": "",
+     "type": "solana",
+     "source_rank": 7,
+     "destination_rank": 9,
+     "token": {
+      "symbol": "SOL",
+      "display_asset": "SOL",
+      "asset": "SOL",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 73.7512817848627,
+      "precision": 9,
+      "listing_date": "2023-09-14T16:44:58.549571+00:00",
+      "source_rank": 48,
+      "destination_rank": 36,
+      "group": "SOL",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-02-20T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2023-02-21T13:05:40.147669+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "receive_amount": 0.095814,
+    "fee_discount": 0,
+    "min_receive_amount": 0.095814,
+    "blockchain_fee": 0.002183,
+    "service_fee": 0.002004,
+    "avg_completion_time": "00:00:04.3693182",
+    "refuel_in_source": 0,
+    "slippage": 0,
+    "rate": 1,
+    "path": [
+     {
+      "provider": "LAYERSWAP",
+      "order": 0
+     }
+    ],
+    "total_fee": 0.004187,
+    "total_fee_in_usd": 0.004184
+   },
+   "refuel": null,
+   "reward": null
+  },
+  "read": {
+   "deposit_actions": [],
+   "swap": {
+    "integrator_fee_splits": [],
+    "id": "22222222-2222-4222-8222-222222222222",
+    "created_date": "2026-12-01T00:00:00.000000+00:00",
+    "source_network": {
+     "name": "SOLANA_MAINNET",
+     "display_name": "Solana",
+     "chain_id": "",
+     "type": "solana",
+     "source_rank": 7,
+     "destination_rank": 9,
+     "token": {
+      "symbol": "SOL",
+      "display_asset": "SOL",
+      "asset": "SOL",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 73.7512817848627,
+      "precision": 9,
+      "listing_date": "2023-09-14T16:44:58.549571+00:00",
+      "source_rank": 48,
+      "destination_rank": 36,
+      "group": "SOL",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-02-20T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2023-02-21T13:05:40.147669+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "destination_address": "0xbbb4377df6feea2a22d194e82adcdc92a36c1d55",
+    "status": "user_transfer_pending",
+    "fail_reason": null,
+    "use_deposit_address": false,
+    "metadata": {
+     "sequence_number": 420000012340002
+    },
+    "transactions": []
+   },
+   "quote": {
+    "integrator_fee_splits": [],
+    "fee_sponsorship_percentage": 0,
+    "source_network": {
+     "name": "SOLANA_MAINNET",
+     "display_name": "Solana",
+     "chain_id": "",
+     "type": "solana",
+     "source_rank": 7,
+     "destination_rank": 9,
+     "token": {
+      "symbol": "SOL",
+      "display_asset": "SOL",
+      "asset": "SOL",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 73.7512817848627,
+      "precision": 9,
+      "listing_date": "2023-09-14T16:44:58.549571+00:00",
+      "source_rank": 48,
+      "destination_rank": 36,
+      "group": "SOL",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-02-20T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2023-02-21T13:05:40.147669+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2024-01-25T13:38:04.822198+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.1,
+    "receive_amount": 0.095814,
+    "fee_discount": 0,
+    "min_receive_amount": 0.095814,
+    "blockchain_fee": 0.002183,
+    "service_fee": 0.002004,
+    "avg_completion_time": "00:00:04.3693182",
+    "refuel_in_source": 0,
+    "slippage": 0,
+    "rate": 1,
+    "path": [
+     {
+      "provider": "LAYERSWAP",
+      "order": 0
+     }
+    ],
+    "total_fee": 0.004187,
+    "total_fee_in_usd": 0.004184
+   },
+   "refuel": null,
+   "reward": null
+  },
+  "depositActions": [
+   {
+    "step": "deposit",
+    "status": "action_required",
+    "type": "transfer",
+    "to_address": "2ZUoHEPcN7bsSXw6YTj85CMrU8xNtcYNGiSMXPLomaa2",
+    "amount": 0.1,
+    "order": 0,
+    "amount_in_base_units": "100000",
+    "network": {
+     "name": "SOLANA_MAINNET",
+     "display_name": "Solana",
+     "chain_id": "",
+     "type": "solana",
+     "source_rank": 7,
+     "destination_rank": 9,
+     "token": {
+      "symbol": "SOL",
+      "display_asset": "SOL",
+      "asset": "SOL",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 73.7512817848627,
+      "precision": 9,
+      "listing_date": "2023-09-14T16:44:58.549571+00:00",
+      "source_rank": 48,
+      "destination_rank": 36,
+      "group": "SOL",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-02-20T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "deposit_address",
+      "wallet"
+     ]
+    },
+    "token": {
+     "symbol": "USDC",
+     "display_asset": "USDC",
+     "asset": "USDC",
+     "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "decimals": 6,
+     "price_in_usd": 0.999507434115909,
+     "precision": 6,
+     "listing_date": "2023-02-21T13:05:40.147669+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDC",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "fee_token": {
+     "symbol": "SOL",
+     "display_asset": "SOL",
+     "asset": "SOL",
+     "contract": null,
+     "decimals": 9,
+     "price_in_usd": 73.7512817848627,
+     "precision": 9,
+     "listing_date": "2023-09-14T16:44:58.549571+00:00",
+     "source_rank": 48,
+     "destination_rank": 36,
+     "group": "SOL",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "call_data": "AAEAAgUkilLJPoO8/hQdLO3uvH8AK+VDYlozM4omqTxjrZewzTwc7VyaYPKhA79OgDw58SDAbhXBRc6OxbpdVHG1YS91c45iVr4aQR7PcO64iWK9MhYcx/Tb1lL4MQM42LqcL4EFSlNQ+F3IgtYUpVZyeIopbd8eq6vQpgZ4iEky9O72oAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpADjBRjpidtaQmDTDKUaEN6g+JauhHnEQGpKQAUNQYNUCBAMCAQAJA6CGAQAAAAAAAwEADzQyMDAwMDAxMjM0MDAwMg==",
+    "encoded_args": []
+   }
+  ],
+  "outcome": {
+   "final": "completed",
+   "amountIn": "100000"
+  }
+ },
+ "ton-wallet-usdt": {
+  "request": {
+   "source_network": "TON_MAINNET",
+   "source_token": "USDT",
+   "destination_network": "ARBITRUM_MAINNET",
+   "destination_token": "USDT0",
+   "amount": 0.2,
+   "source_address": "UQC4jbe610bZe5jmlYuav2iPtrHJQYC7PxHZFU479QkB8xIs",
+   "destination_address": "0xBbb4377dF6FEeA2a22d194e82Adcdc92A36c1D55",
+   "refund_address": "UQC4jbe610bZe5jmlYuav2iPtrHJQYC7PxHZFU479QkB8xIs",
+   "refuel": false
+  },
+  "create": {
+   "deposit_actions": [
+    {
+     "step": "deposit",
+     "status": "action_required",
+     "type": "transfer",
+     "to_address": "UQAvirnJ3tWyhjU0At4qRr-Miph3bI_38vgp0h73SHTl3TDB",
+     "amount": 0,
+     "order": 0,
+     "amount_in_base_units": "0",
+     "network": {
+      "name": "TON_MAINNET",
+      "display_name": "TON",
+      "chain_id": null,
+      "type": "ton",
+      "source_rank": 43,
+      "destination_rank": 44,
+      "token": {
+       "symbol": "TON",
+       "display_asset": "GRAM",
+       "asset": "GRAM",
+       "contract": null,
+       "decimals": 9,
+       "price_in_usd": 0.997020075771473,
+       "precision": 8,
+       "listing_date": "2023-10-31T15:18:11.206931+00:00",
+       "source_rank": 123,
+       "destination_rank": 191,
+       "group": "TON",
+       "supports_gasless_deposit": false,
+       "gasless_standard": "none"
+      },
+      "metadata": {
+       "listing_date": "2023-04-30T20:00:00+00:00"
+      },
+      "deposit_methods": [
+       "wallet"
+      ]
+     },
+     "token": {
+      "symbol": "USDT",
+      "display_asset": "USDT",
+      "asset": "USDT",
+      "contract": "UQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_p0p",
+      "decimals": 6,
+      "price_in_usd": 0.999133365210898,
+      "precision": 6,
+      "listing_date": "2024-04-18T11:21:42.477+00:00",
+      "source_rank": 0,
+      "destination_rank": 0,
+      "group": "USDT",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "fee_token": {
+      "symbol": "TON",
+      "display_asset": "GRAM",
+      "asset": "GRAM",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 0.997020075771473,
+      "precision": 8,
+      "listing_date": "2023-10-31T15:18:11.206931+00:00",
+      "source_rank": 123,
+      "destination_rank": 191,
+      "group": "TON",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "call_data": "{\"amount\":\"200000\",\"asset\":\"USDT\",\"comment\":\"12340003\"}",
+     "encoded_args": []
+    }
+   ],
+   "swap": {
+    "integrator_fee_splits": [],
+    "id": "33333333-3333-4333-8333-333333333333",
+    "created_date": "2026-12-01T00:00:00.0000000+00:00",
+    "source_network": {
+     "name": "TON_MAINNET",
+     "display_name": "TON",
+     "chain_id": null,
+     "type": "ton",
+     "source_rank": 43,
+     "destination_rank": 44,
+     "token": {
+      "symbol": "TON",
+      "display_asset": "GRAM",
+      "asset": "GRAM",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 0.997020075771473,
+      "precision": 8,
+      "listing_date": "2023-10-31T15:18:11.206931+00:00",
+      "source_rank": 123,
+      "destination_rank": 191,
+      "group": "TON",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-04-30T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDT",
+     "display_asset": "USDT",
+     "asset": "USDT",
+     "contract": "UQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_p0p",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2024-04-18T11:21:42.477+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDT0",
+     "display_asset": "USDT0",
+     "asset": "USDT0",
+     "contract": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2023-01-12T13:57:47.571206+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.2,
+    "destination_address": "0xbbb4377df6feea2a22d194e82adcdc92a36c1d55",
+    "status": "user_transfer_pending",
+    "fail_reason": null,
+    "use_deposit_address": false,
+    "metadata": {
+     "sequence_number": 12340003
+    },
+    "transactions": []
+   },
+   "quote": {
+    "integrator_fee_splits": [],
+    "fee_sponsorship_percentage": 0,
+    "source_network": {
+     "name": "TON_MAINNET",
+     "display_name": "TON",
+     "chain_id": null,
+     "type": "ton",
+     "source_rank": 43,
+     "destination_rank": 44,
+     "token": {
+      "symbol": "TON",
+      "display_asset": "GRAM",
+      "asset": "GRAM",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 0.997020075771473,
+      "precision": 8,
+      "listing_date": "2023-10-31T15:18:11.206931+00:00",
+      "source_rank": 123,
+      "destination_rank": 191,
+      "group": "TON",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-04-30T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDT",
+     "display_asset": "USDT",
+     "asset": "USDT",
+     "contract": "UQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_p0p",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2024-04-18T11:21:42.477+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDT0",
+     "display_asset": "USDT0",
+     "asset": "USDT0",
+     "contract": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2023-01-12T13:57:47.571206+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.2,
+    "receive_amount": 0.137698,
+    "fee_discount": 0,
+    "min_receive_amount": 0.137698,
+    "blockchain_fee": 0.002147,
+    "service_fee": 0.060155,
+    "avg_completion_time": "00:00:05.5946196",
+    "refuel_in_source": 0,
+    "slippage": 0,
+    "rate": 1,
+    "path": [
+     {
+      "provider": "LAYERSWAP",
+      "order": 0
+     }
+    ],
+    "total_fee": 0.062302,
+    "total_fee_in_usd": 0.062248
+   },
+   "refuel": null,
+   "reward": null
+  },
+  "read": {
+   "deposit_actions": [],
+   "swap": {
+    "integrator_fee_splits": [],
+    "id": "33333333-3333-4333-8333-333333333333",
+    "created_date": "2026-12-01T00:00:00.000000+00:00",
+    "source_network": {
+     "name": "TON_MAINNET",
+     "display_name": "TON",
+     "chain_id": null,
+     "type": "ton",
+     "source_rank": 43,
+     "destination_rank": 44,
+     "token": {
+      "symbol": "TON",
+      "display_asset": "GRAM",
+      "asset": "GRAM",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 0.997020075771473,
+      "precision": 8,
+      "listing_date": "2023-10-31T15:18:11.206931+00:00",
+      "source_rank": 123,
+      "destination_rank": 191,
+      "group": "TON",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-04-30T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDT",
+     "display_asset": "USDT",
+     "asset": "USDT",
+     "contract": "UQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_p0p",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2024-04-18T11:21:42.477+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDT0",
+     "display_asset": "USDT0",
+     "asset": "USDT0",
+     "contract": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2023-01-12T13:57:47.571206+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.2,
+    "destination_address": "0xbbb4377df6feea2a22d194e82adcdc92a36c1d55",
+    "status": "user_transfer_pending",
+    "fail_reason": null,
+    "use_deposit_address": false,
+    "metadata": {
+     "sequence_number": 12340003
+    },
+    "transactions": []
+   },
+   "quote": {
+    "integrator_fee_splits": [],
+    "fee_sponsorship_percentage": 0,
+    "source_network": {
+     "name": "TON_MAINNET",
+     "display_name": "TON",
+     "chain_id": null,
+     "type": "ton",
+     "source_rank": 43,
+     "destination_rank": 44,
+     "token": {
+      "symbol": "TON",
+      "display_asset": "GRAM",
+      "asset": "GRAM",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 0.997020075771473,
+      "precision": 8,
+      "listing_date": "2023-10-31T15:18:11.206931+00:00",
+      "source_rank": 123,
+      "destination_rank": 191,
+      "group": "TON",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-04-30T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "wallet"
+     ]
+    },
+    "source_token": {
+     "symbol": "USDT",
+     "display_asset": "USDT",
+     "asset": "USDT",
+     "contract": "UQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_p0p",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2024-04-18T11:21:42.477+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "destination_network": {
+     "name": "ARBITRUM_MAINNET",
+     "display_name": "Arbitrum One",
+     "chain_id": "42161",
+     "type": "evm",
+     "source_rank": 4,
+     "destination_rank": 4,
+     "token": {
+      "symbol": "ETH",
+      "display_asset": "ETH",
+      "asset": "ETH",
+      "contract": null,
+      "decimals": 18,
+      "price_in_usd": 1710.52009839161,
+      "precision": 8,
+      "listing_date": "2021-09-21T00:25:30.790797+00:00",
+      "source_rank": 4,
+      "destination_rank": 5,
+      "group": "ETH",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2021-09-20T20:00:00+00:00",
+      "evm_multicall_contract": "0xca11bde05977b3631167028862be2a173976ca11",
+      "evm_balance_viewer_contract": "0xf3C74887D68Cd6d6c64Fb9ab24ca6812182eED44"
+     }
+    },
+    "destination_token": {
+     "symbol": "USDT0",
+     "display_asset": "USDT0",
+     "asset": "USDT0",
+     "contract": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2023-01-12T13:57:47.571206+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": true,
+     "gasless_standard": "eip3009"
+    },
+    "requested_amount": 0.2,
+    "receive_amount": 0.137698,
+    "fee_discount": 0,
+    "min_receive_amount": 0.137698,
+    "blockchain_fee": 0.002147,
+    "service_fee": 0.060155,
+    "avg_completion_time": "00:00:05.5946196",
+    "refuel_in_source": 0,
+    "slippage": 0,
+    "rate": 1,
+    "path": [
+     {
+      "provider": "LAYERSWAP",
+      "order": 0
+     }
+    ],
+    "total_fee": 0.062302,
+    "total_fee_in_usd": 0.062248
+   },
+   "refuel": null,
+   "reward": null
+  },
+  "depositActions": [
+   {
+    "step": "deposit",
+    "status": "action_required",
+    "type": "transfer",
+    "to_address": "UQAvirnJ3tWyhjU0At4qRr-Miph3bI_38vgp0h73SHTl3TDB",
+    "amount": 0,
+    "order": 0,
+    "amount_in_base_units": "0",
+    "network": {
+     "name": "TON_MAINNET",
+     "display_name": "TON",
+     "chain_id": null,
+     "type": "ton",
+     "source_rank": 43,
+     "destination_rank": 44,
+     "token": {
+      "symbol": "TON",
+      "display_asset": "GRAM",
+      "asset": "GRAM",
+      "contract": null,
+      "decimals": 9,
+      "price_in_usd": 0.997020075771473,
+      "precision": 8,
+      "listing_date": "2023-10-31T15:18:11.206931+00:00",
+      "source_rank": 123,
+      "destination_rank": 191,
+      "group": "TON",
+      "supports_gasless_deposit": false,
+      "gasless_standard": "none"
+     },
+     "metadata": {
+      "listing_date": "2023-04-30T20:00:00+00:00"
+     },
+     "deposit_methods": [
+      "wallet"
+     ]
+    },
+    "token": {
+     "symbol": "USDT",
+     "display_asset": "USDT",
+     "asset": "USDT",
+     "contract": "UQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_p0p",
+     "decimals": 6,
+     "price_in_usd": 0.999133365210898,
+     "precision": 6,
+     "listing_date": "2024-04-18T11:21:42.477+00:00",
+     "source_rank": 0,
+     "destination_rank": 0,
+     "group": "USDT",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "fee_token": {
+     "symbol": "TON",
+     "display_asset": "GRAM",
+     "asset": "GRAM",
+     "contract": null,
+     "decimals": 9,
+     "price_in_usd": 0.997020075771473,
+     "precision": 8,
+     "listing_date": "2023-10-31T15:18:11.206931+00:00",
+     "source_rank": 123,
+     "destination_rank": 191,
+     "group": "TON",
+     "supports_gasless_deposit": false,
+     "gasless_standard": "none"
+    },
+    "call_data": "{\"amount\":\"200000\",\"asset\":\"USDT\",\"comment\":\"12340003\"}",
+    "encoded_args": []
+   }
+  ],
+  "outcome": {
+   "final": "completed",
+   "amountIn": "200000"
+  }
+ }
+}

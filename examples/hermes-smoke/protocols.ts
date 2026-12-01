@@ -58,6 +58,12 @@ import { RELAY_SOLVERS, RelayRefusal, parseRelayOrder, relayOrderId, relayOrderS
 import relayVectors from '../../packages/protocol-swap2-relay/fixtures/orders/vectors.json'
 import relayUsdcLive from '../../packages/protocol-swap2-relay/fixtures/quotes/user.arb-usdc_base-usdc.json'
 import relayNativeLive from '../../packages/protocol-swap2-relay/fixtures/quotes/base-eth_arb-eth.json'
+import { LayerswapSwap2Protocol } from '@anywalletkit/protocol-swap2-layerswap/protocol'
+import { layerswapProvider } from '@anywalletkit/protocol-swap2-layerswap/provider'
+import { LAYERSWAP_DEPOSITORY } from '@anywalletkit/protocol-swap2-layerswap/config'
+import { LayerswapRefusal, associatedTokenAccount, checkEvmDeposit, checkSolanaDeposit, checkSwapRecord, pickAction } from '@anywalletkit/protocol-swap2-layerswap/verify'
+import { decimalToUnits, unitsToDecimal } from '@anywalletkit/protocol-swap2-layerswap'
+import layerswapSmoke from '../../packages/protocol-swap2-layerswap/fixtures/api/smoke.json'
 import { AcrossSwap2Protocol } from '@anywalletkit/protocol-swap2-across/protocol'
 import { acrossProvider } from '@anywalletkit/protocol-swap2-across/provider'
 import { acrossRemoteProvider } from '@anywalletkit/protocol-swap2-across/remote'
@@ -633,6 +639,35 @@ export async function smokeProtocols(check: Check): Promise<void> {
     check('relay: pinned EVM chains only', relay.supportsChain('eip155:42161') && relay.supportsChain('eip155:99901') && !relay.supportsChain('eip155:14') && !relay.supportsChain('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp'))
     const rp = new RelaySwap2Protocol(evm, { ...swap2Cfg })
     check('relay: RelaySwap2Protocol constructs', typeof rp.quoteSwap2 === 'function')
+  }
+  {
+    // Layerswap: the Depository call rebuilt byte for byte (viem, a bigint swap id), the Solana legacy transaction read
+    // instruction by instruction with both associated token accounts derived here (sha256 + the ed25519 point check),
+    // and amounts as exact decimal literals both ways (no exponent, no Number(bigint)).
+    const f = layerswapSmoke as unknown as { evm: { request: Record<string, string>; swap: unknown; action: unknown }; solana: { request: Record<string, string>; swap: unknown; tx: string; sender: string; deposit: string; mint: string; senderAta: string; depositAta: string } }
+    const req = (r: Record<string, string>) => ({ ...r, amount: BigInt(r.amount!), sourceDecimals: Number(r.sourceDecimals) }) as unknown as Parameters<typeof checkSwapRecord>[0]
+    const evmReq = req(f.evm.request)
+    const evmSwap = checkSwapRecord(evmReq, f.evm.swap)
+    const dep = checkEvmDeposit(evmReq, evmSwap, pickAction([f.evm.action]))
+    check('layerswap: the Depository call is rebuilt byte for byte (pinned target and spender, exact input)', dep.to === LAYERSWAP_DEPOSITORY && dep.approvalAddress === LAYERSWAP_DEPOSITORY && dep.value === 0n && dep.data.toLowerCase() === String((f.evm.action as { call_data: string }).call_data).toLowerCase())
+    let recipientRefused = false
+    try { checkSwapRecord(evmReq, { ...(f.evm.swap as object), destination_address: '0x000000000000000000000000000000000000dEaD' }) } catch (e) { recipientRefused = e instanceof LayerswapRefusal && e.check === 'swap-recipient' }
+    check('layerswap: a swap record paying another recipient is refused', recipientRefused)
+    check('layerswap: associated token accounts derive as the token program does', associatedTokenAccount(f.solana.sender, f.solana.mint, 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA') === f.solana.senderAta
+      && associatedTokenAccount(f.solana.deposit, f.solana.mint, 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA') === f.solana.depositAta)
+    const solReq = req(f.solana.request)
+    const solSwap = checkSwapRecord(solReq, f.solana.swap)
+    const solAction = { step: 'deposit', status: 'action_required', type: 'transfer', to_address: f.solana.deposit, amount_in_base_units: '25000000', network: { name: 'SOLANA_MAINNET' }, token: { contract: f.solana.mint }, call_data: f.solana.tx }
+    check('layerswap: the Solana transfer passes the instruction-by-instruction read', checkSolanaDeposit(solReq, solSwap, pickAction([solAction])).serializedTx === f.solana.tx)
+    let solMore = false
+    try { checkSolanaDeposit({ ...solReq, amount: 24_000_000n }, solSwap, pickAction([solAction])) } catch (e) { solMore = e instanceof LayerswapRefusal && e.check === 'solana-amount' }
+    check('layerswap: a Solana transfer of more than the input is refused', solMore)
+    check('layerswap: amounts as exact decimals both ways', unitsToDecimal(1n, 6) === '0.000001' && unitsToDecimal(123456789012345678n, 18) === '0.123456789012345678' && decimalToUnits(1e-7, 18) === 100000000000n && decimalToUnits(99.991906, 6) === 99991906n)
+    const ls = layerswapProvider()
+    check('layerswap: sources with a funding method only (Depository chains, Solana, TON, Tron, Bitcoin)', ls.supportsRoute({ chain: 'eip155:8453', token: 'USDC' }, { chain: 'solana:mainnet', token: '' })
+      && ls.supportsRoute({ chain: 'ton:-239', token: 'USDT' }, { chain: 'eip155:42161', token: '' }) && !ls.supportsRoute({ chain: 'eip155:14', token: 'FLR' }, { chain: 'eip155:1', token: '' }))
+    const lp = new LayerswapSwap2Protocol(evm, { ...swap2Cfg })
+    check('layerswap: LayerswapSwap2Protocol constructs', typeof lp.quoteSwap2 === 'function')
   }
   {
     // Across: the V5 key is refused under Hermes (it belongs on a server); the app's remote provider builds. On REAL

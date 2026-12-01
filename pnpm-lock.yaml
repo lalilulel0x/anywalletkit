@@ -296,6 +296,9 @@ importers:
       '@anywalletkit/protocol-swap2-kyberswap':
         specifier: workspace:*
         version: link:../../packages/protocol-swap2-kyberswap
+      '@anywalletkit/protocol-swap2-layerswap':
+        specifier: workspace:*
+        version: link:../../packages/protocol-swap2-layerswap
       '@anywalletkit/protocol-swap2-layerzero':
         specifier: workspace:*
         version: link:../../packages/protocol-swap2-layerzero
@@ -1553,6 +1556,37 @@ importers:
       '@anywalletkit/swap2-assets':
         specifier: workspace:*
         version: link:../swap2-assets
+      viem:
+        specifier: ^2.57.2
+        version: 2.57.16(typescript@5.9.3)(zod@4.6.7)
+    devDependencies:
+      '@anywalletkit/conformance':
+        specifier: workspace:*
+        version: link:../conformance
+      '@anywalletkit/core':
+        specifier: workspace:*
+        version: link:../core
+      '@types/node':
+        specifier: ^22
+        version: 22.20.5
+      vitest:
+        specifier: ^5.1.0
+        version: 5.1.0(@types/node@22.20.5)(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(terser@5.51.2)(yaml@2.9.1))
+
+  packages/protocol-swap2-layerswap:
+    dependencies:
+      '@anywalletkit/protocol-swap2-core':
+        specifier: workspace:*
+        version: link:../protocol-swap2-core
+      '@anywalletkit/swap2-assets':
+        specifier: workspace:*
+        version: link:../swap2-assets
+      '@noble/curves':
+        specifier: ^2.4.0
+        version: 2.4.0
+      '@noble/hashes':
+        specifier: ^2.4.0
+        version: 2.4.0
       viem:
         specifier: ^2.57.2
         version: 2.57.16(typescript@5.9.3)(zod@4.6.7)

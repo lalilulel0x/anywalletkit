@@ -1,0 +1,27 @@
+{
+  "note": "A plain ETH send straight to Layerswap's solver address (no Depository call): not recognized as a Layerswap deposit (synthetic)",
+  "own": [
+    "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb"
+  ],
+  "tx": {
+    "chain": "eip155:1",
+    "hash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "time": 1796066543,
+    "status": "confirmed",
+    "address": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+    "from": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+    "to": "0x2fc617e933a52713247ce25730f6695920b3befe",
+    "nativeValue": "38994158002586123",
+    "transfers": [
+      {
+        "token": null,
+        "from": "0x32ba7868afc8687243ec8e3e519d87e31e6de9eb",
+        "to": "0x2fc617e933a52713247ce25730f6695920b3befe",
+        "amount": "38994158002586123"
+      }
+    ]
+  },
+  "expect": {
+    "kind": "send"
+  }
+}

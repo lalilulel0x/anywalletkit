@@ -1,0 +1,140 @@
+{
+ "note": "Synthetic Layerswap answers for the Hermes smoke (shapes from the v2 OpenAPI, 2026-12-01); the EVM call matches the real Depository encoding (depositERC20, sequence 0x1acf916, receiver 0x2fc6…befe).",
+ "sequence": 28113174,
+ "evm": {
+  "request": {
+   "sourceChain": "eip155:8453",
+   "destChain": "eip155:42161",
+   "sourceContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "sourceDecimals": 6,
+   "destContract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+   "amount": "25000000",
+   "sender": "0x4444444444444444444444444444444444444444",
+   "recipient": "0x6666666666666666666666666666666666666666",
+   "funding": "depository"
+  },
+  "swap": {
+   "id": "d0050d05-4e75-4e9c-8b89-c1c8cbee4a62",
+   "created_date": "2026-12-01T10:00:00Z",
+   "source_network": {
+    "name": "BASE_MAINNET",
+    "display_name": "BASE_MAINNET",
+    "chain_id": "8453",
+    "type": "evm"
+   },
+   "source_token": {
+    "symbol": "USDC",
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "decimals": 6
+   },
+   "destination_network": {
+    "name": "ARBITRUM_MAINNET",
+    "display_name": "ARBITRUM_MAINNET",
+    "chain_id": "42161",
+    "type": "evm"
+   },
+   "destination_token": {
+    "symbol": "USDC",
+    "contract": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+    "decimals": 6
+   },
+   "requested_amount": 25,
+   "destination_address": "0x6666666666666666666666666666666666666666",
+   "source_address": "0x4444444444444444444444444444444444444444",
+   "status": "user_transfer_pending",
+   "fail_reason": null,
+   "use_deposit_address": false,
+   "metadata": {
+    "sequence_number": 28113174,
+    "reference_id": null,
+    "exchange_account": null
+   },
+   "transactions": []
+  },
+  "action": {
+   "step": "deposit",
+   "status": "action_required",
+   "type": "transfer",
+   "order": 0,
+   "to_address": "0xE226E4825CB215aBaFAd98fdd400583eAb6a594f",
+   "amount": 25000000,
+   "amount_in_base_units": "0",
+   "network": {
+    "name": "BASE_MAINNET",
+    "display_name": "BASE_MAINNET",
+    "chain_id": "8453",
+    "type": "evm"
+   },
+   "token": {
+    "symbol": "USDC",
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "decimals": 6
+   },
+   "fee_token": {
+    "symbol": "ETH",
+    "contract": null,
+    "decimals": 18
+   },
+   "call_data": "0xf4371f630000000000000000000000000000000000000000000000000000000001acf916000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000000000000000000000000000000000000017d7840",
+   "gas_limit": "62500",
+   "encoded_args": null
+  }
+ },
+ "solana": {
+  "sender": "8gcspcgw8NfPxmbAy9GKDLpkp7TCBVeFg4ZhhP6PDNrV",
+  "deposit": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "senderAta": "4Zji4xBFyhgbLRHRwc9bTqE4VsTFCYdgmGLJvzPjR9kQ",
+  "depositAta": "BmeV7UWExZeSboQXYW4biUVEx2SyYDVTdWhHoQEQcUFu",
+  "request": {
+   "sourceChain": "solana:mainnet",
+   "destChain": "eip155:8453",
+   "sourceContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "sourceDecimals": 6,
+   "destContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "amount": "25000000",
+   "sender": "8gcspcgw8NfPxmbAy9GKDLpkp7TCBVeFg4ZhhP6PDNrV",
+   "recipient": "0x6666666666666666666666666666666666666666",
+   "funding": "wallet"
+  },
+  "swap": {
+   "id": "d0050d05-4e75-4e9c-8b89-c1c8cbee4a62",
+   "created_date": "2026-12-01T10:00:00Z",
+   "source_network": {
+    "name": "SOLANA_MAINNET",
+    "display_name": "SOLANA_MAINNET",
+    "chain_id": null,
+    "type": "solana"
+   },
+   "source_token": {
+    "symbol": "USDC",
+    "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "decimals": 6
+   },
+   "destination_network": {
+    "name": "BASE_MAINNET",
+    "display_name": "BASE_MAINNET",
+    "chain_id": "8453",
+    "type": "evm"
+   },
+   "destination_token": {
+    "symbol": "USDC",
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "decimals": 6
+   },
+   "requested_amount": 25,
+   "destination_address": "0x6666666666666666666666666666666666666666",
+   "source_address": "8gcspcgw8NfPxmbAy9GKDLpkp7TCBVeFg4ZhhP6PDNrV",
+   "status": "user_transfer_pending",
+   "fail_reason": null,
+   "use_deposit_address": false,
+   "metadata": {
+    "sequence_number": 28113174,
+    "reference_id": null,
+    "exchange_account": null
+   },
+   "transactions": []
+  },
+  "tx": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAHcigGgX7uDH99wzCZkxG5w0ojmcprzH5JYZSZyPAGHgoDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAADT179S11bxIp+uERT245h7CyTRuobHiWmjNvEAU9SLVxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWGgBM8V/DQ1tnL1jVtxmyKVxsZgJYEKSYqCLgmT7w7l9Abd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpBUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI0HBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwMBAAUCQA0DAAUEAgMEAAoMQHh9AQAAAAAGBgAIMjgxMTMxNzQ="
+ }
+}
