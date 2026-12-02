@@ -12,7 +12,7 @@
     "codeHash": "cdafbbe45c78393e",
     "bytes": 45
    },
-   "seenAt": "2026-11-30T19:06:35.204Z",
+   "seenAt": "2026-12-02T02:18:06.925Z",
    "changedAt": "2026-11-07T12:58:00.546Z"
   },
   "scrvusd-implementation-ethereum": {
@@ -26,7 +26,7 @@
     "codeHash": "ccaff188f029d5de",
     "bytes": 23754
    },
-   "seenAt": "2026-11-30T19:06:35.212Z",
+   "seenAt": "2026-12-02T02:18:06.937Z",
    "changedAt": "2026-11-07T12:58:00.556Z"
   },
   "scrvusd-api-version": {
@@ -42,7 +42,7 @@
     "call": "apiVersion()",
     "result": "3.0.4"
    },
-   "seenAt": "2026-11-30T19:06:35.206Z",
+   "seenAt": "2026-12-02T02:18:06.928Z",
    "changedAt": "2026-11-07T12:58:00.566Z"
   },
   "scrvusd-is-shutdown": {
@@ -58,7 +58,7 @@
     "call": "isShutdown()",
     "result": false
    },
-   "seenAt": "2026-11-30T19:06:35.205Z",
+   "seenAt": "2026-12-02T02:18:06.933Z",
    "changedAt": "2026-11-07T12:58:00.569Z"
   },
   "scrvusd-profit-max-unlock-time": {
@@ -74,7 +74,7 @@
     "call": "profitMaxUnlockTime()",
     "result": "604800"
    },
-   "seenAt": "2026-11-30T19:06:35.209Z",
+   "seenAt": "2026-12-02T02:18:06.927Z",
    "changedAt": "2026-11-07T12:58:00.572Z"
   },
   "scrvusd-role-manager": {
@@ -90,7 +90,7 @@
     "call": "role_manager()",
     "result": "0x40907540d8a6c65c637785e8f8b742ae6b0b9968"
    },
-   "seenAt": "2026-11-30T19:06:35.210Z",
+   "seenAt": "2026-12-02T02:18:06.932Z",
    "changedAt": "2026-11-07T12:58:00.574Z"
   },
   "scrvusd-asset": {
@@ -106,7 +106,7 @@
     "call": "asset()",
     "result": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e"
    },
-   "seenAt": "2026-11-30T19:06:35.221Z",
+   "seenAt": "2026-12-02T02:18:06.972Z",
    "changedAt": "2026-11-07T12:58:00.607Z"
   },
   "scrvusd-total-debt": {
@@ -122,7 +122,7 @@
     "call": "totalDebt()",
     "result": "0"
    },
-   "seenAt": "2026-11-30T19:06:35.216Z",
+   "seenAt": "2026-12-02T02:18:06.967Z",
    "changedAt": "2026-11-07T12:58:00.724Z"
   },
   "api-savings-statistics-schema": {
@@ -135,7 +135,7 @@
    "meta": {
     "hash": "b226813b3334cbe3"
    },
-   "seenAt": "2026-11-30T19:06:35.635Z",
+   "seenAt": "2026-12-02T02:18:07.305Z",
    "changedAt": "2026-11-07T12:58:00.876Z"
   },
   "deployments-json": {
@@ -166,7 +166,7 @@
     ],
     "problems": []
    },
-   "seenAt": "2026-11-30T19:06:35.654Z",
+   "seenAt": "2026-12-02T02:18:07.239Z",
    "changedAt": "2026-11-07T12:58:00.996Z"
   },
   "docs-scrvusd-overview": {
@@ -179,7 +179,7 @@
     "hash": "9ff8ae6b79ae58c7",
     "chars": 4728
    },
-   "seenAt": "2026-11-30T19:06:35.602Z",
+   "seenAt": "2026-12-02T02:18:07.221Z",
    "changedAt": "2026-11-07T12:58:01.085Z"
   }
  }

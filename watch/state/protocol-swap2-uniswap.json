@@ -12,7 +12,7 @@
     "codeHash": "6b7cd5cf7e8bb496",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.299Z",
+   "seenAt": "2026-12-02T02:18:35.149Z",
    "changedAt": "2026-10-14T15:10:56.533Z"
   },
   "swap-router-02-ethereum": {
@@ -26,7 +26,7 @@
     "codeHash": "5e0979f7c36eac03",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.300Z",
+   "seenAt": "2026-12-02T02:18:35.157Z",
    "changedAt": "2026-10-14T15:10:56.555Z"
   },
   "factory-ethereum": {
@@ -40,7 +40,7 @@
     "codeHash": "56e749dfb2334045",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.300Z",
+   "seenAt": "2026-12-02T02:18:35.159Z",
    "changedAt": "2026-10-14T15:10:56.568Z"
   },
   "quoter-v2-op-mainnet": {
@@ -54,7 +54,7 @@
     "codeHash": "9c8284312173931b",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.299Z",
+   "seenAt": "2026-12-02T02:18:35.136Z",
    "changedAt": "2026-10-14T15:10:56.580Z"
   },
   "swap-router-02-op-mainnet": {
@@ -68,7 +68,7 @@
     "codeHash": "d4e88a8bcdde9239",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.301Z",
+   "seenAt": "2026-12-02T02:18:35.138Z",
    "changedAt": "2026-10-14T15:10:56.590Z"
   },
   "factory-op-mainnet": {
@@ -82,7 +82,7 @@
     "codeHash": "56e749dfb2334045",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.301Z",
+   "seenAt": "2026-12-02T02:18:35.143Z",
    "changedAt": "2026-10-14T15:10:56.610Z"
   },
   "quoter-v2-unichain": {
@@ -96,7 +96,7 @@
     "codeHash": "c2b3e60a64112fc0",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.313Z",
+   "seenAt": "2026-12-02T02:18:35.221Z",
    "changedAt": "2026-11-04T17:01:47.777Z"
   },
   "factory-unichain": {
@@ -110,7 +110,7 @@
     "codeHash": "8a7e594ffd4bc5b1",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.318Z",
+   "seenAt": "2026-12-02T02:18:35.363Z",
    "changedAt": "2026-10-14T15:10:57.100Z"
   },
   "swap-router-02-unichain": {
@@ -124,7 +124,7 @@
     "codeHash": "515ef786aeaeba09",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.353Z",
+   "seenAt": "2026-12-02T02:18:35.235Z",
    "changedAt": "2026-10-14T15:10:57.112Z"
   },
   "quoter-v2-polygon": {
@@ -138,7 +138,7 @@
     "codeHash": "323eb74cc0476d7c",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.328Z",
+   "seenAt": "2026-12-02T02:18:35.205Z",
    "changedAt": "2026-10-14T15:10:57.401Z"
   },
   "swap-router-02-polygon": {
@@ -152,7 +152,7 @@
     "codeHash": "dc780caef812649b",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.334Z",
+   "seenAt": "2026-12-02T02:18:35.212Z",
    "changedAt": "2026-10-14T15:10:57.413Z"
   },
   "factory-polygon": {
@@ -166,7 +166,7 @@
     "codeHash": "56e749dfb2334045",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.332Z",
+   "seenAt": "2026-12-02T02:18:35.206Z",
    "changedAt": "2026-10-14T15:10:57.437Z"
   },
   "swap-router-02-bnb-chain": {
@@ -180,7 +180,7 @@
     "codeHash": "7e94384a5e5ab8b4",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.316Z",
+   "seenAt": "2026-12-02T02:18:35.174Z",
    "changedAt": "2026-10-14T15:10:57.953Z"
   },
   "swap-router-02-monad": {
@@ -194,7 +194,7 @@
     "codeHash": "f641f8882bf31119",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.365Z",
+   "seenAt": "2026-12-02T02:18:35.257Z",
    "changedAt": "2026-10-14T15:10:58.018Z"
   },
   "quoter-v2-monad": {
@@ -208,7 +208,7 @@
     "codeHash": "9b1ac7f4971ed40b",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.350Z",
+   "seenAt": "2026-12-02T02:18:35.242Z",
    "changedAt": "2026-11-04T17:01:47.841Z"
   },
   "quoter-v2-x-layer": {
@@ -222,7 +222,7 @@
     "codeHash": "31b8393e7d9aac81",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.346Z",
+   "seenAt": "2026-12-02T02:18:35.302Z",
    "changedAt": "2026-11-04T17:01:48.016Z"
   },
   "factory-monad": {
@@ -236,7 +236,7 @@
     "codeHash": "5f62806b8c43dbee",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.361Z",
+   "seenAt": "2026-12-02T02:18:35.250Z",
    "changedAt": "2026-10-14T15:10:58.546Z"
   },
   "swap-router-02-x-layer": {
@@ -250,7 +250,7 @@
     "codeHash": "ba46c4c09bd548bd",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.361Z",
+   "seenAt": "2026-12-02T02:18:35.315Z",
    "changedAt": "2026-10-14T15:10:58.581Z"
   },
   "factory-bnb-chain": {
@@ -264,7 +264,7 @@
     "codeHash": "7dffb1f3dc9bdbc5",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.317Z",
+   "seenAt": "2026-12-02T02:18:35.172Z",
    "changedAt": "2026-10-14T15:10:58.617Z"
   },
   "quoter-v2-bnb-chain": {
@@ -278,7 +278,7 @@
     "codeHash": "52869eec25f3b15f",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.314Z",
+   "seenAt": "2026-12-02T02:18:35.165Z",
    "changedAt": "2026-10-14T15:10:58.694Z"
   },
   "factory-x-layer": {
@@ -292,7 +292,7 @@
     "codeHash": "3bfad8fd1adc4b4d",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.348Z",
+   "seenAt": "2026-12-02T02:18:35.305Z",
    "changedAt": "2026-10-14T15:10:58.820Z"
   },
   "factory-zksync-era": {
@@ -306,7 +306,7 @@
     "codeHash": "8cbadddc29db76fe",
     "bytes": 8288
    },
-   "seenAt": "2026-11-30T19:06:59.360Z",
+   "seenAt": "2026-12-02T02:18:35.345Z",
    "changedAt": "2026-10-14T15:10:59.025Z"
   },
   "quoter-v2-zksync-era": {
@@ -320,7 +320,7 @@
     "codeHash": "789f48e07548ce0a",
     "bytes": 74144
    },
-   "seenAt": "2026-11-30T19:06:59.369Z",
+   "seenAt": "2026-12-02T02:18:35.434Z",
    "changedAt": "2026-10-14T15:10:59.241Z"
   },
   "quoter-v2-world-chain": {
@@ -334,7 +334,7 @@
     "codeHash": "e119531c5c766617",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.378Z",
+   "seenAt": "2026-12-02T02:18:35.405Z",
    "changedAt": "2026-10-14T15:10:59.242Z"
   },
   "factory-robinhood-chain": {
@@ -348,7 +348,7 @@
     "codeHash": "6b14bc82001eba5c",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.383Z",
+   "seenAt": "2026-12-02T02:18:35.375Z",
    "changedAt": "2026-10-14T15:10:59.540Z"
   },
   "swap-router-02-zksync-era": {
@@ -362,7 +362,7 @@
     "codeHash": "df2e72bc2c729990",
     "bytes": 167392
    },
-   "seenAt": "2026-11-30T19:06:59.405Z",
+   "seenAt": "2026-12-02T02:18:35.715Z",
    "changedAt": "2026-10-14T15:10:59.587Z"
   },
   "swap-router-02-world-chain": {
@@ -376,7 +376,7 @@
     "codeHash": "2538879ddfd4856e",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.406Z",
+   "seenAt": "2026-12-02T02:18:35.440Z",
    "changedAt": "2026-10-14T15:10:59.731Z"
   },
   "factory-base": {
@@ -390,7 +390,7 @@
     "codeHash": "4cfbd1570a7581d0",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.396Z",
+   "seenAt": "2026-12-02T02:18:35.434Z",
    "changedAt": "2026-10-14T15:10:59.870Z"
   },
   "swap-router-02-base": {
@@ -404,7 +404,7 @@
     "codeHash": "17471a75bc2700a2",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.398Z",
+   "seenAt": "2026-12-02T02:18:35.457Z",
    "changedAt": "2026-10-14T15:11:00.063Z"
   },
   "factory-arbitrum": {
@@ -418,7 +418,7 @@
     "codeHash": "56e749dfb2334045",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.410Z",
+   "seenAt": "2026-12-02T02:18:35.482Z",
    "changedAt": "2026-10-14T15:11:00.145Z"
   },
   "quoter-v2-base": {
@@ -432,7 +432,7 @@
     "codeHash": "a4f4b49709f793f9",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.395Z",
+   "seenAt": "2026-12-02T02:18:35.435Z",
    "changedAt": "2026-10-14T15:11:00.199Z"
   },
   "swap-router-02-arbitrum": {
@@ -446,7 +446,7 @@
     "codeHash": "dec742e36ee95cbf",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.410Z",
+   "seenAt": "2026-12-02T02:18:35.482Z",
    "changedAt": "2026-10-14T15:11:00.272Z"
   },
   "factory-world-chain": {
@@ -460,7 +460,7 @@
     "codeHash": "c7040dd3f877e6dc",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.378Z",
+   "seenAt": "2026-12-02T02:18:35.421Z",
    "changedAt": "2026-10-14T15:11:00.394Z"
   },
   "quoter-v2-arbitrum": {
@@ -474,7 +474,7 @@
     "codeHash": "2932bfcaa454826d",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.408Z",
+   "seenAt": "2026-12-02T02:18:35.473Z",
    "changedAt": "2026-10-14T15:11:00.395Z"
   },
   "quoter-v2-celo": {
@@ -488,7 +488,7 @@
     "codeHash": "78b86ee95d6f60a4",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.419Z",
+   "seenAt": "2026-12-02T02:18:35.561Z",
    "changedAt": "2026-10-14T15:11:00.592Z"
   },
   "quoter-v2-robinhood-chain": {
@@ -502,7 +502,7 @@
     "codeHash": "9f8e9b16d6c88486",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.383Z",
+   "seenAt": "2026-12-02T02:18:35.385Z",
    "changedAt": "2026-10-14T15:11:00.597Z"
   },
   "swap-router-02-robinhood-chain": {
@@ -516,7 +516,7 @@
     "codeHash": "4eb27623b2dada04",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.393Z",
+   "seenAt": "2026-12-02T02:18:35.396Z",
    "changedAt": "2026-10-14T15:11:00.605Z"
   },
   "factory-avalanche": {
@@ -530,7 +530,7 @@
     "codeHash": "12bfa5a3bdc1bd74",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.436Z",
+   "seenAt": "2026-12-02T02:18:35.754Z",
    "changedAt": "2026-10-14T15:11:00.606Z"
   },
   "swap-router-02-celo": {
@@ -544,7 +544,7 @@
     "codeHash": "e148de9571976629",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.446Z",
+   "seenAt": "2026-12-02T02:18:35.599Z",
    "changedAt": "2026-10-14T15:11:00.667Z"
   },
   "quoter-v2-avalanche": {
@@ -558,7 +558,7 @@
     "codeHash": "8028a74293efe5fe",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.437Z",
+   "seenAt": "2026-12-02T02:18:35.668Z",
    "changedAt": "2026-10-14T15:11:00.746Z"
   },
   "swap-router-02-avalanche": {
@@ -572,7 +572,7 @@
     "codeHash": "a734dd55568713b0",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.434Z",
+   "seenAt": "2026-12-02T02:18:35.873Z",
    "changedAt": "2026-10-14T15:11:00.781Z"
   },
   "quoter-v2-ink": {
@@ -586,7 +586,7 @@
     "codeHash": "2e3afabf05e8e3a4",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.434Z",
+   "seenAt": "2026-12-02T02:18:35.688Z",
    "changedAt": "2026-10-14T15:11:00.919Z"
   },
   "swap-router-02-ink": {
@@ -600,7 +600,7 @@
     "codeHash": "913533058b853c78",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.449Z",
+   "seenAt": "2026-12-02T02:18:35.771Z",
    "changedAt": "2026-10-14T15:11:01.036Z"
   },
   "factory-celo": {
@@ -614,7 +614,7 @@
     "codeHash": "d50934a0ddea9370",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.418Z",
+   "seenAt": "2026-12-02T02:18:35.572Z",
    "changedAt": "2026-10-14T15:11:01.229Z"
   },
   "quoter-v2-linea": {
@@ -628,7 +628,7 @@
     "codeHash": "b5c8e360231a4ebd",
     "bytes": 8273
    },
-   "seenAt": "2026-11-30T19:06:59.450Z",
+   "seenAt": "2026-12-02T02:18:35.770Z",
    "changedAt": "2026-11-04T17:01:48.230Z"
   },
   "factory-ink": {
@@ -642,7 +642,7 @@
     "codeHash": "2b2284d9031ccee1",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.436Z",
+   "seenAt": "2026-12-02T02:18:35.686Z",
    "changedAt": "2026-10-14T15:11:01.444Z"
   },
   "swap-router-02-linea": {
@@ -656,7 +656,7 @@
     "codeHash": "bd2fea8e214c2b28",
     "bytes": 24497
    },
-   "seenAt": "2026-11-30T19:06:59.466Z",
+   "seenAt": "2026-12-02T02:18:35.805Z",
    "changedAt": "2026-10-14T15:11:01.459Z"
   },
   "docs-deployments": {
@@ -669,7 +669,7 @@
     "hash": "df712f56f56209a1",
     "chars": 2802
    },
-   "seenAt": "2026-11-30T19:06:59.723Z",
+   "seenAt": "2026-12-02T02:18:36.472Z",
    "changedAt": "2026-11-21T14:39:29.878Z"
   },
   "factory-linea": {
@@ -683,7 +683,7 @@
     "codeHash": "d0817223c191ae52",
     "bytes": 24535
    },
-   "seenAt": "2026-11-30T19:06:59.451Z",
+   "seenAt": "2026-12-02T02:18:35.791Z",
    "changedAt": "2026-10-14T15:11:02.695Z"
   },
   "sdks": {
@@ -699,7 +699,7 @@
     "url": "https://github.com/Uniswap/sdks/releases/tag/%40uniswap/liquidity-launcher-sdk%402.2.0",
     "prerelease": false
    },
-   "seenAt": "2026-11-30T19:06:59.779Z",
+   "seenAt": "2026-12-02T02:18:36.075Z",
    "changedAt": "2026-11-20T15:26:57.055Z"
   },
   "v3-core": {
@@ -713,7 +713,7 @@
     "url": "https://github.com/Uniswap/v3-core/releases/tag/v1.0.0",
     "note": "tags only"
    },
-   "seenAt": "2026-11-30T19:06:59.902Z",
+   "seenAt": "2026-12-02T02:18:36.195Z",
    "changedAt": "2026-10-14T15:12:28.389Z"
   },
   "v3-periphery": {
@@ -727,7 +727,7 @@
     "url": "https://github.com/Uniswap/v3-periphery/releases/tag/v1.3.0",
     "note": "tags only"
    },
-   "seenAt": "2026-11-30T19:06:59.895Z",
+   "seenAt": "2026-12-02T02:18:36.268Z",
    "changedAt": "2026-10-14T15:12:28.415Z"
   },
   "deployments-status": {
@@ -1129,7 +1129,7 @@
     ],
     "problems": []
    },
-   "seenAt": "2026-11-30T19:06:59.497Z",
+   "seenAt": "2026-12-02T02:18:36.256Z",
    "changedAt": "2026-11-04T17:01:48.725Z"
   },
   "v4-poolmanager-ethereum": {
@@ -1143,7 +1143,7 @@
     "codeHash": "62b338e5f430128d",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.480Z",
+   "seenAt": "2026-12-02T02:18:35.924Z",
    "changedAt": "2026-11-27T16:38:32.179Z"
   },
   "v4-quoter-ethereum": {
@@ -1157,7 +1157,7 @@
     "codeHash": "79b32b16ef75cb65",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.493Z",
+   "seenAt": "2026-12-02T02:18:35.966Z",
    "changedAt": "2026-11-27T16:38:32.233Z"
   },
   "v4-stateview-ethereum": {
@@ -1171,7 +1171,7 @@
     "codeHash": "f3b18f4dd2b78d9d",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.506Z",
+   "seenAt": "2026-12-02T02:18:36.007Z",
    "changedAt": "2026-11-27T16:38:32.234Z"
   },
   "v4-swapproxy-ethereum": {
@@ -1185,7 +1185,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.524Z",
+   "seenAt": "2026-12-02T02:18:36.100Z",
    "changedAt": "2026-11-27T16:38:32.261Z"
   },
   "v4-router-ethereum": {
@@ -1199,7 +1199,7 @@
     "codeHash": "8ccadb2bc83273e4",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.512Z",
+   "seenAt": "2026-12-02T02:18:36.059Z",
    "changedAt": "2026-11-27T16:38:32.267Z"
   },
   "v4-pm-owner-ethereum": {
@@ -1215,7 +1215,7 @@
     "call": "owner()",
     "result": "0x1a9c8182c09f50c8318d769245bea52c32be35bc"
    },
-   "seenAt": "2026-11-30T19:06:59.525Z",
+   "seenAt": "2026-12-02T02:18:36.117Z",
    "changedAt": "2026-11-27T16:38:32.287Z"
   },
   "v4-pm-fee-controller-ethereum": {
@@ -1231,7 +1231,7 @@
     "call": "protocolFeeController()",
     "result": "0x89a5d5bf00a27d55c02951e49078a5c5771051db"
    },
-   "seenAt": "2026-11-30T19:06:59.536Z",
+   "seenAt": "2026-12-02T02:18:36.141Z",
    "changedAt": "2026-11-27T16:38:32.290Z"
   },
   "v4-quoter-op-mainnet": {
@@ -1245,7 +1245,7 @@
     "codeHash": "ad11fbd16bebaa77",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.550Z",
+   "seenAt": "2026-12-02T02:18:36.171Z",
    "changedAt": "2026-11-27T16:38:32.305Z"
   },
   "v4-poolmanager-op-mainnet": {
@@ -1259,7 +1259,7 @@
     "codeHash": "da9c29259bf021ec",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.541Z",
+   "seenAt": "2026-12-02T02:18:36.152Z",
    "changedAt": "2026-11-27T16:38:32.307Z"
   },
   "v4-router-op-mainnet": {
@@ -1273,7 +1273,7 @@
     "codeHash": "aedaa9e2fed94bac",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.566Z",
+   "seenAt": "2026-12-02T02:18:36.209Z",
    "changedAt": "2026-11-27T16:38:32.327Z"
   },
   "v4-stateview-op-mainnet": {
@@ -1287,7 +1287,7 @@
     "codeHash": "84226bb8041d763e",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.555Z",
+   "seenAt": "2026-12-02T02:18:36.181Z",
    "changedAt": "2026-11-27T16:38:32.328Z"
   },
   "v4-swapproxy-op-mainnet": {
@@ -1301,7 +1301,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.568Z",
+   "seenAt": "2026-12-02T02:18:36.208Z",
    "changedAt": "2026-11-27T16:38:32.343Z"
   },
   "v4-pm-owner-op-mainnet": {
@@ -1317,7 +1317,7 @@
     "call": "owner()",
     "result": "0xa1dd330d602c32622aa270ea73d078b803cb3518"
    },
-   "seenAt": "2026-11-30T19:06:59.579Z",
+   "seenAt": "2026-12-02T02:18:36.223Z",
    "changedAt": "2026-11-27T16:38:32.344Z"
   },
   "v4-pm-fee-controller-op-mainnet": {
@@ -1333,7 +1333,7 @@
     "call": "protocolFeeController()",
     "result": "0xd85393784234fb2ee4f077867a8b78e1ad4ce56b"
    },
-   "seenAt": "2026-11-30T19:06:59.581Z",
+   "seenAt": "2026-12-02T02:18:36.237Z",
    "changedAt": "2026-11-27T16:38:32.357Z"
   },
   "v4-poolmanager-bnb-chain": {
@@ -1347,7 +1347,7 @@
     "codeHash": "fc8cd4859eb18d09",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.597Z",
+   "seenAt": "2026-12-02T02:18:36.243Z",
    "changedAt": "2026-11-27T16:38:32.367Z"
   },
   "v4-quoter-bnb-chain": {
@@ -1361,7 +1361,7 @@
     "codeHash": "33688a6dbe4974b9",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.595Z",
+   "seenAt": "2026-12-02T02:18:36.250Z",
    "changedAt": "2026-11-27T16:38:32.373Z"
   },
   "v4-stateview-bnb-chain": {
@@ -1375,7 +1375,7 @@
     "codeHash": "207aa7f3917f77bc",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.608Z",
+   "seenAt": "2026-12-02T02:18:36.262Z",
    "changedAt": "2026-11-27T16:38:32.373Z"
   },
   "v4-swapproxy-bnb-chain": {
@@ -1389,7 +1389,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.621Z",
+   "seenAt": "2026-12-02T02:18:36.276Z",
    "changedAt": "2026-11-27T16:38:32.388Z"
   },
   "v4-router-bnb-chain": {
@@ -1403,7 +1403,7 @@
     "codeHash": "855bb67f8c0a5ca3",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.615Z",
+   "seenAt": "2026-12-02T02:18:36.279Z",
    "changedAt": "2026-11-27T16:38:32.392Z"
   },
   "v4-pm-owner-bnb-chain": {
@@ -1419,7 +1419,7 @@
     "call": "owner()",
     "result": "0x341c1511141022cf8ee20824ae0ffa3491f1302b"
    },
-   "seenAt": "2026-11-30T19:06:59.628Z",
+   "seenAt": "2026-12-02T02:18:36.282Z",
    "changedAt": "2026-11-27T16:38:32.400Z"
   },
   "v4-pm-fee-controller-bnb-chain": {
@@ -1435,7 +1435,7 @@
     "call": "protocolFeeController()",
     "result": "0x66276d2e80784180e4b9b859e4327b9c5646b87c"
    },
-   "seenAt": "2026-11-30T19:06:59.634Z",
+   "seenAt": "2026-12-02T02:18:36.287Z",
    "changedAt": "2026-11-27T16:38:32.407Z"
   },
   "v4-quoter-unichain": {
@@ -1449,7 +1449,7 @@
     "codeHash": "cbc351ea9a0c2d36",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.646Z",
+   "seenAt": "2026-12-02T02:18:36.342Z",
    "changedAt": "2026-11-27T16:38:32.408Z"
   },
   "v4-poolmanager-unichain": {
@@ -1463,7 +1463,7 @@
     "codeHash": "2b0f0bb5181faa5b",
     "bytes": 24050
    },
-   "seenAt": "2026-11-30T19:06:59.643Z",
+   "seenAt": "2026-12-02T02:18:36.350Z",
    "changedAt": "2026-11-27T16:38:32.420Z"
   },
   "v4-stateview-unichain": {
@@ -1477,7 +1477,7 @@
     "codeHash": "a68255327e07c9b6",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.656Z",
+   "seenAt": "2026-12-02T02:18:36.345Z",
    "changedAt": "2026-11-27T16:38:32.426Z"
   },
   "v4-pm-fee-controller-unichain": {
@@ -1493,7 +1493,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:06:59.680Z",
+   "seenAt": "2026-12-02T02:18:36.411Z",
    "changedAt": "2026-11-27T16:38:32.437Z"
   },
   "v4-quoter-polygon": {
@@ -1507,7 +1507,7 @@
     "codeHash": "1976a303f750e79c",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.694Z",
+   "seenAt": "2026-12-02T02:18:36.423Z",
    "changedAt": "2026-11-27T16:38:32.461Z"
   },
   "v4-poolmanager-polygon": {
@@ -1521,7 +1521,7 @@
     "codeHash": "0a4ac669d537eef5",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.693Z",
+   "seenAt": "2026-12-02T02:18:36.390Z",
    "changedAt": "2026-11-27T16:38:32.462Z"
   },
   "v4-stateview-polygon": {
@@ -1535,7 +1535,7 @@
     "codeHash": "43fbc63f9d02c6bf",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.706Z",
+   "seenAt": "2026-12-02T02:18:36.437Z",
    "changedAt": "2026-11-27T16:38:32.476Z"
   },
   "v4-swapproxy-polygon": {
@@ -1549,7 +1549,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.720Z",
+   "seenAt": "2026-12-02T02:18:36.452Z",
    "changedAt": "2026-11-27T16:38:32.498Z"
   },
   "v4-swapproxy-unichain": {
@@ -1563,7 +1563,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.668Z",
+   "seenAt": "2026-12-02T02:18:36.485Z",
    "changedAt": "2026-11-27T16:38:32.502Z"
   },
   "v4-router-polygon": {
@@ -1577,7 +1577,7 @@
     "codeHash": "509359ba59c3b2c3",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.713Z",
+   "seenAt": "2026-12-02T02:18:36.451Z",
    "changedAt": "2026-11-27T16:38:32.505Z"
   },
   "v4-router-unichain": {
@@ -1591,7 +1591,7 @@
     "codeHash": "eda56acaf3d00492",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.664Z",
+   "seenAt": "2026-12-02T02:18:36.497Z",
    "changedAt": "2026-11-27T16:38:32.511Z"
   },
   "v4-pm-owner-unichain": {
@@ -1607,7 +1607,7 @@
     "call": "owner()",
     "result": "0x2bad8182c09f50c8318d769245bea52c32be46cd"
    },
-   "seenAt": "2026-11-30T19:06:59.675Z",
+   "seenAt": "2026-12-02T02:18:36.406Z",
    "changedAt": "2026-11-27T16:38:32.535Z"
   },
   "v4-pm-fee-controller-polygon": {
@@ -1623,7 +1623,7 @@
     "call": "protocolFeeController()",
     "result": "0x59e84309afa65f084f9c03668583d231afb12cc6"
    },
-   "seenAt": "2026-11-30T19:06:59.737Z",
+   "seenAt": "2026-12-02T02:18:36.482Z",
    "changedAt": "2026-11-27T16:38:32.536Z"
   },
   "v4-quoter-monad": {
@@ -1637,7 +1637,7 @@
     "codeHash": "d24b433bd3a29997",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.750Z",
+   "seenAt": "2026-12-02T02:18:36.506Z",
    "changedAt": "2026-11-27T16:38:32.549Z"
   },
   "v4-stateview-monad": {
@@ -1651,7 +1651,7 @@
     "codeHash": "72599ff41994d58b",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.756Z",
+   "seenAt": "2026-12-02T02:18:36.507Z",
    "changedAt": "2026-11-27T16:38:32.550Z"
   },
   "v4-poolmanager-monad": {
@@ -1665,7 +1665,7 @@
     "codeHash": "a94691941284383a",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.753Z",
+   "seenAt": "2026-12-02T02:18:36.492Z",
    "changedAt": "2026-11-27T16:38:32.559Z"
   },
   "v4-pm-fee-controller-monad": {
@@ -1681,7 +1681,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:06:59.817Z",
+   "seenAt": "2026-12-02T02:18:36.592Z",
    "changedAt": "2026-11-27T16:38:32.580Z"
   },
   "v4-pm-owner-monad": {
@@ -1697,7 +1697,7 @@
     "call": "owner()",
     "result": "0xe783de89a7f0408687f051e3e6d0beb62719ebad"
    },
-   "seenAt": "2026-11-30T19:06:59.773Z",
+   "seenAt": "2026-12-02T02:18:36.522Z",
    "changedAt": "2026-11-27T16:38:32.590Z"
   },
   "v4-pm-owner-polygon": {
@@ -1713,7 +1713,7 @@
     "call": "owner()",
     "result": "0x8a1b966ac46f42275860f905dbc75efbfdc12374"
    },
-   "seenAt": "2026-11-30T19:06:59.726Z",
+   "seenAt": "2026-12-02T02:18:36.469Z",
    "changedAt": "2026-11-27T16:38:32.591Z"
   },
   "v4-quoter-x-layer": {
@@ -1727,7 +1727,7 @@
     "codeHash": "45b4a0a195868665",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.791Z",
+   "seenAt": "2026-12-02T02:18:36.573Z",
    "changedAt": "2026-11-27T16:38:32.608Z"
   },
   "v4-poolmanager-x-layer": {
@@ -1741,7 +1741,7 @@
     "codeHash": "0b00585ef584e368",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.789Z",
+   "seenAt": "2026-12-02T02:18:36.592Z",
    "changedAt": "2026-11-27T16:38:32.610Z"
   },
   "v4-stateview-x-layer": {
@@ -1755,7 +1755,7 @@
     "codeHash": "1621e40069cef836",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.792Z",
+   "seenAt": "2026-12-02T02:18:36.588Z",
    "changedAt": "2026-11-27T16:38:32.628Z"
   },
   "v4-swapproxy-monad": {
@@ -1769,7 +1769,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.774Z",
+   "seenAt": "2026-12-02T02:18:36.585Z",
    "changedAt": "2026-11-27T16:38:32.628Z"
   },
   "v4-swapproxy-x-layer": {
@@ -1783,7 +1783,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.803Z",
+   "seenAt": "2026-12-02T02:18:36.783Z",
    "changedAt": "2026-11-27T16:38:32.634Z"
   },
   "v4-pm-owner-x-layer": {
@@ -1799,7 +1799,7 @@
     "call": "owner()",
     "result": "0x044aaf330d7fd6ae683eec5c1c1d1fff5196b6b7"
    },
-   "seenAt": "2026-11-30T19:06:59.805Z",
+   "seenAt": "2026-12-02T02:18:36.654Z",
    "changedAt": "2026-11-27T16:38:32.650Z"
   },
   "v4-router-monad": {
@@ -1813,7 +1813,7 @@
     "codeHash": "8e1721e6e8f0c290",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.780Z",
+   "seenAt": "2026-12-02T02:18:36.603Z",
    "changedAt": "2026-11-27T16:38:32.653Z"
   },
   "v4-pm-fee-controller-x-layer": {
@@ -1829,7 +1829,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:06:59.815Z",
+   "seenAt": "2026-12-02T02:18:36.658Z",
    "changedAt": "2026-11-27T16:38:32.665Z"
   },
   "v4-quoter-world-chain": {
@@ -1843,7 +1843,7 @@
     "codeHash": "db6d777cf3707913",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.819Z",
+   "seenAt": "2026-12-02T02:18:36.694Z",
    "changedAt": "2026-11-27T16:38:32.665Z"
   },
   "v4-poolmanager-world-chain": {
@@ -1857,7 +1857,7 @@
     "codeHash": "62a7fafaae030d12",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.821Z",
+   "seenAt": "2026-12-02T02:18:36.703Z",
    "changedAt": "2026-11-27T16:38:32.670Z"
   },
   "v4-pm-owner-world-chain": {
@@ -1873,7 +1873,7 @@
     "call": "owner()",
     "result": "0xcb2436774c3e191c85056d248ef4260ce5f27a9d"
    },
-   "seenAt": "2026-11-30T19:06:59.836Z",
+   "seenAt": "2026-12-02T02:18:36.785Z",
    "changedAt": "2026-11-27T16:38:32.697Z"
   },
   "v4-pm-fee-controller-world-chain": {
@@ -1889,7 +1889,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:06:59.845Z",
+   "seenAt": "2026-12-02T02:18:36.793Z",
    "changedAt": "2026-11-27T16:38:32.705Z"
   },
   "v4-router-x-layer": {
@@ -1903,7 +1903,7 @@
     "codeHash": "14bf0c0306197752",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.804Z",
+   "seenAt": "2026-12-02T02:18:36.657Z",
    "changedAt": "2026-11-27T16:38:32.754Z"
   },
   "v4-swapproxy-world-chain": {
@@ -1917,7 +1917,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.832Z",
+   "seenAt": "2026-12-02T02:18:36.922Z",
    "changedAt": "2026-11-27T16:38:32.768Z"
   },
   "v4-router-world-chain": {
@@ -1931,7 +1931,7 @@
     "codeHash": "696ab6fdd364d997",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.859Z",
+   "seenAt": "2026-12-02T02:18:36.936Z",
    "changedAt": "2026-11-27T16:38:32.778Z"
   },
   "v4-stateview-world-chain": {
@@ -1945,7 +1945,7 @@
     "codeHash": "49236c89d25ca204",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.829Z",
+   "seenAt": "2026-12-02T02:18:36.746Z",
    "changedAt": "2026-11-27T16:38:32.784Z"
   },
   "v4-poolmanager-hyperevm": {
@@ -1959,7 +1959,7 @@
     "codeHash": "155f44bb606aee82",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.849Z",
+   "seenAt": "2026-12-02T02:18:36.940Z",
    "changedAt": "2026-11-27T16:38:32.813Z"
   },
   "v4-quoter-hyperevm": {
@@ -1973,7 +1973,7 @@
     "codeHash": "2285909005588478",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.850Z",
+   "seenAt": "2026-12-02T02:18:36.983Z",
    "changedAt": "2026-11-27T16:38:32.815Z"
   },
   "v4-pm-fee-controller-hyperevm": {
@@ -1989,7 +1989,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:06:59.906Z",
+   "seenAt": "2026-12-02T02:18:37.001Z",
    "changedAt": "2026-11-27T16:38:32.844Z"
   },
   "v4-stateview-hyperevm": {
@@ -2003,7 +2003,7 @@
     "codeHash": "564789cbcfc8d952",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.858Z",
+   "seenAt": "2026-12-02T02:18:36.980Z",
    "changedAt": "2026-11-27T16:38:32.875Z"
   },
   "v4-swapproxy-hyperevm": {
@@ -2017,7 +2017,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.871Z",
+   "seenAt": "2026-12-02T02:18:37.117Z",
    "changedAt": "2026-11-27T16:38:32.876Z"
   },
   "v4-router-hyperevm": {
@@ -2031,7 +2031,7 @@
     "codeHash": "5733beddba39e50a",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.875Z",
+   "seenAt": "2026-12-02T02:18:36.998Z",
    "changedAt": "2026-11-27T16:38:32.895Z"
   },
   "v4-pm-owner-hyperevm": {
@@ -2047,7 +2047,7 @@
     "call": "owner()",
     "result": "0x2d09d0c2f82c59b19b3c65a48ce2c550bf0921f9"
    },
-   "seenAt": "2026-11-30T19:06:59.870Z",
+   "seenAt": "2026-12-02T02:18:37.130Z",
    "changedAt": "2026-11-27T16:38:32.908Z"
   },
   "v4-quoter-megaeth": {
@@ -2061,7 +2061,7 @@
     "codeHash": "37abf42ba6852d66",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.883Z",
+   "seenAt": "2026-12-02T02:18:37.178Z",
    "changedAt": "2026-11-27T16:38:32.941Z"
   },
   "v4-pm-fee-controller-megaeth": {
@@ -2077,7 +2077,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:06:59.913Z",
+   "seenAt": "2026-12-02T02:18:37.242Z",
    "changedAt": "2026-11-27T16:38:32.972Z"
   },
   "v4-poolmanager-megaeth": {
@@ -2091,7 +2091,7 @@
     "codeHash": "1837c59e9fccb11f",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.886Z",
+   "seenAt": "2026-12-02T02:18:37.197Z",
    "changedAt": "2026-11-27T16:38:32.973Z"
   },
   "v4-stateview-megaeth": {
@@ -2105,7 +2105,7 @@
     "codeHash": "8a26145311f3bcac",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.922Z",
+   "seenAt": "2026-12-02T02:18:37.189Z",
    "changedAt": "2026-11-27T16:38:33.009Z"
   },
   "v4-quoter-robinhood-chain": {
@@ -2119,7 +2119,7 @@
     "codeHash": "0a69fb997440ad6c",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.917Z",
+   "seenAt": "2026-12-02T02:18:37.229Z",
    "changedAt": "2026-11-27T16:38:33.010Z"
   },
   "v4-router-megaeth": {
@@ -2133,7 +2133,7 @@
     "codeHash": "4b05995e63a37ad7",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.900Z",
+   "seenAt": "2026-12-02T02:18:37.207Z",
    "changedAt": "2026-11-27T16:38:33.014Z"
   },
   "v4-poolmanager-robinhood-chain": {
@@ -2147,7 +2147,7 @@
     "codeHash": "dc9622b1fc330db4",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.918Z",
+   "seenAt": "2026-12-02T02:18:37.201Z",
    "changedAt": "2026-11-27T16:38:33.015Z"
   },
   "v4-swapproxy-megaeth": {
@@ -2161,7 +2161,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.899Z",
+   "seenAt": "2026-12-02T02:18:37.310Z",
    "changedAt": "2026-11-27T16:38:33.021Z"
   },
   "v4-pm-owner-megaeth": {
@@ -2177,7 +2177,7 @@
     "call": "owner()",
     "result": "0xa107580f73bd797bd8b87ff24e98346d99f93ddb"
    },
-   "seenAt": "2026-11-30T19:06:59.943Z",
+   "seenAt": "2026-12-02T02:18:37.321Z",
    "changedAt": "2026-11-27T16:38:33.043Z"
   },
   "v4-stateview-robinhood-chain": {
@@ -2191,7 +2191,7 @@
     "codeHash": "515fa201ced80d95",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.918Z",
+   "seenAt": "2026-12-02T02:18:37.209Z",
    "changedAt": "2026-11-27T16:38:33.044Z"
   },
   "v4-pm-owner-robinhood-chain": {
@@ -2207,7 +2207,7 @@
     "call": "owner()",
     "result": "0x2bad8182c09f50c8318d769245bea52c32be46cd"
    },
-   "seenAt": "2026-11-30T19:06:59.930Z",
+   "seenAt": "2026-12-02T02:18:37.227Z",
    "changedAt": "2026-11-27T16:38:33.050Z"
   },
   "v4-router-robinhood-chain": {
@@ -2221,7 +2221,7 @@
     "codeHash": "9c00a5f73066268a",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.965Z",
+   "seenAt": "2026-12-02T02:18:37.238Z",
    "changedAt": "2026-11-27T16:38:33.059Z"
   },
   "v4-swapproxy-robinhood-chain": {
@@ -2235,7 +2235,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.931Z",
+   "seenAt": "2026-12-02T02:18:37.218Z",
    "changedAt": "2026-11-27T16:38:33.099Z"
   },
   "v4-quoter-arc": {
@@ -2249,7 +2249,7 @@
     "codeHash": "0a69fb997440ad6c",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.964Z",
+   "seenAt": "2026-12-02T02:18:37.283Z",
    "changedAt": "2026-11-27T16:38:33.113Z"
   },
   "v4-stateview-arc": {
@@ -2263,7 +2263,7 @@
     "codeHash": "515fa201ced80d95",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.962Z",
+   "seenAt": "2026-12-02T02:18:37.285Z",
    "changedAt": "2026-11-27T16:38:33.114Z"
   },
   "v4-poolmanager-arc": {
@@ -2277,7 +2277,7 @@
     "codeHash": "dc9622b1fc330db4",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.959Z",
+   "seenAt": "2026-12-02T02:18:37.276Z",
    "changedAt": "2026-11-27T16:38:33.119Z"
   },
   "v4-pm-fee-controller-robinhood-chain": {
@@ -2293,7 +2293,7 @@
     "call": "protocolFeeController()",
     "result": "0x6d0009504d129cf5002dba61d9ae8575aa79314c"
    },
-   "seenAt": "2026-11-30T19:06:59.931Z",
+   "seenAt": "2026-12-02T02:18:37.254Z",
    "changedAt": "2026-11-27T16:38:33.125Z"
   },
   "v4-router-arc": {
@@ -2307,7 +2307,7 @@
     "codeHash": "46377cebae5693d1",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.981Z",
+   "seenAt": "2026-12-02T02:18:37.306Z",
    "changedAt": "2026-11-27T16:38:33.129Z"
   },
   "v4-pm-owner-arc": {
@@ -2323,7 +2323,7 @@
     "call": "owner()",
     "result": "0xbca30b5429935205037069cf5b8a165f55d05a75"
    },
-   "seenAt": "2026-11-30T19:06:59.992Z",
+   "seenAt": "2026-12-02T02:18:37.309Z",
    "changedAt": "2026-11-27T16:38:33.152Z"
   },
   "v4-pm-fee-controller-arc": {
@@ -2339,7 +2339,7 @@
     "call": "protocolFeeController()",
     "result": "0x2f2bd3f43880b9644211f16d861b0672aab23782"
    },
-   "seenAt": "2026-11-30T19:06:59.990Z",
+   "seenAt": "2026-12-02T02:18:37.308Z",
    "changedAt": "2026-11-27T16:38:33.153Z"
   },
   "v4-poolmanager-base": {
@@ -2353,7 +2353,7 @@
     "codeHash": "695584a22395f8dd",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:06:59.980Z",
+   "seenAt": "2026-12-02T02:18:37.339Z",
    "changedAt": "2026-11-27T16:38:33.158Z"
   },
   "v4-swapproxy-arc": {
@@ -2367,7 +2367,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.996Z",
+   "seenAt": "2026-12-02T02:18:37.301Z",
    "changedAt": "2026-11-27T16:38:33.164Z"
   },
   "v4-stateview-base": {
@@ -2381,7 +2381,7 @@
     "codeHash": "1ade69b1e3fd0cb8",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:06:59.992Z",
+   "seenAt": "2026-12-02T02:18:37.337Z",
    "changedAt": "2026-11-27T16:38:33.167Z"
   },
   "v4-quoter-base": {
@@ -2395,7 +2395,7 @@
     "codeHash": "51739cd5621981b1",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:06:59.979Z",
+   "seenAt": "2026-12-02T02:18:37.337Z",
    "changedAt": "2026-11-27T16:38:33.168Z"
   },
   "v4-swapproxy-base": {
@@ -2409,7 +2409,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:06:59.995Z",
+   "seenAt": "2026-12-02T02:18:37.338Z",
    "changedAt": "2026-11-27T16:38:33.184Z"
   },
   "v4-pm-owner-base": {
@@ -2425,7 +2425,7 @@
     "call": "owner()",
     "result": "0x31fafd4889fa1269f7a13a66ee0fb458f27d72a9"
    },
-   "seenAt": "2026-11-30T19:07:00.003Z",
+   "seenAt": "2026-12-02T02:18:37.349Z",
    "changedAt": "2026-11-27T16:38:33.188Z"
   },
   "v4-pm-fee-controller-base": {
@@ -2441,7 +2441,7 @@
     "call": "protocolFeeController()",
     "result": "0xc53dd825dedbe7814562528a1a30e8e5bcbb4b55"
    },
-   "seenAt": "2026-11-30T19:07:00.005Z",
+   "seenAt": "2026-12-02T02:18:37.365Z",
    "changedAt": "2026-11-27T16:38:33.193Z"
   },
   "v4-quoter-arbitrum": {
@@ -2455,7 +2455,7 @@
     "codeHash": "45b4a0a195868665",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:07:00.004Z",
+   "seenAt": "2026-12-02T02:18:37.377Z",
    "changedAt": "2026-11-27T16:38:33.194Z"
   },
   "v4-router-base": {
@@ -2469,7 +2469,7 @@
     "codeHash": "34c0514aa4a2ef8d",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:06:59.998Z",
+   "seenAt": "2026-12-02T02:18:37.343Z",
    "changedAt": "2026-11-27T16:38:33.202Z"
   },
   "v4-poolmanager-arbitrum": {
@@ -2483,7 +2483,7 @@
     "codeHash": "0b00585ef584e368",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:07:00.006Z",
+   "seenAt": "2026-12-02T02:18:37.382Z",
    "changedAt": "2026-11-27T16:38:33.205Z"
   },
   "v4-stateview-arbitrum": {
@@ -2497,7 +2497,7 @@
     "codeHash": "1621e40069cef836",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:07:00.005Z",
+   "seenAt": "2026-12-02T02:18:37.375Z",
    "changedAt": "2026-11-27T16:38:33.216Z"
   },
   "v4-pm-owner-arbitrum": {
@@ -2513,7 +2513,7 @@
     "call": "owner()",
     "result": "0x2bad8182c09f50c8318d769245bea52c32be46cd"
    },
-   "seenAt": "2026-11-30T19:07:00.013Z",
+   "seenAt": "2026-12-02T02:18:37.401Z",
    "changedAt": "2026-11-27T16:38:33.219Z"
   },
   "v4-swapproxy-arbitrum": {
@@ -2527,7 +2527,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:07:00.011Z",
+   "seenAt": "2026-12-02T02:18:37.386Z",
    "changedAt": "2026-11-27T16:38:33.225Z"
   },
   "v4-router-arbitrum": {
@@ -2541,7 +2541,7 @@
     "codeHash": "5e329f9f5419c598",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:07:00.009Z",
+   "seenAt": "2026-12-02T02:18:37.389Z",
    "changedAt": "2026-11-27T16:38:33.228Z"
   },
   "v4-pm-fee-controller-arbitrum": {
@@ -2557,7 +2557,7 @@
     "call": "protocolFeeController()",
     "result": "0x6b3c04567cc62fc5d6ab8d50f1bc1dee161eb2cc"
    },
-   "seenAt": "2026-11-30T19:07:00.018Z",
+   "seenAt": "2026-12-02T02:18:37.413Z",
    "changedAt": "2026-11-27T16:38:33.234Z"
   },
   "v4-quoter-celo": {
@@ -2571,7 +2571,7 @@
     "codeHash": "406f15ce9d60cd82",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:07:00.020Z",
+   "seenAt": "2026-12-02T02:18:37.487Z",
    "changedAt": "2026-11-27T16:38:33.248Z"
   },
   "v4-stateview-celo": {
@@ -2585,7 +2585,7 @@
     "codeHash": "2fb2aa76b78d49a7",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:07:00.022Z",
+   "seenAt": "2026-12-02T02:18:37.495Z",
    "changedAt": "2026-11-27T16:38:33.249Z"
   },
   "v4-poolmanager-celo": {
@@ -2599,7 +2599,7 @@
     "codeHash": "22f699a7cc2828d8",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:07:00.021Z",
+   "seenAt": "2026-12-02T02:18:37.515Z",
    "changedAt": "2026-11-27T16:38:33.250Z"
   },
   "v4-pm-fee-controller-celo": {
@@ -2615,7 +2615,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:07:00.033Z",
+   "seenAt": "2026-12-02T02:18:37.591Z",
    "changedAt": "2026-11-27T16:38:33.279Z"
   },
   "v4-quoter-avalanche": {
@@ -2629,7 +2629,7 @@
     "codeHash": "5a6bd81a977e5e2d",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:07:00.043Z",
+   "seenAt": "2026-12-02T02:18:37.640Z",
    "changedAt": "2026-11-27T16:38:33.319Z"
   },
   "v4-swapproxy-celo": {
@@ -2643,7 +2643,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:07:00.071Z",
+   "seenAt": "2026-12-02T02:18:37.599Z",
    "changedAt": "2026-11-27T16:38:33.332Z"
   },
   "v4-router-celo": {
@@ -2657,7 +2657,7 @@
     "codeHash": "fd0e3c89b88aa29d",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:07:00.075Z",
+   "seenAt": "2026-12-02T02:18:37.601Z",
    "changedAt": "2026-11-27T16:38:33.344Z"
   },
   "v4-pm-owner-celo": {
@@ -2673,7 +2673,7 @@
     "call": "owner()",
     "result": "0x044aaf330d7fd6ae683eec5c1c1d1fff5196b6b7"
    },
-   "seenAt": "2026-11-30T19:07:00.081Z",
+   "seenAt": "2026-12-02T02:18:37.595Z",
    "changedAt": "2026-11-27T16:38:33.356Z"
   },
   "v4-poolmanager-avalanche": {
@@ -2687,7 +2687,7 @@
     "codeHash": "34618287c3c26b06",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:07:00.050Z",
+   "seenAt": "2026-12-02T02:18:37.762Z",
    "changedAt": "2026-11-27T16:38:33.361Z"
   },
   "v4-stateview-avalanche": {
@@ -2701,7 +2701,7 @@
     "codeHash": "7e33670cc0d839e1",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:07:00.052Z",
+   "seenAt": "2026-12-02T02:18:37.695Z",
    "changedAt": "2026-11-27T16:38:33.361Z"
   },
   "v4-quoter-ink": {
@@ -2715,7 +2715,7 @@
     "codeHash": "45b4a0a195868665",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:07:00.170Z",
+   "seenAt": "2026-12-02T02:18:37.821Z",
    "changedAt": "2026-11-27T16:38:33.400Z"
   },
   "v4-poolmanager-ink": {
@@ -2729,7 +2729,7 @@
     "codeHash": "0b00585ef584e368",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:07:00.193Z",
+   "seenAt": "2026-12-02T02:18:37.804Z",
    "changedAt": "2026-11-27T16:38:33.402Z"
   },
   "v4-pm-owner-avalanche": {
@@ -2745,7 +2745,7 @@
     "call": "owner()",
     "result": "0x47eb0cf11a1626462da3c830bcde64c3f582b5a6"
    },
-   "seenAt": "2026-11-30T19:07:00.076Z",
+   "seenAt": "2026-12-02T02:18:37.750Z",
    "changedAt": "2026-11-27T16:38:33.418Z"
   },
   "v4-swapproxy-avalanche": {
@@ -2759,7 +2759,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:07:00.073Z",
+   "seenAt": "2026-12-02T02:18:37.728Z",
    "changedAt": "2026-11-27T16:38:33.438Z"
   },
   "v4-stateview-ink": {
@@ -2773,7 +2773,7 @@
     "codeHash": "1621e40069cef836",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:07:00.106Z",
+   "seenAt": "2026-12-02T02:18:37.840Z",
    "changedAt": "2026-11-27T16:38:33.439Z"
   },
   "v4-router-avalanche": {
@@ -2787,7 +2787,7 @@
     "codeHash": "6c04bae8933a8a4c",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:07:00.073Z",
+   "seenAt": "2026-12-02T02:18:37.766Z",
    "changedAt": "2026-11-27T16:38:33.440Z"
   },
   "v4-router-ink": {
@@ -2801,7 +2801,7 @@
     "codeHash": "9b4692faf72184b0",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:07:00.112Z",
+   "seenAt": "2026-12-02T02:18:38.027Z",
    "changedAt": "2026-11-27T16:38:33.445Z"
   },
   "v4-swapproxy-ink": {
@@ -2815,7 +2815,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:07:00.124Z",
+   "seenAt": "2026-12-02T02:18:38.018Z",
    "changedAt": "2026-11-27T16:38:33.458Z"
   },
   "v4-quoter-linea": {
@@ -2829,7 +2829,7 @@
     "codeHash": "d80bc376aba7fb9e",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:07:00.134Z",
+   "seenAt": "2026-12-02T02:18:37.929Z",
    "changedAt": "2026-11-27T16:38:33.471Z"
   },
   "v4-pm-fee-controller-ink": {
@@ -2845,7 +2845,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:07:00.126Z",
+   "seenAt": "2026-12-02T02:18:37.892Z",
    "changedAt": "2026-11-27T16:38:33.475Z"
   },
   "v4-poolmanager-linea": {
@@ -2859,7 +2859,7 @@
     "codeHash": "cbfc97e411f8c60e",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:07:00.130Z",
+   "seenAt": "2026-12-02T02:18:37.922Z",
    "changedAt": "2026-11-27T16:38:33.490Z"
   },
   "v4-router-linea": {
@@ -2873,7 +2873,7 @@
     "codeHash": "ba5100d2711b9965",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:07:00.173Z",
+   "seenAt": "2026-12-02T02:18:38.023Z",
    "changedAt": "2026-11-27T16:38:33.515Z"
   },
   "v4-pm-owner-linea": {
@@ -2889,7 +2889,7 @@
     "call": "owner()",
     "result": "0x581f86da293a1d5cd087a10e7227a75d2d2201a8"
    },
-   "seenAt": "2026-11-30T19:07:00.142Z",
+   "seenAt": "2026-12-02T02:18:38.053Z",
    "changedAt": "2026-11-27T16:38:33.521Z"
   },
   "v4-pm-fee-controller-linea": {
@@ -2905,7 +2905,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:07:00.151Z",
+   "seenAt": "2026-12-02T02:18:38.095Z",
    "changedAt": "2026-11-27T16:38:33.540Z"
   },
   "v4-pm-owner-ink": {
@@ -2921,7 +2921,7 @@
     "call": "owner()",
     "result": "0x2bad8182c09f50c8318d769245bea52c32be46cd"
    },
-   "seenAt": "2026-11-30T19:07:00.119Z",
+   "seenAt": "2026-12-02T02:18:38.025Z",
    "changedAt": "2026-11-27T16:38:33.548Z"
   },
   "v4-stateview-linea": {
@@ -2935,7 +2935,7 @@
     "codeHash": "a864043665ae7c17",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:07:00.137Z",
+   "seenAt": "2026-12-02T02:18:37.970Z",
    "changedAt": "2026-11-27T16:38:33.563Z"
   },
   "v4-swapproxy-linea": {
@@ -2949,7 +2949,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:07:00.143Z",
+   "seenAt": "2026-12-02T02:18:38.012Z",
    "changedAt": "2026-11-27T16:38:33.595Z"
   },
   "v4-pm-fee-controller-avalanche": {
@@ -2965,7 +2965,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:07:00.120Z",
+   "seenAt": "2026-12-02T02:18:37.755Z",
    "changedAt": "2026-11-27T16:38:33.622Z"
   },
   "v4-quoter-elysium": {
@@ -2979,7 +2979,7 @@
     "codeHash": "5d37582f6d4f8850",
     "bytes": 6118
    },
-   "seenAt": "2026-11-30T19:07:00.322Z",
+   "seenAt": "2026-12-02T02:18:38.165Z",
    "changedAt": "2026-11-27T16:38:33.761Z"
   },
   "v4-stateview-elysium": {
@@ -2993,7 +2993,7 @@
     "codeHash": "fc3a498e2c671cf5",
     "bytes": 3531
    },
-   "seenAt": "2026-11-30T19:07:00.338Z",
+   "seenAt": "2026-12-02T02:18:38.161Z",
    "changedAt": "2026-11-27T16:38:33.761Z"
   },
   "v4-deployments-status": {
@@ -3771,7 +3771,7 @@
     ],
     "problems": []
    },
-   "seenAt": "2026-11-30T19:07:00.355Z",
+   "seenAt": "2026-12-02T02:18:38.180Z",
    "changedAt": "2026-11-27T16:38:33.784Z"
   },
   "v4-pm-fee-controller-elysium": {
@@ -3787,7 +3787,7 @@
     "call": "protocolFeeController()",
     "result": "0x0000000000000000000000000000000000000000"
    },
-   "seenAt": "2026-11-30T19:07:00.494Z",
+   "seenAt": "2026-12-02T02:18:38.297Z",
    "changedAt": "2026-11-27T16:38:33.941Z"
   },
   "universal-router": {
@@ -3803,7 +3803,7 @@
     "url": "https://github.com/Uniswap/universal-router/releases/tag/2.2.0",
     "prerelease": false
    },
-   "seenAt": "2026-11-30T19:07:00.608Z",
+   "seenAt": "2026-12-02T02:18:38.509Z",
    "changedAt": "2026-11-27T16:38:34.030Z"
   },
   "v4-poolmanager-elysium": {
@@ -3817,7 +3817,7 @@
     "codeHash": "50dc61e185204305",
     "bytes": 24009
    },
-   "seenAt": "2026-11-30T19:07:00.673Z",
+   "seenAt": "2026-12-02T02:18:38.353Z",
    "changedAt": "2026-11-27T16:38:34.070Z"
   },
   "v4-swapproxy-elysium": {
@@ -3831,7 +3831,7 @@
     "codeHash": "8d5239ace394526a",
     "bytes": 1005
    },
-   "seenAt": "2026-11-30T19:07:00.362Z",
+   "seenAt": "2026-12-02T02:18:38.243Z",
    "changedAt": "2026-11-27T16:38:34.106Z"
   },
   "v4-pm-owner-elysium": {
@@ -3847,7 +3847,7 @@
     "call": "owner()",
     "result": "0xa9ae0c5eb238a519b7f5af27415eb6dd0744da8d"
    },
-   "seenAt": "2026-11-30T19:07:00.406Z",
+   "seenAt": "2026-12-02T02:18:38.242Z",
    "changedAt": "2026-11-27T16:38:34.133Z"
   },
   "v4-core": {
@@ -3863,7 +3863,7 @@
     "url": "https://github.com/Uniswap/v4-core/releases/tag/v4.0.0",
     "prerelease": false
    },
-   "seenAt": "2026-11-30T19:07:00.684Z",
+   "seenAt": "2026-12-02T02:18:38.540Z",
    "changedAt": "2026-11-27T16:38:34.333Z"
   },
   "v4-router-elysium": {
@@ -3877,7 +3877,7 @@
     "codeHash": "be8161a916d6aa5b",
     "bytes": 24380
    },
-   "seenAt": "2026-11-30T19:07:00.732Z",
+   "seenAt": "2026-12-02T02:18:38.367Z",
    "changedAt": "2026-11-27T16:38:34.387Z"
   },
   "v4-periphery": {
@@ -3892,7 +3892,7 @@
     "url": "https://github.com/Uniswap/v4-periphery/commit/c6e4754dab11bd38c6f08ac51c3c868569e93d64",
     "note": "default branch: docs(permissioned-pools): add OpenZeppelin force-exit fix review report (#615)"
    },
-   "seenAt": "2026-11-30T19:07:01.065Z",
+   "seenAt": "2026-12-02T02:18:38.895Z",
    "changedAt": "2026-11-27T16:38:34.796Z"
   },
   "v4-pools-ethereum": {
@@ -3902,10 +3902,10 @@
     "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
     "stateView": "0x7ffe42c4a5deea5b0fec41c94c136cf115597227"
    },
-   "value": "{\"dead\":[\"0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611\",\"0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6\",\"0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102\"],\"pending\":[\"0xd0c7f5edfbe090273af9d9ada710400f2d4b587578d76b7560523920b9873555:0\"]}",
+   "value": "{\"dead\":[\"0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611\",\"0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6\",\"0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102\"],\"pending\":[\"0x3f1e9555a0a2de10f653aad791f72d8d7ed5dc75c5d1fb72ab4374ad4c6f73e6:0\",\"0xd0c7f5edfbe090273af9d9ada710400f2d4b587578d76b7560523920b9873555:0\"]}",
    "meta": {
-    "lastBlock": 26530060,
-    "readAt": 26530060,
+    "lastBlock": 26539376,
+    "readAt": 26539376,
     "calls": 1,
     "listed": 160,
     "seen": {
@@ -3916,15 +3916,32 @@
       "tickSpacing": 1,
       "block": 26518710,
       "live": false
+     },
+     "0x3f1e9555a0a2de10f653aad791f72d8d7ed5dc75c5d1fb72ab4374ad4c6f73e6": {
+      "currency0": "0x9d65ff81a3c488d585bbfb0bfe3c7707c7917f54",
+      "currency1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "fee": 4990,
+      "tickSpacing": 50,
+      "block": 26532694,
+      "live": false
      }
     },
     "deadRuns": {
-     "0x5c0b0ec7364679e12a90323c775f09cda7977cdb667073c75c050cc4428dd39d": 1,
-     "0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102": 4,
-     "0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611": 4,
-     "0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6": 4
+     "0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102": 5,
+     "0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611": 5,
+     "0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6": 5
     },
     "pending": [
+     {
+      "id": "0x3f1e9555a0a2de10f653aad791f72d8d7ed5dc75c5d1fb72ab4374ad4c6f73e6",
+      "label": "0x9d65ff…/0xdac17f… 4990/50",
+      "currency0": "0x9d65ff81a3c488d585bbfb0bfe3c7707c7917f54",
+      "currency1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "fee": 4990,
+      "tickSpacing": 50,
+      "block": 26532694,
+      "live": false
+     },
      {
       "id": "0xd0c7f5edfbe090273af9d9ada710400f2d4b587578d76b7560523920b9873555",
       "label": "0x56072c…/0xa0b869… 3000/1",
@@ -3940,22 +3957,22 @@
      {
       "id": "0x6dd38143b1bed2fb236805810868b67fcea5af8b6e41cc1ca52b5ab8ad901611",
       "label": "0x6c3ea9…/0xdAC17F… 2500/25",
-      "runs": 4
+      "runs": 5
      },
      {
       "id": "0xb16bd38e80138a27d5c78a1928a76ae73dd707a4df8654f01ea8d229da2de9f6",
       "label": "0x7Fc665…/0xDEf1CA… 30000/600",
-      "runs": 4
+      "runs": 5
      },
      {
       "id": "0xbe53a648fdf52c3cf1a2341e30bb9b355e8f78505c70e40028a9660114705102",
       "label": "0x1f9840…/0xD533a9… 30000/600",
-      "runs": 4
+      "runs": 5
      }
     ]
    },
-   "seenAt": "2026-11-30T19:07:00.712Z",
-   "changedAt": "2026-11-29T15:32:51.781Z"
+   "seenAt": "2026-12-02T02:18:38.912Z",
+   "changedAt": "2026-12-02T02:18:38.912Z"
   },
   "v4-pools-unichain": {
    "type": "evm-initialize",
@@ -3966,24 +3983,24 @@
    },
    "value": "{\"dead\":[\"0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7\"],\"pending\":[]}",
    "meta": {
-    "lastBlock": 65317241,
-    "readAt": 65317241,
+    "lastBlock": 65429539,
+    "readAt": 65429539,
     "calls": 1,
     "listed": 54,
     "seen": {},
     "deadRuns": {
-     "0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7": 4
+     "0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7": 5
     },
     "pending": [],
     "dead": [
      {
       "id": "0x59a8b16d00f5e2636869ddd6fde624a0f7a60394598fa6d8480796e2ec978be7",
       "label": "0x7DCC39…/0x94Cac3… 500/5",
-      "runs": 4
+      "runs": 5
      }
     ]
    },
-   "seenAt": "2026-11-30T19:07:00.993Z",
+   "seenAt": "2026-12-02T02:18:39.496Z",
    "changedAt": "2026-11-29T15:32:52.131Z"
   },
   "v4-pools-world-chain": {
@@ -3995,16 +4012,16 @@
    },
    "value": "{\"dead\":[],\"pending\":[]}",
    "meta": {
-    "lastBlock": 38364971,
-    "readAt": 38364971,
-    "calls": 5,
+    "lastBlock": 38421120,
+    "readAt": 38421120,
+    "calls": 6,
     "listed": 28,
     "seen": {},
     "deadRuns": {},
     "pending": [],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:01.635Z",
+   "seenAt": "2026-12-02T02:18:40.571Z",
    "changedAt": "2026-11-27T16:38:35.878Z"
   },
   "v4-pools-x-layer": {
@@ -4016,9 +4033,9 @@
    },
    "value": "{\"dead\":[\"0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8\"],\"pending\":[\"0xe758573397ad186bdc8344b6200655bb14e9d74918b0cc50771c4fba8f27cd2d:0\"]}",
    "meta": {
-    "lastBlock": 77296564,
-    "readAt": 77296564,
-    "calls": 10,
+    "lastBlock": 77408862,
+    "readAt": 77408862,
+    "calls": 12,
     "listed": 19,
     "seen": {
      "0xe758573397ad186bdc8344b6200655bb14e9d74918b0cc50771c4fba8f27cd2d": {
@@ -4031,7 +4048,7 @@
      }
     },
     "deadRuns": {
-     "0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8": 4
+     "0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8": 5
     },
     "pending": [
      {
@@ -4049,11 +4066,11 @@
      {
       "id": "0xc8a3e0db0322b05d7d9c7577eb91666a14a8f94805649331ad0f73b51f913cd8",
       "label": "0x4ae46a…/0xB6CEce… 8/1",
-      "runs": 4
+      "runs": 5
      }
     ]
    },
-   "seenAt": "2026-11-30T19:07:01.264Z",
+   "seenAt": "2026-12-02T02:18:40.058Z",
    "changedAt": "2026-11-30T19:07:01.264Z"
   },
   "v4-pools-polygon": {
@@ -4065,9 +4082,9 @@
    },
    "value": "{\"dead\":[\"0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f\"],\"pending\":[\"0x7afdc9c666ce7f9138b34ea49f0feea070e705ad199e879c7aea56e919b73899:1\",\"0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325:0\"]}",
    "meta": {
-    "lastBlock": 98240070,
-    "readAt": 98240070,
-    "calls": 7,
+    "lastBlock": 98314936,
+    "readAt": 98314936,
+    "calls": 8,
     "listed": 100,
     "seen": {
      "0xf8e8193c1ea434afac8596dde95f69eb910426485c2022a11dbbfbf5b7ba8325": {
@@ -4088,7 +4105,8 @@
      }
     },
     "deadRuns": {
-     "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f": 4
+     "0x54a83901bbf303047137883e085206586a7a950783920312d39294611859011e": 1,
+     "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f": 5
     },
     "pending": [
      {
@@ -4116,11 +4134,11 @@
      {
       "id": "0xd083ab07d7fd680a133a449e983f703f7da4b9a38bc67d4e71a80742a913902f",
       "label": "0x8f3Cf7…/0xc2132D… 75/1",
-      "runs": 4
+      "runs": 5
      }
     ]
    },
-   "seenAt": "2026-11-30T19:07:02.144Z",
+   "seenAt": "2026-12-02T02:18:41.550Z",
    "changedAt": "2026-11-29T15:32:53.367Z"
   },
   "v4-pools-op-mainnet": {
@@ -4132,9 +4150,9 @@
    },
    "value": "{\"dead\":[],\"pending\":[\"0x8fba244f52a7d680640b3ebabd0094308581dbf7fd7a410a6a8852717a7d37ff:0\"]}",
    "meta": {
-    "lastBlock": 160233401,
-    "readAt": 160233401,
-    "calls": 5,
+    "lastBlock": 160289550,
+    "readAt": 160289550,
+    "calls": 6,
     "listed": 89,
     "seen": {
      "0x8fba244f52a7d680640b3ebabd0094308581dbf7fd7a410a6a8852717a7d37ff": {
@@ -4161,7 +4179,7 @@
     ],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:02.842Z",
+   "seenAt": "2026-12-02T02:18:41.619Z",
    "changedAt": "2026-11-27T16:38:36.501Z"
   },
   "v4-pools-megaeth": {
@@ -4173,8 +4191,8 @@
    },
    "value": "{\"dead\":[],\"pending\":[]}",
    "meta": {
-    "lastBlock": 33268590,
-    "readAt": 33268590,
+    "lastBlock": 33380888,
+    "readAt": 33380888,
     "calls": 1,
     "listed": 11,
     "seen": {},
@@ -4182,7 +4200,7 @@
     "pending": [],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:01.820Z",
+   "seenAt": "2026-12-02T02:18:40.656Z",
    "changedAt": "2026-11-27T16:38:36.584Z"
   },
   "v4-pools-monad": {
@@ -4194,9 +4212,9 @@
    },
    "value": "{\"dead\":[\"0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3\",\"0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b\"],\"pending\":[\"0xe61e66129b20fb39c91c4628ae4d32a4eda6f4732addeea15eed5d9144510e8e:1\"]}",
    "meta": {
-    "lastBlock": 126799176,
-    "readAt": 126799176,
-    "calls": 17,
+    "lastBlock": 127170743,
+    "readAt": 127170743,
+    "calls": 19,
     "listed": 38,
     "seen": {
      "0xe61e66129b20fb39c91c4628ae4d32a4eda6f4732addeea15eed5d9144510e8e": {
@@ -4209,8 +4227,8 @@
      }
     },
     "deadRuns": {
-     "0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3": 4,
-     "0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b": 4
+     "0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3": 5,
+     "0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b": 5
     },
     "pending": [
      {
@@ -4228,16 +4246,16 @@
      {
       "id": "0x68be0d1f33a1c963b09a81f5bd88a848d28f336cb5d864a45c3109e69dd7fdb3",
       "label": "0x000000…/0x000000… 10000/200",
-      "runs": 4
+      "runs": 5
      },
      {
       "id": "0xf9ef1dedfc5aa412cccf06c9569ba1489c504c989a8666c0f4e8822eb7d7f91b",
       "label": "0x000000…/0xEE8c0E… 2500/25",
-      "runs": 4
+      "runs": 5
      }
     ]
    },
-   "seenAt": "2026-11-30T19:07:02.231Z",
+   "seenAt": "2026-12-02T02:18:43.260Z",
    "changedAt": "2026-11-29T15:32:53.587Z"
   },
   "v4-pools-arbitrum": {
@@ -4247,10 +4265,10 @@
     "poolManager": "0x360e68faccca8ca495c1b759fd9eee466db9fb32",
     "stateView": "0x76fd297e2d437cd7f76d50f01afe6160f86e9990"
    },
-   "value": "{\"dead\":[\"0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f\"],\"pending\":[\"0x42161fedcaa93e68f1c52567ba15bed0a9a55e9bfc5c0b3348346b4e108da108:1\",\"0xad21df535e36c34177b08290f4bf42282ee3b9ae748987ae818e2b7ccf3c0909:0\",\"0xd8304d0f9c9e295977d3f6f2bc14594365b8c9e77fb69e5c925e38dd328ca75c:0\",\"0xf1c8cd82fefabd8634bb4b42edde505cfb58ba645f493e8c0e244bc274e3a143:1\"]}",
+   "value": "{\"dead\":[\"0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f\"],\"pending\":[\"0x42161fedcaa93e68f1c52567ba15bed0a9a55e9bfc5c0b3348346b4e108da108:1\",\"0x913867dc1f143b4e91f20b5d7f7282c212ba9e1f00b61dcffc5cf3aea30263cc:0\",\"0xad21df535e36c34177b08290f4bf42282ee3b9ae748987ae818e2b7ccf3c0909:0\",\"0xd8304d0f9c9e295977d3f6f2bc14594365b8c9e77fb69e5c925e38dd328ca75c:0\",\"0xf1c8cd82fefabd8634bb4b42edde505cfb58ba645f493e8c0e244bc274e3a143:1\"]}",
    "meta": {
-    "lastBlock": 528929618,
-    "readAt": 528929618,
+    "lastBlock": 529323681,
+    "readAt": 529323681,
     "calls": 7,
     "listed": 152,
     "seen": {
@@ -4285,15 +4303,23 @@
       "tickSpacing": 1,
       "block": 528448253,
       "live": false
+     },
+     "0x913867dc1f143b4e91f20b5d7f7282c212ba9e1f00b61dcffc5cf3aea30263cc": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "fee": 15000,
+      "tickSpacing": 150,
+      "block": 528931913,
+      "live": false
      }
     },
     "deadRuns": {
-     "0x23439b33c8c88c3720ae62b431bc31cbf02e7828e1a06e44ce5d33d7ea81bdf4": 1,
-     "0xa88389518f8344113e64c71912d5640de0012279972cc6aae14a12c055db2e74": 1,
-     "0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f": 4,
-     "0xd6b20203afca1d126dd134e12231e4447138c7624e0421f603903857d16a672c": 1,
-     "0xb055f0140c0564e1cca8b59bee764ced163faee3485e56385bfc71f9398b294f": 1,
-     "0xc0ad036c446c538f239666afd548413d6f57cb243d2ed1502d66e6101e885266": 1
+     "0x23439b33c8c88c3720ae62b431bc31cbf02e7828e1a06e44ce5d33d7ea81bdf4": 2,
+     "0xa88389518f8344113e64c71912d5640de0012279972cc6aae14a12c055db2e74": 2,
+     "0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f": 5,
+     "0xd6b20203afca1d126dd134e12231e4447138c7624e0421f603903857d16a672c": 2,
+     "0xb055f0140c0564e1cca8b59bee764ced163faee3485e56385bfc71f9398b294f": 2,
+     "0xc0ad036c446c538f239666afd548413d6f57cb243d2ed1502d66e6101e885266": 2
     },
     "pending": [
      {
@@ -4305,6 +4331,16 @@
       "tickSpacing": 25,
       "block": 527651388,
       "live": true
+     },
+     {
+      "id": "0x913867dc1f143b4e91f20b5d7f7282c212ba9e1f00b61dcffc5cf3aea30263cc",
+      "label": "0x000000…/0xfd086b… 15000/150",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "fee": 15000,
+      "tickSpacing": 150,
+      "block": 528931913,
+      "live": false
      },
      {
       "id": "0xad21df535e36c34177b08290f4bf42282ee3b9ae748987ae818e2b7ccf3c0909",
@@ -4341,12 +4377,12 @@
      {
       "id": "0xa28e2de04b9ede4fe9aba73e6281079b196fdeb5ee9524fc2a36d41bb7bcba6f",
       "label": "0x000000…/0xcb8b5C… 9000/90",
-      "runs": 4
+      "runs": 5
      }
     ]
    },
-   "seenAt": "2026-11-30T19:07:02.664Z",
-   "changedAt": "2026-11-29T15:32:54.420Z"
+   "seenAt": "2026-12-02T02:18:42.677Z",
+   "changedAt": "2026-12-02T02:18:42.677Z"
   },
   "v4-pools-avalanche": {
    "type": "evm-initialize",
@@ -4357,8 +4393,8 @@
    },
    "value": "{\"dead\":[],\"pending\":[]}",
    "meta": {
-    "lastBlock": 101831474,
-    "readAt": 101831474,
+    "lastBlock": 101950293,
+    "readAt": 101950293,
     "calls": 3,
     "listed": 27,
     "seen": {},
@@ -4366,7 +4402,7 @@
     "pending": [],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:03.068Z",
+   "seenAt": "2026-12-02T02:18:44.185Z",
    "changedAt": "2026-11-27T16:38:39.312Z"
   },
   "v4-pools-bnb-chain": {
@@ -4378,9 +4414,9 @@
    },
    "value": "{\"dead\":[],\"pending\":[\"0x7f7afb7aa7338cbf5608d6b4e63b6ba6d5ee87e16111c7d56b760912c640fb89:1\",\"0x904d56032a7792e6b99981f8b8fe67fbf0b6e0c89742190ac16a9486fb16cea7:1\",\"0xbfa4e6c5a9914c9687b0a3e70f7444dcba8835db1b7134acd6acf35146f10e9b:0\"]}",
    "meta": {
-    "lastBlock": 136667370,
-    "readAt": 136667370,
-    "calls": 23,
+    "lastBlock": 136916810,
+    "readAt": 136916810,
+    "calls": 25,
     "listed": 75,
     "seen": {
      "0xbfa4e6c5a9914c9687b0a3e70f7444dcba8835db1b7134acd6acf35146f10e9b": {
@@ -4409,8 +4445,9 @@
      }
     },
     "deadRuns": {
-     "0xb3345ae31f477371b3de60df5629ef0990118c137e01fba9e924eff77d50048c": 1,
-     "0x16c77d7bc14c3a8bca0d7dd00c6ce586040314f2d18c2b74e9acad46fd96dde7": 1
+     "0xb3345ae31f477371b3de60df5629ef0990118c137e01fba9e924eff77d50048c": 2,
+     "0x16c77d7bc14c3a8bca0d7dd00c6ce586040314f2d18c2b74e9acad46fd96dde7": 2,
+     "0x05dd2dc106d75562b323bad5d7c26e5677e81a78e6ce0de1cb72c6f64d610bf3": 1
     },
     "pending": [
      {
@@ -4446,7 +4483,7 @@
     ],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:04.706Z",
+   "seenAt": "2026-12-02T02:18:44.569Z",
    "changedAt": "2026-11-28T15:31:22.485Z"
   },
   "v4-pools-linea": {
@@ -4456,11 +4493,11 @@
     "poolManager": "0x248083fb965359d82b06c1f5322480dcfc1ad857",
     "stateView": "0xe861de206e460a8b936b05ad3816520b58ccdf9b"
    },
-   "value": "{\"dead\":[],\"pending\":[\"0xe7089eebfc84a88f87f5011b4cb699405c21db281847cc1ba73b511f881b3a33:1\"]}",
+   "value": "{\"dead\":[\"0x9d53e922cfa1b8f637bebd6919d05cd2fb4de5655918998d73f22df9921b16bc\"],\"pending\":[\"0xe7089eebfc84a88f87f5011b4cb699405c21db281847cc1ba73b511f881b3a33:1\"]}",
    "meta": {
-    "lastBlock": 32752841,
-    "readAt": 32752841,
-    "calls": 1,
+    "lastBlock": 32762987,
+    "readAt": 32762987,
+    "calls": 2,
     "listed": 13,
     "seen": {
      "0xe7089eebfc84a88f87f5011b4cb699405c21db281847cc1ba73b511f881b3a33": {
@@ -4473,7 +4510,7 @@
      }
     },
     "deadRuns": {
-     "0x9d53e922cfa1b8f637bebd6919d05cd2fb4de5655918998d73f22df9921b16bc": 2
+     "0x9d53e922cfa1b8f637bebd6919d05cd2fb4de5655918998d73f22df9921b16bc": 3
     },
     "pending": [
      {
@@ -4487,10 +4524,16 @@
       "live": true
      }
     ],
-    "dead": []
+    "dead": [
+     {
+      "id": "0x9d53e922cfa1b8f637bebd6919d05cd2fb4de5655918998d73f22df9921b16bc",
+      "label": "0x176211…/0x1789e0… 49980/500",
+      "runs": 3
+     }
+    ]
    },
-   "seenAt": "2026-11-30T19:07:03.566Z",
-   "changedAt": "2026-11-29T15:32:56.623Z"
+   "seenAt": "2026-12-02T02:18:45.293Z",
+   "changedAt": "2026-12-02T02:18:45.293Z"
   },
   "v4-pools-base": {
    "type": "evm-initialize",
@@ -4499,11 +4542,11 @@
     "poolManager": "0x498581ff718922c3f8e6a244956af099b2652b2b",
     "stateView": "0xa3c0c9b65bad0b08107aa264b0f3db444b867a71"
    },
-   "value": "{\"dead\":[],\"pending\":[\"0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3:0\",\"0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947:0\",\"0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92:0\"]}",
+   "value": "{\"dead\":[],\"pending\":[\"0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3:0\",\"0x504fd7563fb871418dc1352adcc5f8278bb5a3c95cc1f4424c35de0904123a19:0\",\"0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947:0\",\"0x7923a7900c6003a44f9e7c6ff8e83f52efc44acc68d2724b269f9666c010a259:0\",\"0x84ad81124764e1597defbbeaae520e0d29fe1b371f1f3fd4238e8546637dc257:0\",\"0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92:0\",\"0xcc5b4592d830383369b7515e0489a00582c027bea09e54c6d0f0cce023cccd10:1\"]}",
    "meta": {
-    "lastBlock": 64376212,
-    "readAt": 64376212,
-    "calls": 50,
+    "lastBlock": 64937710,
+    "readAt": 64937710,
+    "calls": 57,
     "listed": 126,
     "seen": {
      "0x66979cf48af6dd08e637aa1417159fcac335588d2999bc656eeec0b051e5e947": {
@@ -4529,9 +4572,43 @@
       "tickSpacing": 15,
       "block": 63293394,
       "live": false
+     },
+     "0x84ad81124764e1597defbbeaae520e0d29fe1b371f1f3fd4238e8546637dc257": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 14500,
+      "tickSpacing": 145,
+      "block": 64380040,
+      "live": false
+     },
+     "0x7923a7900c6003a44f9e7c6ff8e83f52efc44acc68d2724b269f9666c010a259": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 2000,
+      "tickSpacing": 20,
+      "block": 64545717,
+      "live": false
+     },
+     "0xcc5b4592d830383369b7515e0489a00582c027bea09e54c6d0f0cce023cccd10": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 1800,
+      "tickSpacing": 18,
+      "block": 64548811,
+      "live": true
+     },
+     "0x504fd7563fb871418dc1352adcc5f8278bb5a3c95cc1f4424c35de0904123a19": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 1600,
+      "tickSpacing": 16,
+      "block": 64791102,
+      "live": false
      }
     },
-    "deadRuns": {},
+    "deadRuns": {
+     "0x06279d4b2237b7e10be272f54bf6f6f930cc62415cedc6820424cd7b1e3e1fc2": 1
+    },
     "pending": [
      {
       "id": "0x24a06a87a87ccd58aee7fd2e9873921a3f0e521867576a36ab0bbaa5816789a3",
@@ -4541,6 +4618,16 @@
       "fee": 400,
       "tickSpacing": 4,
       "block": 63291122,
+      "live": false
+     },
+     {
+      "id": "0x504fd7563fb871418dc1352adcc5f8278bb5a3c95cc1f4424c35de0904123a19",
+      "label": "0x000000…/0x833589… 1600/16",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 1600,
+      "tickSpacing": 16,
+      "block": 64791102,
       "live": false
      },
      {
@@ -4554,6 +4641,26 @@
       "live": false
      },
      {
+      "id": "0x7923a7900c6003a44f9e7c6ff8e83f52efc44acc68d2724b269f9666c010a259",
+      "label": "0x000000…/0x833589… 2000/20",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 2000,
+      "tickSpacing": 20,
+      "block": 64545717,
+      "live": false
+     },
+     {
+      "id": "0x84ad81124764e1597defbbeaae520e0d29fe1b371f1f3fd4238e8546637dc257",
+      "label": "0x000000…/0x833589… 14500/145",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 14500,
+      "tickSpacing": 145,
+      "block": 64380040,
+      "live": false
+     },
+     {
       "id": "0x97fe5d6796efedc521e0552e02e3fc0c15e5a209383696fc63350141ecee3e92",
       "label": "0x000000…/0x833589… 3000/15",
       "currency0": "0x0000000000000000000000000000000000000000",
@@ -4562,12 +4669,22 @@
       "tickSpacing": 15,
       "block": 63293394,
       "live": false
+     },
+     {
+      "id": "0xcc5b4592d830383369b7515e0489a00582c027bea09e54c6d0f0cce023cccd10",
+      "label": "0x000000…/0x833589… 1800/18",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 1800,
+      "tickSpacing": 18,
+      "block": 64548811,
+      "live": true
      }
     ],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:04.087Z",
-   "changedAt": "2026-11-29T15:32:58.938Z"
+   "seenAt": "2026-12-02T02:18:49.077Z",
+   "changedAt": "2026-12-02T02:18:49.077Z"
   },
   "v4-pools-ink": {
    "type": "evm-initialize",
@@ -4578,16 +4695,18 @@
    },
    "value": "{\"dead\":[],\"pending\":[]}",
    "meta": {
-    "lastBlock": 62567191,
-    "readAt": 62567191,
-    "calls": 10,
+    "lastBlock": 62679493,
+    "readAt": 62679493,
+    "calls": 12,
     "listed": 17,
     "seen": {},
-    "deadRuns": {},
+    "deadRuns": {
+     "0x600db6e788247536444bbc2b094e81d98f1972fa825a078de2e42e45e21745d3": 1
+    },
     "pending": [],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:03.522Z",
+   "seenAt": "2026-12-02T02:18:46.228Z",
    "changedAt": "2026-11-27T16:38:41.614Z"
   },
   "v4-pools-elysium": {
@@ -4597,11 +4716,11 @@
     "poolManager": "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1",
     "stateView": "0x27ed73ae0652fdcf71d6793412a7525f32be9dfe"
    },
-   "value": "{\"dead\":[\"0xba864252c1cf2b288c70dd20b1c2dc70e1bfa5eeb543e5e19a330240bb9852ed\"],\"pending\":[\"0x0800c051bef2843938f49e3dc57cc7872fe33b422f1b1235103da8f20f3f836f:0\",\"0x336f56584a0ab83a7ef7b8942e9f78351f0572a3903d36762c625eb60c682bfa:0\",\"0x9821c83a16fac6f10ac72cc4346286a71bf1cb1997f892941acee78dada08f07:1\",\"0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530:0\",\"0xbe592c601621de7eab452a272d109fce34ec66274c55fd5eed0444ae89f24bc3:0\",\"0xeb8bcf1f17384a5c8d32f71705596eb784fc2cea45cb4eec687aaf0b10b1baf0:0\"]}",
+   "value": "{\"dead\":[],\"pending\":[\"0x0800c051bef2843938f49e3dc57cc7872fe33b422f1b1235103da8f20f3f836f:0\",\"0x336f56584a0ab83a7ef7b8942e9f78351f0572a3903d36762c625eb60c682bfa:0\",\"0x9821c83a16fac6f10ac72cc4346286a71bf1cb1997f892941acee78dada08f07:1\",\"0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530:0\",\"0xbe592c601621de7eab452a272d109fce34ec66274c55fd5eed0444ae89f24bc3:0\",\"0xeb8bcf1f17384a5c8d32f71705596eb784fc2cea45cb4eec687aaf0b10b1baf0:0\"]}",
    "meta": {
-    "lastBlock": 13907499,
-    "readAt": 13907499,
-    "calls": 1,
+    "lastBlock": 15027866,
+    "readAt": 15027866,
+    "calls": 2,
     "listed": 11,
     "seen": {
      "0xa9b7fbc67db693dd52ddab190e02a55faf1ac2cecf17ec5576cb8c5c6c9f7530": {
@@ -4653,9 +4772,7 @@
       "live": true
      }
     },
-    "deadRuns": {
-     "0xba864252c1cf2b288c70dd20b1c2dc70e1bfa5eeb543e5e19a330240bb9852ed": 3
-    },
+    "deadRuns": {},
     "pending": [
      {
       "id": "0x0800c051bef2843938f49e3dc57cc7872fe33b422f1b1235103da8f20f3f836f",
@@ -4718,16 +4835,10 @@
       "live": false
      }
     ],
-    "dead": [
-     {
-      "id": "0xba864252c1cf2b288c70dd20b1c2dc70e1bfa5eeb543e5e19a330240bb9852ed",
-      "label": "0x000000…/0xb47c4C… 500/10",
-      "runs": 3
-     }
-    ]
+    "dead": []
    },
-   "seenAt": "2026-11-30T19:07:04.535Z",
-   "changedAt": "2026-11-30T19:07:04.535Z"
+   "seenAt": "2026-12-02T02:18:46.858Z",
+   "changedAt": "2026-12-02T02:18:46.858Z"
   },
   "v4-pools-robinhood-chain": {
    "type": "evm-initialize",
@@ -4738,9 +4849,9 @@
    },
    "value": "{\"dead\":[],\"pending\":[\"0x009bc733c6d4f09153a3388028f1fd7d7e33e6ad0dba12aecd66a5f4d678e8ed:0\",\"0xe3d07334a1ebfe9d6bd6260d505157e3b4e0397a4aeab444627143ffc092eef1:0\"]}",
    "meta": {
-    "lastBlock": 126751856,
-    "readAt": 126751856,
-    "calls": 91,
+    "lastBlock": 127818441,
+    "readAt": 127818441,
+    "calls": 107,
     "listed": 33,
     "seen": {
      "0xe3d07334a1ebfe9d6bd6260d505157e3b4e0397a4aeab444627143ffc092eef1": {
@@ -4785,7 +4896,7 @@
     ],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:03.636Z",
+   "seenAt": "2026-12-02T02:18:49.602Z",
    "changedAt": "2026-11-28T15:31:24.850Z"
   },
   "v4-pools-celo": {
@@ -4797,16 +4908,16 @@
    },
    "value": "{\"dead\":[],\"pending\":[]}",
    "meta": {
-    "lastBlock": 84164844,
-    "readAt": 84164844,
-    "calls": 20,
+    "lastBlock": 84277144,
+    "readAt": 84277144,
+    "calls": 23,
     "listed": 13,
     "seen": {},
     "deadRuns": {},
     "pending": [],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:03.937Z",
+   "seenAt": "2026-12-02T02:18:48.380Z",
    "changedAt": "2026-11-27T16:38:43.834Z"
   },
   "v4-pools-arc": {
@@ -4818,16 +4929,16 @@
    },
    "value": "{\"dead\":[],\"pending\":[]}",
    "meta": {
-    "lastBlock": 33971105,
-    "readAt": 33971105,
-    "calls": 20,
+    "lastBlock": 34192519,
+    "readAt": 34192519,
+    "calls": 23,
     "listed": 86,
     "seen": {},
     "deadRuns": {},
     "pending": [],
     "dead": []
    },
-   "seenAt": "2026-11-30T19:07:34.908Z",
+   "seenAt": "2026-12-02T02:19:18.227Z",
    "changedAt": "2026-11-27T16:39:15.582Z"
   }
  }

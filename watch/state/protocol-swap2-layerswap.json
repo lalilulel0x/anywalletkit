@@ -1,0 +1,413 @@
+{
+ "module": "@anywalletkit/protocol-swap2-layerswap",
+ "sources": {
+  "depository-source": {
+   "type": "github-file",
+   "target": {
+    "repo": "layerswap/layerswap-depository",
+    "path": "evm/src/LayerswapDepository.sol"
+   },
+   "value": "eadebfb519fc3181f8196aaa37f5823c73c49fa7",
+   "meta": {
+    "sha": "eadebfb519",
+    "url": "https://github.com/layerswap/layerswap-depository/blob/main/evm/src/LayerswapDepository.sol"
+   },
+   "seenAt": "2026-12-02T02:18:24.936Z",
+   "changedAt": "2026-12-02T02:18:24.936Z"
+  },
+  "docs-depository": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/api/funding/depository.md"
+   },
+   "value": "a149d85c8adc49da32cc7a32d9bd01cbf6b376db0840290eb099bb7ed2cb4710",
+   "meta": {
+    "hash": "a149d85c8adc49da",
+    "chars": 6036
+   },
+   "seenAt": "2026-12-02T02:18:25.111Z",
+   "changedAt": "2026-12-02T02:18:25.111Z"
+  },
+  "docs-solana": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/api/funding/networks/solana.md"
+   },
+   "value": "a90e489436442a37f5bdad73ff97e0cd6e04361bfdb05dfbb014b90a0a766260",
+   "meta": {
+    "hash": "a90e489436442a37",
+    "chars": 4841
+   },
+   "seenAt": "2026-12-02T02:18:25.233Z",
+   "changedAt": "2026-12-02T02:18:25.233Z"
+  },
+  "docs-tron": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/api/funding/networks/tron.md"
+   },
+   "value": "31ddab50b6d854e3e6e5e36178c6bdce16d791bd128b55a34644a6304daded3a",
+   "meta": {
+    "hash": "31ddab50b6d854e3",
+    "chars": 5751
+   },
+   "seenAt": "2026-12-02T02:18:25.237Z",
+   "changedAt": "2026-12-02T02:18:25.237Z"
+  },
+  "docs-ton": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/api/funding/networks/ton.md"
+   },
+   "value": "54af5e287cabfccd739a9923b58b6dc05fb6963b07c63acbaf5a3c4d97dc978c",
+   "meta": {
+    "hash": "54af5e287cabfccd",
+    "chars": 5730
+   },
+   "seenAt": "2026-12-02T02:18:25.290Z",
+   "changedAt": "2026-12-02T02:18:25.290Z"
+  },
+  "depository-code-1": {
+   "type": "evm-code",
+   "target": {
+    "chainId": 1,
+    "address": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+   },
+   "value": "0c1f9e991a4b8931",
+   "meta": {
+    "codeHash": "0c1f9e991a4b8931",
+    "bytes": 3876
+   },
+   "seenAt": "2026-12-02T02:18:25.332Z",
+   "changedAt": "2026-12-02T02:18:25.332Z"
+  },
+  "depository-whitelist-1": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 1,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "getWhitelistedAddresses()",
+    "decode": "raw"
+   },
+   "value": "\"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65\"",
+   "meta": {
+    "call": "getWhitelistedAddresses()",
+    "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65"
+   },
+   "seenAt": "2026-12-02T02:18:25.372Z",
+   "changedAt": "2026-12-02T02:18:25.372Z"
+  },
+  "depository-code-8453": {
+   "type": "evm-code",
+   "target": {
+    "chainId": 8453,
+    "address": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+   },
+   "value": "0c1f9e991a4b8931",
+   "meta": {
+    "codeHash": "0c1f9e991a4b8931",
+    "bytes": 3876
+   },
+   "seenAt": "2026-12-02T02:18:25.403Z",
+   "changedAt": "2026-12-02T02:18:25.403Z"
+  },
+  "depository-whitelist-8453": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 8453,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "getWhitelistedAddresses()",
+    "decode": "raw"
+   },
+   "value": "\"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65\"",
+   "meta": {
+    "call": "getWhitelistedAddresses()",
+    "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65"
+   },
+   "seenAt": "2026-12-02T02:18:25.432Z",
+   "changedAt": "2026-12-02T02:18:25.432Z"
+  },
+  "depository-code-42161": {
+   "type": "evm-code",
+   "target": {
+    "chainId": 42161,
+    "address": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+   },
+   "value": "0c1f9e991a4b8931",
+   "meta": {
+    "codeHash": "0c1f9e991a4b8931",
+    "bytes": 3876
+   },
+   "seenAt": "2026-12-02T02:18:25.471Z",
+   "changedAt": "2026-12-02T02:18:25.471Z"
+  },
+  "docs-bitcoin": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/api/funding/networks/bitcoin.md"
+   },
+   "value": "6f27f0705624d7414e2cb45a663885298275d723b4003d9ec6b544ac73418295",
+   "meta": {
+    "hash": "6f27f0705624d741",
+    "chars": 5956
+   },
+   "seenAt": "2026-12-02T02:18:25.497Z",
+   "changedAt": "2026-12-02T02:18:25.497Z"
+  },
+  "depository-whitelist-42161": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 42161,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "getWhitelistedAddresses()",
+    "decode": "raw"
+   },
+   "value": "\"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65\"",
+   "meta": {
+    "call": "getWhitelistedAddresses()",
+    "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65"
+   },
+   "seenAt": "2026-12-02T02:18:25.509Z",
+   "changedAt": "2026-12-02T02:18:25.509Z"
+  },
+  "depository-code-10": {
+   "type": "evm-code",
+   "target": {
+    "chainId": 10,
+    "address": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+   },
+   "value": "0c1f9e991a4b8931",
+   "meta": {
+    "codeHash": "0c1f9e991a4b8931",
+    "bytes": 3876
+   },
+   "seenAt": "2026-12-02T02:18:25.527Z",
+   "changedAt": "2026-12-02T02:18:25.527Z"
+  },
+  "depository-whitelist-10": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 10,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "getWhitelistedAddresses()",
+    "decode": "raw"
+   },
+   "value": "\"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65\"",
+   "meta": {
+    "call": "getWhitelistedAddresses()",
+    "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65"
+   },
+   "seenAt": "2026-12-02T02:18:25.537Z",
+   "changedAt": "2026-12-02T02:18:25.537Z"
+  },
+  "depository-code-56": {
+   "type": "evm-code",
+   "target": {
+    "chainId": 56,
+    "address": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+   },
+   "value": "0c1f9e991a4b8931",
+   "meta": {
+    "codeHash": "0c1f9e991a4b8931",
+    "bytes": 3876
+   },
+   "seenAt": "2026-12-02T02:18:25.556Z",
+   "changedAt": "2026-12-02T02:18:25.556Z"
+  },
+  "depository-whitelist-56": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 56,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "getWhitelistedAddresses()",
+    "decode": "raw"
+   },
+   "value": "\"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65\"",
+   "meta": {
+    "call": "getWhitelistedAddresses()",
+    "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65"
+   },
+   "seenAt": "2026-12-02T02:18:25.564Z",
+   "changedAt": "2026-12-02T02:18:25.564Z"
+  },
+  "docs-errors": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/api/errors.md"
+   },
+   "value": "f38b565268022925804f87858d6ce4b671dbfd96c618850c74a9209538b21017",
+   "meta": {
+    "hash": "f38b565268022925",
+    "chars": 3536
+   },
+   "seenAt": "2026-12-02T02:18:25.585Z",
+   "changedAt": "2026-12-02T02:18:25.585Z"
+  },
+  "depository-code-137": {
+   "type": "evm-code",
+   "target": {
+    "chainId": 137,
+    "address": "0xe226e4825cb215abafad98fdd400583eab6a594f"
+   },
+   "value": "0c1f9e991a4b8931",
+   "meta": {
+    "codeHash": "0c1f9e991a4b8931",
+    "bytes": 3876
+   },
+   "seenAt": "2026-12-02T02:18:25.587Z",
+   "changedAt": "2026-12-02T02:18:25.587Z"
+  },
+  "depository-whitelist-137": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 137,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "getWhitelistedAddresses()",
+    "decode": "raw"
+   },
+   "value": "\"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65\"",
+   "meta": {
+    "call": "getWhitelistedAddresses()",
+    "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000020000000000000000000000002fc617e933a52713247ce25730f6695920b3befe00000000000000000000000008b00ceee2fb66029b53d76110b19eeaabfd1e65"
+   },
+   "seenAt": "2026-12-02T02:18:25.593Z",
+   "changedAt": "2026-12-02T02:18:25.593Z"
+  },
+  "depository-paused-1": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 1,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "paused()",
+    "decode": "bool"
+   },
+   "value": "false",
+   "meta": {
+    "call": "paused()",
+    "result": false
+   },
+   "seenAt": "2026-12-02T02:18:25.626Z",
+   "changedAt": "2026-12-02T02:18:25.626Z"
+  },
+  "depository-owner-1": {
+   "type": "evm-call",
+   "target": {
+    "chainId": 1,
+    "to": "0xe226e4825cb215abafad98fdd400583eab6a594f",
+    "signature": "owner()",
+    "decode": "address"
+   },
+   "value": "\"0xb6103502673173ab5df6a57ac3017db4e16af399\"",
+   "meta": {
+    "call": "owner()",
+    "result": "0xb6103502673173ab5df6a57ac3017db4e16af399"
+   },
+   "seenAt": "2026-12-02T02:18:25.627Z",
+   "changedAt": "2026-12-02T02:18:25.627Z"
+  },
+  "docs-lifecycle": {
+   "type": "http-text",
+   "target": {
+    "url": "https://docs.layerswap.io/concepts/swap-lifecycle.md"
+   },
+   "value": "45bf32927fd2e53bfe50531b08e2e12323cd4444699eafd77d514a24bebd49ca",
+   "meta": {
+    "hash": "45bf32927fd2e53b",
+    "chars": 5409
+   },
+   "seenAt": "2026-12-02T02:18:25.732Z",
+   "changedAt": "2026-12-02T02:18:25.732Z"
+  },
+  "openapi": {
+   "type": "http-text",
+   "target": {
+    "url": "https://api.layerswap.io/swagger/v2/swagger.json"
+   },
+   "value": "0545d4afe6bf731afd54b0bf51bd473d917dcafef6897335b178c1e7f648ba21",
+   "meta": {
+    "hash": "0545d4afe6bf731a",
+    "chars": 58557
+   },
+   "seenAt": "2026-12-02T02:18:25.847Z",
+   "changedAt": "2026-12-02T02:18:25.847Z"
+  },
+  "networks": {
+   "type": "http-json",
+   "target": {
+    "url": "https://api.layerswap.io/api/v2/networks",
+    "path": "data"
+   },
+   "value": "[\"ABSTRACT_MAINNET\",\"ARBITRUM_MAINNET\",\"ARC_MAINNET\",\"AVAX_MAINNET\",\"BASE_MAINNET\",\"BERACHAIN_MAINNET\",\"BITCOIN_MAINNET\",\"BOB_MAINNET\",\"BSC_MAINNET\",\"CELO_MAINNET\",\"CITREA_MAINNET\",\"CRONOS_MAINNET\",\"ELYSIUM_MAINNET\",\"ETHEREUM_MAINNET\",\"ETHERLINK_MAINNET\",\"FLARE_MAINNET\",\"FLOW_MAINNET\",\"FRAXTAL_MAINNET\",\"FUEL_MAINNET\",\"FUSE_MAINNET\",\"GNOSIS_MAINNET\",\"HYPEREVM_MAINNET\",\"HYPERLIQUID_MAINNET\",\"IMMUTABLEZK_MAINNET\",\"INK_MAINNET\",\"KAIA_MAINNET\",\"KATANA_MAINNET\",\"LINEA_MAINNET\",\"MANTA_MAINNET\",\"MANTLE_MAINNET\",\"MEGAETH_MAINNET\",\"MODE_MAINNET\",\"MONAD_MAINNET\",\"MORPH_MAINNET\",\"OPBNB_MAINNET\",\"OPTIMISM_MAINNET\",\"PARADEX_MAINNET\",\"PLASMA_MAINNET\",\"POLYGON_MAINNET\",\"ROBINHOOD_MAINNET\",\"RONIN_MAINNET\",\"ROOTSTOCK_MAINNET\",\"SCROLL_MAINNET\",\"SEI_MAINNET\",\"SHAPE_MAINNET\",\"SOLANA_MAINNET\",\"SONEIUM_MAINNET\",\"SONIC_MAINNET\",\"STABLE_MAINNET\",\"STARKNET_MAINNET\",\"STELLAR_MAINNET\",\"TAIKO_MAINNET\",\"TELOS_MAINNET\",\"TEMPO_MAINNET\",\"TON_MAINNET\",\"TRON_MAINNET\",\"UNICHAIN_MAINNET\",\"WORLDCHAIN_MAINNET\",\"XLAYER_MAINNET\",\"ZEROG_MAINNET\",\"ZIRCUIT_MAINNET\",\"ZKSYNCERA_MAINNET\",\"ZORA_MAINNET\"]",
+   "meta": {
+    "count": 63,
+    "keys": [
+     "ABSTRACT_MAINNET",
+     "ARBITRUM_MAINNET",
+     "ARC_MAINNET",
+     "AVAX_MAINNET",
+     "BASE_MAINNET",
+     "BERACHAIN_MAINNET",
+     "BITCOIN_MAINNET",
+     "BOB_MAINNET",
+     "BSC_MAINNET",
+     "CELO_MAINNET",
+     "CITREA_MAINNET",
+     "CRONOS_MAINNET",
+     "ELYSIUM_MAINNET",
+     "ETHEREUM_MAINNET",
+     "ETHERLINK_MAINNET",
+     "FLARE_MAINNET",
+     "FLOW_MAINNET",
+     "FRAXTAL_MAINNET",
+     "FUEL_MAINNET",
+     "FUSE_MAINNET",
+     "GNOSIS_MAINNET",
+     "HYPEREVM_MAINNET",
+     "HYPERLIQUID_MAINNET",
+     "IMMUTABLEZK_MAINNET",
+     "INK_MAINNET",
+     "KAIA_MAINNET",
+     "KATANA_MAINNET",
+     "LINEA_MAINNET",
+     "MANTA_MAINNET",
+     "MANTLE_MAINNET",
+     "MEGAETH_MAINNET",
+     "MODE_MAINNET",
+     "MONAD_MAINNET",
+     "MORPH_MAINNET",
+     "OPBNB_MAINNET",
+     "OPTIMISM_MAINNET",
+     "PARADEX_MAINNET",
+     "PLASMA_MAINNET",
+     "POLYGON_MAINNET",
+     "ROBINHOOD_MAINNET",
+     "RONIN_MAINNET",
+     "ROOTSTOCK_MAINNET",
+     "SCROLL_MAINNET",
+     "SEI_MAINNET",
+     "SHAPE_MAINNET",
+     "SOLANA_MAINNET",
+     "SONEIUM_MAINNET",
+     "SONIC_MAINNET",
+     "STABLE_MAINNET",
+     "STARKNET_MAINNET",
+     "STELLAR_MAINNET",
+     "TAIKO_MAINNET",
+     "TELOS_MAINNET",
+     "TEMPO_MAINNET",
+     "TON_MAINNET",
+     "TRON_MAINNET",
+     "UNICHAIN_MAINNET",
+     "WORLDCHAIN_MAINNET",
+     "XLAYER_MAINNET",
+     "ZEROG_MAINNET",
+     "ZIRCUIT_MAINNET",
+     "ZKSYNCERA_MAINNET",
+     "ZORA_MAINNET"
+    ]
+   },
+   "seenAt": "2026-12-02T02:18:26.806Z",
+   "changedAt": "2026-12-02T02:18:26.806Z"
+  }
+ }
+}
