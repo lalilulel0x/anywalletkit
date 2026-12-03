@@ -1,34 +1,60 @@
 name: pr-policy
-# Outside pull requests are by application for now (CONTRIBUTING.md): close
-# them with a pointer to the Module proposal form. An accepted applicant's
-# GitHub login goes into the repository variable INVITED_CONTRIBUTORS, a JSON
-# array (`gh variable set INVITED_CONTRIBUTORS --body '["login"]'`), and their
-# pull requests stay open. Runs on pull_request_target but never checks out or
-# runs the PR's code — it only comments and closes.
-# Dependabot's PRs stay open (its author_association is NONE): they go through
-# the normal `ci` checks and the owner's review like any other change. The PR
-# author's login is set by GitHub, so no outside PR can pass as dependabot[bot].
+# Outside pull requests are by application for now (CONTRIBUTING.md): a sweep
+# closes them with a pointer to the Module proposal form. An accepted
+# applicant's GitHub login goes into the repository variable
+# INVITED_CONTRIBUTORS, a JSON array (`gh variable set INVITED_CONTRIBUTORS
+# --body '["login"]'`), and their pull requests stay open.
+# Runs on a schedule, not on pull_request_target: GitHub blocks that event in
+# public repositories by default (enforced since 2026-12-02), and a sweep needs
+# nothing from the fork. It reads pull request metadata through the API only;
+# it never checks out or runs a pull request's code.
+# Stays open: the owner, members and collaborators; dependabot[bot] (its PRs go
+# through the normal `ci` checks and the owner's review); invited logins; and
+# any pull request the owner labels `keep-open` (an outside PR the owner
+# reopened on purpose would otherwise be closed again by the next sweep).
 on:
-  pull_request_target:
-    types: [opened, reopened]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
 permissions:
   pull-requests: write
   issues: write
 
+concurrency: pr-policy
+
 jobs:
   close:
-    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) && !contains(fromJSON(vars.INVITED_CONTRIBUTORS || '[]'), github.event.pull_request.user.login) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          INVITED_CONTRIBUTORS: ${{ vars.INVITED_CONTRIBUTORS }}
         with:
           script: |
             const { owner, repo } = context.repo
-            const number = context.payload.pull_request.number
-            await github.rest.issues.createComment({ owner, repo, issue_number: number, body: [
-              'Thanks for taking the time! Module contributions to Any Wallet Kit are by application for now (they will open to everyone later), so this pull request is closed automatically.',
-              '',
-              'To build a module, apply with the Module proposal form: https://github.com/ultratestbro/anywalletkit/issues/new?template=module-proposal.yml — the steps are in CONTRIBUTING.md. Bug reports and requests are welcome as issues. Security problems go through private vulnerability reporting (see SECURITY.md), never a public issue or PR.',
-            ].join('\n') })
-            await github.rest.pulls.update({ owner, repo, pull_number: number, state: 'closed' })
+            // A broken variable fails the run (visible) instead of closing the invited contributors' pull requests.
+            let invited
+            try { invited = JSON.parse(process.env.INVITED_CONTRIBUTORS || '[]') } catch { invited = null }
+            if (!Array.isArray(invited) || !invited.every((l) => typeof l === 'string')) {
+              core.setFailed('INVITED_CONTRIBUTORS must be a JSON array of GitHub logins')
+              return
+            }
+            const allowed = new Set(invited.map((l) => l.toLowerCase()))
+            const trusted = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
+            const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 })
+            for (const pr of open) {
+              const login = pr.user?.login ?? ''
+              if (login === 'dependabot[bot]') continue
+              if (trusted.has(pr.author_association)) continue
+              if (allowed.has(login.toLowerCase())) continue
+              if (pr.labels.some((l) => l.name === 'keep-open')) continue
+              core.info(`closing #${pr.number} by ${login} (${pr.author_association})`)
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: [
+                'Thanks for taking the time! Module contributions to Any Wallet Kit are by application for now (they will open to everyone later), so this pull request is closed automatically.',
+                '',
+                'To build a module, apply with the Module proposal form: https://github.com/ultratestbro/anywalletkit/issues/new?template=module-proposal.yml — the steps are in CONTRIBUTING.md. Bug reports and requests are welcome as issues. Security problems go through private vulnerability reporting (see SECURITY.md), never a public issue or PR.',
+              ].join('\n') })
+              await github.rest.pulls.update({ owner, repo, pull_number: pr.number, state: 'closed' })
+            }
+            core.info(`${open.length} open pull request(s) checked`)
