@@ -44,7 +44,14 @@
     "overrides": {
       "follow-redirects": "1.16.2",
       "launch-editor@<2.14.2": "2.14.2",
-      "esbuild@<0.28.1": "0.28.2"
+      "esbuild@<0.28.1": "0.28.2",
+      "react-native>ws": "7.5.14",
+      "metro>ws": "7.5.14",
+      "react-devtools-core>ws": "7.5.14",
+      "@react-native/dev-middleware>ws": "7.5.14",
+      "viem>ws": "8.23.0",
+      "@solana/rpc-subscriptions-channel-websocket>ws": "8.23.0",
+      "@ston-fi/omniston-sdk>ws": "8.23.0"
     }
   }
 }
