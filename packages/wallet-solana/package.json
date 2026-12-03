@@ -49,13 +49,13 @@
     "@solana-program/compute-budget": "^0.20.0",
     "@solana-program/system": "^0.16.0",
     "@solana-program/token": "^0.18.0",
-    "@solana-program/token-2022": "^0.20.0",
+    "@solana-program/token-2022": "^0.20.1",
     "@solana/kit": "^8.4.0"
   },
   "devDependencies": {
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/protocol-staking-spl-stake-pool-solana": "workspace:*",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "publishConfig": { "access": "public", "provenance": true }
 }

@@ -35,13 +35,13 @@
     "@anywalletkit/swap2-assets": "workspace:*",
     "@noble/hashes": "^2.4.0",
     "@scure/base": "^2.4.0",
-    "viem": "^2.57.2"
+    "viem": "^2.58.7"
   },
   "peerDependencies": { "@anywalletkit/core": "workspace:*" },
   "devDependencies": {
     "@ton/core": "^0.63.1",
     "@types/node": "^22",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/protocol-swap2-router": "workspace:*",
     "@anywalletkit/wallet-tron": "workspace:*",

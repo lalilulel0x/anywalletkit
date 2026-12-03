@@ -33,7 +33,7 @@
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/core": "workspace:*",
     "@types/node": "^22",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "keywords": ["protocol", "staking", "near", "liquid-staking", "linear", "rnear", "rhea", "lst", "staking-protocol", "anywalletkit"],
   "publishConfig": { "access": "public", "provenance": true }

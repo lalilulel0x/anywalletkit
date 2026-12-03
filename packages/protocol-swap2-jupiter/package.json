@@ -72,7 +72,7 @@
   },
   "devDependencies": {
     "@types/node": "^22",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/protocol-swap2-router": "workspace:*",
     "@anywalletkit/core": "workspace:*",

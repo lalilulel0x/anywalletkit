@@ -83,14 +83,14 @@
   "dependencies": {
     "@anywalletkit/swap2-assets": "workspace:*",
     "@anywalletkit/tx-preview-evm": "workspace:*",
-    "viem": "^2.45.0"
+    "viem": "^2.58.7"
   },
   "peerDependencies": {
     "@anywalletkit/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/core": "workspace:*"
   },

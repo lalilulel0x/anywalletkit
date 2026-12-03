@@ -54,7 +54,7 @@
   "devDependencies": {
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/protocol-swap2-near-intents": "workspace:*",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "publishConfig": { "access": "public", "provenance": true }
 }

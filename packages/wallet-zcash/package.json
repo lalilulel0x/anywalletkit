@@ -54,8 +54,8 @@
   },
   "devDependencies": {
     "@anywalletkit/conformance": "workspace:*",
-    "viem": "^2.57.16",
-    "vitest": "^5.1.0"
+    "viem": "^2.58.7",
+    "vitest": "^5.1.2"
   },
   "publishConfig": { "access": "public", "provenance": true }
 }

@@ -46,7 +46,7 @@
     "@noble/hashes": "^2.4.0"
   },
   "devDependencies": {
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "publishConfig": { "access": "public", "provenance": true }
 }

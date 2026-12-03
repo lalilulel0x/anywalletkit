@@ -24,13 +24,13 @@
     "lint": "eslint src",
     "verify:live": "node scripts/verify-live.mjs"
   },
-  "dependencies": { "viem": "^2.57.2" },
+  "dependencies": { "viem": "^2.58.7" },
   "peerDependencies": { "@anywalletkit/core": "workspace:*" },
   "devDependencies": {
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/core": "workspace:*",
     "@types/node": "^22",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "keywords": ["protocol", "lending", "morpho", "morpho-blue", "metamorpho", "vault", "erc-4626", "borrow", "evm", "lending-protocol", "anywalletkit"],
   "publishConfig": { "access": "public", "provenance": true }

@@ -25,11 +25,11 @@
     "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
-    "viem": "^2.57.2"
+    "viem": "^2.58.7"
   },
   "devDependencies": {
     "@types/node": "^22",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "keywords": ["evm", "transaction", "preview", "simulation", "eth_simulateV1", "approvals", "security", "anywalletkit"],
   "publishConfig": { "access": "public", "provenance": true }

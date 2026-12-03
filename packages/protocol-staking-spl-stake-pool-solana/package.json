@@ -48,7 +48,7 @@
     "@anywalletkit/core": "workspace:*",
     "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/wallet-solana": "workspace:*",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "protocol",
