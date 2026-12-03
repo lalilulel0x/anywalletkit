@@ -11,7 +11,7 @@
     "hash": "ba4d8c349cd37e2f",
     "chars": 3327
    },
-   "seenAt": "2026-12-02T02:18:30.484Z",
+   "seenAt": "2026-12-03T07:10:48.948Z",
    "changedAt": "2026-11-28T15:31:09.127Z"
   },
   "omniston-sdk": {
@@ -26,7 +26,7 @@
     "url": "https://github.com/ston-fi/omniston-sdk/commit/eceb788bb2d7e9bde6831cdee9acbee1e534a861",
     "note": "default branch: chore(demo-app): upgrade nextjs"
    },
-   "seenAt": "2026-12-02T02:18:30.763Z",
+   "seenAt": "2026-12-03T07:10:49.395Z",
    "changedAt": "2026-12-02T02:18:30.763Z"
   },
   "ton-escrow-minter-rev2-code": {
@@ -39,7 +39,7 @@
     "codeHash": "5b4ee4f1ae234a06",
     "state": "active"
    },
-   "seenAt": "2026-12-02T02:18:30.517Z",
+   "seenAt": "2026-12-03T07:10:48.761Z",
    "changedAt": "2026-11-13T14:33:41.085Z"
   },
   "ton-escrow-minter-rev2-data": {
@@ -52,7 +52,7 @@
    "meta": {
     "hash": "853978cb4754dcb9"
    },
-   "seenAt": "2026-12-02T02:18:30.261Z",
+   "seenAt": "2026-12-03T07:10:48.772Z",
    "changedAt": "2026-11-13T14:33:41.088Z"
   }
  }

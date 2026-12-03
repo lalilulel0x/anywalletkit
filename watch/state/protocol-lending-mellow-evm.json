@@ -15,7 +15,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-12-02T02:18:08.388Z",
+   "seenAt": "2026-12-03T07:10:34.714Z",
    "changedAt": "2026-10-14T15:10:30.832Z"
   },
   "vault-lido-earn-eth": {
@@ -32,7 +32,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-12-02T02:18:08.305Z",
+   "seenAt": "2026-12-03T07:10:34.689Z",
    "changedAt": "2026-10-14T15:10:30.850Z"
   },
   "vault-lido-conservative-earn-usd": {
@@ -49,7 +49,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-12-02T02:18:08.306Z",
+   "seenAt": "2026-12-03T07:10:34.691Z",
    "changedAt": "2026-10-14T15:10:30.853Z"
   },
   "vault-lido-earn-usd": {
@@ -66,7 +66,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-12-02T02:18:08.304Z",
+   "seenAt": "2026-12-03T07:10:34.692Z",
    "changedAt": "2026-10-14T15:10:30.853Z"
   },
   "vault-lido-strategy": {
@@ -83,7 +83,7 @@
     "beacon": null,
     "implCodeHash": "042418c530d19a2c"
    },
-   "seenAt": "2026-12-02T02:18:08.339Z",
+   "seenAt": "2026-12-03T07:10:34.692Z",
    "changedAt": "2026-10-14T15:10:30.854Z"
   },
   "registry-vaults": {
@@ -183,7 +183,7 @@
      "0xf785a3637Fb8DC057a2a23c925e83859Ef212c8d"
     ]
    },
-   "seenAt": "2026-12-02T02:18:08.535Z",
+   "seenAt": "2026-12-03T07:10:35.472Z",
    "changedAt": "2026-11-25T17:11:31.134Z"
   },
   "docs": {
@@ -196,7 +196,7 @@
     "hash": "bbb595e50a6c75a7",
     "chars": 1080
    },
-   "seenAt": "2026-12-02T02:18:08.420Z",
+   "seenAt": "2026-12-03T07:10:34.837Z",
    "changedAt": "2026-10-14T15:10:31.059Z"
   },
   "flexible-vaults": {
@@ -204,15 +204,15 @@
    "target": {
     "repo": "mellow-finance/flexible-vaults"
    },
-   "value": "359c7ed977a78c396a08aec7bf7381833253eedb",
+   "value": "eae6025608db1ee220c0a1d70bcc36d095205520",
    "meta": {
-    "tag": "commit 359c7ed",
-    "at": "2026-11-27",
-    "url": "https://github.com/mellow-finance/flexible-vaults/commit/359c7ed977a78c396a08aec7bf7381833253eedb",
-    "note": "default branch: Merge pull request #148 from mellow-finance/deploy/musdep"
+    "tag": "commit eae6025",
+    "at": "2026-12-02",
+    "url": "https://github.com/mellow-finance/flexible-vaults/commit/eae6025608db1ee220c0a1d70bcc36d095205520",
+    "note": "default branch: Merge pull request #149 from mellow-finance/feat/proeth"
    },
-   "seenAt": "2026-12-02T02:18:08.985Z",
-   "changedAt": "2026-11-27T16:38:07.054Z"
+   "seenAt": "2026-12-03T07:10:35.379Z",
+   "changedAt": "2026-12-03T07:10:35.379Z"
   }
  }
 }

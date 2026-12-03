@@ -64,7 +64,7 @@
      "eNLm5e5KVDX2vEcCkt75PpZ2GMfXcZES3QrFshgpVzp"
     ]
    },
-   "seenAt": "2026-12-02T02:18:07.364Z",
+   "seenAt": "2026-12-03T07:10:33.890Z",
    "changedAt": "2026-11-13T14:33:26.855Z"
   },
   "vaults": {
@@ -279,7 +279,7 @@
      "qoCFKVrNfFCJKxEaLBbXrWNpeMT2xyfUEjFqMyddheA"
     ]
    },
-   "seenAt": "2026-12-02T02:18:07.559Z",
+   "seenAt": "2026-12-03T07:10:33.918Z",
    "changedAt": "2026-11-23T18:03:22.971Z"
   },
   "farms-program": {
@@ -293,7 +293,7 @@
     "slot": 444035168,
     "authority": "CivjSDKgTpmkRNL4zYcmv9D9QqPJg6yTxBVxMGcXvMuY"
    },
-   "seenAt": "2026-12-02T02:18:07.899Z",
+   "seenAt": "2026-12-03T07:10:34.102Z",
    "changedAt": "2026-10-14T15:11:05.541Z"
   },
   "klend-program": {
@@ -307,7 +307,7 @@
     "slot": 472935074,
     "authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW"
    },
-   "seenAt": "2026-12-02T02:18:07.868Z",
+   "seenAt": "2026-12-03T07:10:34.151Z",
    "changedAt": "2026-11-23T18:03:22.958Z"
   },
   "docs-api": {
@@ -323,7 +323,7 @@
    "seenAt": "2026-11-16T15:40:53.642Z",
    "changedAt": "2026-11-15T13:55:15.325Z",
    "error": "HTTP 403",
-   "errorAt": "2026-12-02T02:18:07.686Z"
+   "errorAt": "2026-12-03T07:10:34.245Z"
   },
   "kvault-program": {
    "type": "solana-program",
@@ -336,7 +336,7 @@
     "slot": 461660004,
     "authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW"
    },
-   "seenAt": "2026-12-02T02:18:07.816Z",
+   "seenAt": "2026-12-03T07:10:34.067Z",
    "changedAt": "2026-11-04T09:35:50.921Z"
   },
   "klend": {
@@ -344,16 +344,16 @@
    "target": {
     "repo": "Kamino-Finance/klend"
    },
-   "value": "release/v1.28.0",
+   "value": "release/v1.28.1",
    "meta": {
-    "tag": "release/v1.28.0",
-    "name": "Release v1.28.0",
-    "at": "2026-11-06",
-    "url": "https://github.com/Kamino-Finance/klend/releases/tag/release/v1.28.0",
-    "prerelease": false
+    "tag": "release/v1.28.1",
+    "name": "Release v1.28.1",
+    "at": "2026-12-02",
+    "url": "https://github.com/Kamino-Finance/klend/releases/tag/release/v1.28.1",
+    "prerelease": true
    },
-   "seenAt": "2026-12-02T02:18:07.587Z",
-   "changedAt": "2026-11-07T12:58:01.345Z"
+   "seenAt": "2026-12-03T07:10:34.168Z",
+   "changedAt": "2026-12-03T07:10:34.168Z"
   },
   "klend-sdk": {
    "type": "github-releases",
@@ -367,7 +367,7 @@
     "url": "https://github.com/Kamino-Finance/klend-sdk/commit/6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
     "note": "default branch: Update klend-sdk"
    },
-   "seenAt": "2026-12-02T02:18:08.208Z",
+   "seenAt": "2026-12-03T07:10:34.655Z",
    "changedAt": "2026-10-20T10:24:16.203Z"
   }
  }

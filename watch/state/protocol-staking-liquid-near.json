@@ -11,7 +11,7 @@
     "hash": "803b61063bdbda59",
     "chars": 12977
    },
-   "seenAt": "2026-12-02T02:18:11.753Z",
+   "seenAt": "2026-12-03T07:10:37.388Z",
    "changedAt": "2026-11-11T14:17:56.005Z"
   },
   "docs-liquid-staking": {
@@ -24,7 +24,7 @@
     "hash": "ebb314f1dcc5ba5d",
     "chars": 4270
    },
-   "seenAt": "2026-12-02T02:18:12.112Z",
+   "seenAt": "2026-12-03T07:10:37.406Z",
    "changedAt": "2026-12-02T02:18:12.112Z"
   },
   "nearcore-releases": {
@@ -40,7 +40,7 @@
     "url": "https://github.com/near/nearcore/releases/tag/2.15.0-rc.1",
     "prerelease": true
    },
-   "seenAt": "2026-12-02T02:18:11.649Z",
+   "seenAt": "2026-12-03T07:10:37.486Z",
    "changedAt": "2026-11-24T17:41:13.758Z"
   },
   "linear-releases": {
@@ -56,7 +56,7 @@
     "url": "https://github.com/linear-protocol/LiNEAR/releases/tag/v1.6.3",
     "prerelease": false
    },
-   "seenAt": "2026-12-02T02:18:11.748Z",
+   "seenAt": "2026-12-03T07:10:37.447Z",
    "changedAt": "2026-11-09T16:13:30.657Z"
   },
   "rnear-contract": {
@@ -71,7 +71,7 @@
     "url": "https://github.com/ref-finance/rnear-contract/commit/341cd8c970895e1b6bcb433699b20253922d621d",
     "note": "default branch: Merge pull request #3 from ref-finance/audit_fix"
    },
-   "seenAt": "2026-12-02T02:18:12.171Z",
+   "seenAt": "2026-12-03T07:10:38.069Z",
    "changedAt": "2026-11-09T16:13:31.191Z"
   }
  }
