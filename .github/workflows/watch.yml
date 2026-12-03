@@ -85,6 +85,7 @@ jobs:
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
           TON_RPC_URL: ${{ secrets.TON_RPC_URL }}
           NEAR_RPC_URL: ${{ secrets.NEAR_RPC_URL }}   # optional: unset, the NEAR jobs use the rate-limited free.rpc.fastnear.com
+          RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}   # optional: unset, the Relay job checks its pins only (/quote/v3 needs a key)
         run: node scripts/watch/canary.mjs --send --timeout 300
       - name: run routes canary
         if: ${{ !cancelled() && !inputs.only }}
@@ -101,6 +102,7 @@ jobs:
           BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
           LIFI_API_KEY: ${{ secrets.LIFI_API_KEY }}
           NEAR_INTENTS_JWT: ${{ secrets.NEAR_INTENTS_JWT }}
+          RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}   # optional: unset, Relay's corridors are not probed
         run: node scripts/watch/routes.mjs --send --timeout 30
       - name: keep the snapshot for the commit job
         # Only after a watch run whose digest went out: a refused / failed send keeps the old state, so tomorrow alerts again (scan F13).

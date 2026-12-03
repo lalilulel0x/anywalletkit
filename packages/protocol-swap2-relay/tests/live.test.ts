@@ -6,12 +6,12 @@ import {relayProvider} from "../src/provider.js";
 import {relayVerifyQuote} from "../src/verify.js";
 
 /**
- * Live and read-only: real quotes from Relay's API, no key, nothing signed or sent. Opt-in (RELAY_LIVE=1) so the unit
- * run never touches the network; `pnpm verify:live` covers more corridors and re-reads every pin. RELAY_API_KEY is
- * sent when set — only needed if Relay ever stops answering keyless quotes.
+ * Live and read-only: real quotes from Relay's API, nothing signed or sent. Opt-in (RELAY_LIVE=1 and RELAY_API_KEY —
+ * Relay's /quote/v3 answers only with a key) so the unit run never touches the network; `pnpm verify:live` covers more
+ * corridors and re-reads every pin.
  */
-const live = process.env.RELAY_LIVE === "1";
-const config = process.env.RELAY_API_KEY ? {apiKey: process.env.RELAY_API_KEY} : {};
+const live = process.env.RELAY_LIVE === "1" && !!process.env.RELAY_API_KEY;
+const config = {apiKey: process.env.RELAY_API_KEY ?? ""};
 const NATIVE = "0x0000000000000000000000000000000000000000";
 const ME = "0x8AbE813577E47415A3CD0Bbc68c7ABCa2c4c55bA";
 const CORRIDORS: [string, number, string, number, string, string][] = [

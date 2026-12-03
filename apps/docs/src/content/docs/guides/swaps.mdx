@@ -51,7 +51,7 @@ app, and each provider also works on its own without the router.
 | `wrap` | WETH9 | Native ↔ wrapped native, 1:1 |
 | `jupiter` | Solana aggregator (Metis) | Same-chain Solana swaps; instructions from Jupiter's `/build`, checked and assembled locally, no Jupiter fee; key optional |
 | `fynd` | EVM aggregator (Propeller Heads) | Same-chain swaps on Ethereum, Base, Arbitrum, BNB Chain, Polygon, Unichain, Robinhood Chain, Arc and Elysium through the Tycho router; key or your own Fynd server. Its outputs are under the [Fynd License](https://github.com/propeller-heads/fynd/blob/main/LICENSE.md): read it before you ship |
-| `relay` | Intents (Relay depository) | EVM → EVM bridging and cross-chain swaps on 29 chains, native coin and ERC-20; the order is verified on the device and the deposit built locally; no key ([below](#relay)) |
+| `relay` | Intents (Relay depository) | EVM → EVM bridging and cross-chain swaps on 29 chains, native coin and ERC-20; the order is verified on the device and the deposit built locally; Relay API key on your server or proxy ([below](#relay)) |
 | `layerswap` | Solver bridge (Layerswap) | From 45 EVM chains, Solana, TON, Tron and Bitcoin to any chain Layerswap serves — USDT between TON, Tron and EVM chains, BTC into WBTC, USDC between EVM chains and Solana; every swap read back and its deposit checked on the device; no key needed ([below](#layerswap)) |
 | `zeroex` | EVM aggregator (0x Swap API v2) | Same-chain swaps on Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche, BNB Smart Chain and Monad through Permit2 and the 0x Settler; needs a 0x API key on your backend, and an RPC for the chain ([below](#0x)) |
 | `kyberswap` | EVM aggregator (KyberSwap) | Same-chain swaps on 18 EVM chains through MetaAggregationRouterV2, no integrator fee; keyless or an API key on your backend; the calldata is checked on the device and simulated before any approval ([below](#kyberswap)) |
@@ -165,8 +165,13 @@ approval are then built locally for the depository pinned in the package, never 
 ```ts
 import { relayProvider } from '@anywalletkit/protocol-swap2-relay'
 
-const relay = relayProvider() // or { baseUrl: 'https://your-backend.example/relay' }: see the proxy note below
+const relay = relayProvider({ apiKey: process.env.RELAY_API_KEY }) // on a server
+// in an app: relayProvider({ baseUrl: 'https://your-backend.example/relay' }), a proxy that adds the key
 ```
+
+- **API key.** Quotes come from Relay's `POST /quote/v3`, which answers only with a key from the
+  Relay dashboard (401 `key_rejected` without one). Keep it on a server: pass `apiKey` there, or
+  point `baseUrl` at a proxy that adds `x-api-key`. Status reads need no key.
 
 - **Named refusals.** A refused quote reads `relay: <what was found> [<code>]` and reaches
   `onRefusal`; through the router it shows in `lastRejections`.

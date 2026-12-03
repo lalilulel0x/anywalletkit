@@ -1,0 +1,147 @@
+{
+ "note": "Relay POST /quote/v3 (includeProtocolData, slippageTolerance 50), with an API key, read 2026-12-03; trimmed to the fields the module reads.",
+ "request": {
+  "sourceChain": "eip155:8453",
+  "destChain": "eip155:42161",
+  "sourceToken": "0x0000000000000000000000000000000000000000",
+  "destToken": "0x0000000000000000000000000000000000000000",
+  "amount": "5000000000000000",
+  "depositor": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "nowMs": 1796308292000
+ },
+ "response": {
+  "requestId": "0x1796308292b9b960cabd8b2a81e210beb67138311653e317bf863da9ff456432",
+  "steps": [
+   {
+    "id": "deposit",
+    "kind": "transaction",
+    "status": "incomplete",
+    "data": {
+     "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+     "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "data": "0x49290c1c00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c82af9db3774fbb4479d3612decf1d55450577479d92853776978e7fca3363f10d",
+     "value": "5000000000000000",
+     "chainId": 8453,
+     "gas": "32714"
+    },
+    "depositAddress": null,
+    "check": {
+     "endpoint": "/intents/status/v3?requestId=0x1796308292b9b960cabd8b2a81e210beb67138311653e317bf863da9ff456432",
+     "method": "GET"
+    }
+   }
+  ],
+  "fees": {
+   "swap": {
+    "usd": "-0.000744",
+    "amount": "475000000000",
+    "amountFormatted": "0.000000475"
+   },
+   "execution": {
+    "usd": "-0.024929",
+    "amount": "15905986217969",
+    "amountFormatted": "0.000015905986217969"
+   },
+   "platform": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "app": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "sponsored": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "currency": {
+    "chainId": 8453,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   }
+  },
+  "details": {
+   "timeEstimate": 1,
+   "slippageTolerance": {
+    "total": "50",
+    "origin": {
+     "usd": "0.000000",
+     "value": "0",
+     "percent": "0.00"
+    },
+    "destination": {
+     "usd": "0.038272",
+     "value": "24918095068910",
+     "percent": "0.49"
+    }
+   }
+  },
+  "protocol": {
+   "v2": {
+    "orderId": "0x2af9db3774fbb4479d3612decf1d55450577479d92853776978e7fca3363f10d",
+    "hubType": "onchain",
+    "orderData": {
+     "version": "v1",
+     "solverChainId": "base",
+     "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+     "salt": "0xd356cfb569fb3a4f0c2db0e65e060470eca6e4592e3ed0a9fa65ca443df2be2b",
+     "inputs": [
+      {
+       "payment": {
+        "chainId": "base",
+        "currency": "0x0000000000000000000000000000000000000000",
+        "amount": "5000000000000000",
+        "weight": "1"
+       },
+       "refunds": [
+        {
+         "chainId": "base",
+         "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+         "currency": "0x0000000000000000000000000000000000000000",
+         "minimumAmount": "0",
+         "deadline": 1796913092,
+         "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+        },
+        {
+         "chainId": "arbitrum",
+         "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+         "currency": "0x0000000000000000000000000000000000000000",
+         "minimumAmount": "0",
+         "deadline": 1796913092,
+         "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+        }
+       ]
+      }
+     ],
+     "output": {
+      "chainId": "arbitrum",
+      "payments": [
+       {
+        "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "currency": "0x0000000000000000000000000000000000000000",
+        "minimumAmount": "4958700918713121",
+        "expectedAmount": "4983619013782031"
+       }
+      ],
+      "calls": [],
+      "deadline": 1796913092,
+      "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+     },
+     "fees": []
+    },
+    "orderSignature": "0x7eb5db07fba666f22d6229cc9fc5ec77f83f5705067c3a77133b7c033b760961416675de1116ab73707656c491d7c6a7d706a298d2faf2c494243c4280f803001b",
+    "paymentDetails": {
+     "chainId": "base",
+     "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "currency": "0x0000000000000000000000000000000000000000",
+     "amount": "5000000000000000"
+    }
+   }
+  }
+ }
+}

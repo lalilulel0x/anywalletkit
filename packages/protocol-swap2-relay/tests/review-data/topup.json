@@ -17,153 +17,73 @@
     "action": "Confirm transaction in your wallet",
     "description": "Sign an approval for USDC",
     "kind": "transaction",
-    "items": [
-     {
-      "status": "incomplete",
-      "data": {
-       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-       "to": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-       "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc3100000000000000000000000000000000000000000000000000000000017d7840",
-       "value": "0",
-       "chainId": 42161,
-       "gas": "73323",
-       "maxFeePerGas": "22605000",
-       "maxPriorityFeePerGas": "0"
-      }
-     }
-    ],
-    "requestId": "0x17942695575645bd362da55757f093b316b23ea7a2460ccd920e1a01d32f831d"
+    "status": "incomplete",
+    "data": {
+     "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+     "to": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc3100000000000000000000000000000000000000000000000000000000017d7840",
+     "value": "0",
+     "chainId": 42161,
+     "gas": "73323",
+     "maxFeePerGas": "22605000",
+     "maxPriorityFeePerGas": "0"
+    }
    },
    {
     "id": "deposit",
     "action": "Confirm transaction in your wallet",
     "description": "Depositing funds to the relayer to execute the swap for USDC",
     "kind": "transaction",
-    "items": [
-     {
-      "status": "incomplete",
-      "data": {
-       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-       "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
-       "data": "0xe801795200000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e583100000000000000000000000000000000000000000000000000000000017d78405b48bcc56a23a660882f0bc5e411277641386bc4a02c9f41ba59ca9b2b4a4ccb",
-       "value": "0",
-       "chainId": 42161,
-       "gas": "76466",
-       "maxFeePerGas": "22605000",
-       "maxPriorityFeePerGas": "0"
-      },
-      "check": {
-       "endpoint": "/intents/status/v3?requestId=0x17942695575645bd362da55757f093b316b23ea7a2460ccd920e1a01d32f831d",
-       "method": "GET"
-      }
-     }
-    ],
-    "requestId": "0x17942695575645bd362da55757f093b316b23ea7a2460ccd920e1a01d32f831d",
-    "depositAddress": ""
+    "depositAddress": "",
+    "status": "incomplete",
+    "data": {
+     "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+     "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "data": "0xe801795200000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e583100000000000000000000000000000000000000000000000000000000017d78405b48bcc56a23a660882f0bc5e411277641386bc4a02c9f41ba59ca9b2b4a4ccb",
+     "value": "0",
+     "chainId": 42161,
+     "gas": "76466",
+     "maxFeePerGas": "22605000",
+     "maxPriorityFeePerGas": "0"
+    }
    }
   ],
   "fees": {
-   "gas": {
-    "currency": {
-     "chainId": 42161,
-     "address": "0x0000000000000000000000000000000000000000",
-     "symbol": "ETH",
-     "name": "Ether",
-     "decimals": 18,
-     "metadata": {
-      "logoURI": "https://assets.relay.link/icons/1/light.png",
-      "verified": true
-     }
-    },
-    "amount": "1728513930000",
-    "amountFormatted": "0.00000172851393",
-    "amountUsd": "0.003682",
-    "minimumAmount": "1728513930000"
+   "swap": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
    },
-   "relayer": {
-    "currency": {
-     "chainId": 42161,
-     "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-     "symbol": "USDC",
-     "name": "USD Coin",
-     "decimals": 6,
-     "metadata": {
-      "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
-      "verified": true
-     }
-    },
+   "execution": {
+    "usd": "-2.027735",
     "amount": "2028264",
-    "amountFormatted": "2.028264",
-    "amountUsd": "2.027735",
-    "minimumAmount": "2028264"
+    "amountFormatted": "2.028264"
    },
-   "relayerGas": {
-    "currency": {
-     "chainId": 42161,
-     "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-     "symbol": "USDC",
-     "name": "USD Coin",
-     "decimals": 6,
-     "metadata": {
-      "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
-      "verified": true
-     }
-    },
-    "amount": "2005759",
-    "amountFormatted": "2.005759",
-    "amountUsd": "2.005235",
-    "minimumAmount": "2005759"
-   },
-   "relayerService": {
-    "currency": {
-     "chainId": 42161,
-     "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-     "symbol": "USDC",
-     "name": "USD Coin",
-     "decimals": 6,
-     "metadata": {
-      "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
-      "verified": true
-     }
-    },
-    "amount": "22505",
-    "amountFormatted": "0.022505",
-    "amountUsd": "0.022499",
-    "minimumAmount": "22505"
+   "platform": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
    },
    "app": {
-    "currency": {
-     "chainId": 42161,
-     "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-     "symbol": "USDC",
-     "name": "USD Coin",
-     "decimals": 6,
-     "metadata": {
-      "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
-      "verified": true
-     }
-    },
+    "usd": "0",
     "amount": "0",
-    "amountFormatted": "0.0",
-    "amountUsd": "0",
-    "minimumAmount": "0"
+    "amountFormatted": "0.0"
    },
-   "subsidized": {
-    "currency": {
-     "chainId": 42161,
-     "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-     "symbol": "USDC",
-     "name": "USD Coin",
-     "decimals": 6,
-     "metadata": {
-      "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
-      "verified": true
-     }
-    },
+   "sponsored": {
+    "usd": "0",
     "amount": "0",
-    "amountFormatted": "0.0",
-    "amountUsd": "0",
-    "minimumAmount": "0"
+    "amountFormatted": "0"
+   },
+   "currency": {
+    "chainId": 42161,
+    "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "metadata": {
+     "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+     "verified": true
+    }
    }
   },
   "details": {
@@ -245,23 +165,6 @@
    "swapImpact": {
     "usd": "0.000023",
     "percent": "0.00"
-   },
-   "expandedPriceImpact": {
-    "swap": {
-     "usd": "-0.002476"
-    },
-    "execution": {
-     "usd": "-2.025235"
-    },
-    "relay": {
-     "usd": "0"
-    },
-    "app": {
-     "usd": "0"
-    },
-    "sponsored": {
-     "usd": "0"
-    }
    },
    "rate": "0.99889024",
    "slippageTolerance": {
@@ -356,6 +259,23 @@
      "router": "relay"
     }
    }
+  },
+  "originGas": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "metadata": {
+     "logoURI": "https://assets.relay.link/icons/1/light.png",
+     "verified": true
+    }
+   },
+   "amount": "1728513930000",
+   "amountFormatted": "0.00000172851393",
+   "amountUsd": "0.003682",
+   "minimumAmount": "1728513930000"
   },
   "protocol": {
    "v2": {

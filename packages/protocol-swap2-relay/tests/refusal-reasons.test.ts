@@ -97,7 +97,7 @@ describe("getQuote: Relay's HTTP answer", () => {
     const f = loadQuote(USDC);
     at(f);
     const params = paramsOf(f);
-    expect(await relayProvider({fetchImpl}).getQuote(params, signal)).toBeNull();
+    expect(await relayProvider({fetchImpl, apiKey: "test-key-not-a-real-one"}).getQuote(params, signal)).toBeNull();
     return params;
   };
 
@@ -105,6 +105,19 @@ describe("getQuote: Relay's HTTP answer", () => {
     expectHeard(await run(serve("Too Many Requests", 429, {"retry-after": "7"})), "relay: no quote — HTTP 429", {reason: "rate_limited", httpStatus: 429, retryAfterMs: 7000});
     expectHeard(await run(serve({message: "Rate limit exceeded"}, 429, {"retry-after": "2"})), "relay: no quote — Rate limit exceeded", {reason: "rate_limited", httpStatus: 429, retryAfterMs: 2000});
     expectHeard(await run(serve("", 429)), "relay: no quote — HTTP 429", {reason: "rate_limited", httpStatus: 429});
+  });
+  it("a 401 with no key of its own says Relay's /quote/v3 needs one; with a key it does not", async () => {
+    const f = loadQuote(USDC);
+    vi.setSystemTime(f.request.nowMs);
+    const heard: string[] = [];
+    const answer = serve({message: "Unauthorized: Check API Key or API session", errorCode: "UNAUTHORIZED_QUOTE"}, 401);
+    const params = {...paramsOf(f), onRefusal: (r: string) => heard.push(r)};
+    expect(await relayProvider({fetchImpl: answer}).getQuote(params)).toBeNull();
+    expect(await relayProvider({fetchImpl: answer, apiKey: "test-key-not-a-real-one"}).getQuote(params)).toBeNull();
+    expect(heard).toEqual([
+      "relay: no quote — UNAUTHORIZED_QUOTE: Unauthorized: Check API Key or API session (Relay's /quote/v3 needs an API key: set apiKey, or a baseUrl proxy that adds it)",
+      "relay: no quote — UNAUTHORIZED_QUOTE: Unauthorized: Check API Key or API session",
+    ]);
   });
   it("401 / 403 is key_rejected", async () => {
     expectHeard(await run(serve({message: "Invalid API key"}, 401)), "relay: no quote — Invalid API key", {reason: "key_rejected", httpStatus: 401});
@@ -250,11 +263,11 @@ describe("getQuote: the answer, verified on the device", () => {
     ["no steps", (f) => { f.response.steps = []; }, "upstream_unavailable", () => "relay: the quote has no steps [quote-steps]"],
     ["a malformed step", (f) => { (f.response.steps as unknown[]) = [null]; }, "upstream_unavailable", () => "relay: the quote has a malformed step [quote-steps]"],
     ["only an approval", (f) => { f.response.steps = f.response.steps.filter((s) => s.id === "approve"); }, "upstream_unavailable", () => "relay: the quote has no deposit step [quote-steps]"],
-    ["a deposit with no transaction", (f) => { (f.response.steps.at(-1)!.items as unknown[]) = [{}]; }, "upstream_unavailable", () => "relay: the deposit step has no transaction [quote-steps]"],
-    ["no request id", (f) => { f.response.steps.at(-1)!.requestId = "0x12"; }, "upstream_unavailable", () => "relay: the quote has no request id to track the deposit by [quote-steps]"],
-    ["a swap step", (f) => { f.response.steps.unshift({id: "swap", requestId: f.response.steps[0]!.requestId, items: f.response.steps.at(-1)!.items}); }, "unsupported_pair", () => `relay: the quote needs a "swap" step, only a single deposit is signed [quote-steps]`],
+    ["a deposit with no transaction", (f) => { (f.response.steps.at(-1)! as {data: unknown}).data = null; }, "upstream_unavailable", () => "relay: the deposit step has no transaction [quote-steps]"],
+    ["no request id", (f) => { f.response.requestId = "0x12"; }, "upstream_unavailable", () => "relay: the quote has no request id to track the deposit by [quote-steps]"],
+    ["a swap step", (f) => { f.response.steps.unshift({id: "swap", data: f.response.steps.at(-1)!.data}); }, "unsupported_pair", () => `relay: the quote needs a "swap" step, only a single deposit is signed [quote-steps]`],
     ["two deposits", (f) => { f.response.steps.push(f.response.steps.at(-1)!); }, "unsupported_pair", () => "relay: the quote has more than one deposit step [quote-steps]"],
-    ["a deposit of two transactions", (f) => { const s = f.response.steps.at(-1)!; s.items.push(s.items[0]!); }, "unsupported_pair", () => "relay: the deposit step is not a single transaction [quote-steps]"],
+    ["a deposit of two transactions", (f) => { const s = f.response.steps.at(-1)!; (s as {data: unknown}).data = [s.data, s.data]; }, "unsupported_pair", () => "relay: the deposit step is not a single transaction [quote-steps]"],
     ["no protocol data", (f) => { delete (f.response as {protocol?: unknown}).protocol; }, "upstream_unavailable", () => "relay: the quote carries no order (protocol.v2) — nothing to check the deposit against [protocol-data-missing]"],
     ["no order data", (f) => { (protoOf(f) as {orderData: unknown}).orderData = null; }, "upstream_unavailable", () => "relay: the quote carries no order data — nothing to check the deposit against [protocol-data-missing]"],
     ["a malformed order", (f) => { protoOf(f).orderData.salt = "x"; }, "upstream_unavailable", () => "relay: the order's salt is not an unsigned integer in range [order-malformed]"],

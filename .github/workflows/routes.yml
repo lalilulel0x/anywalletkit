@@ -48,6 +48,7 @@ jobs:
           BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
           LIFI_API_KEY: ${{ secrets.LIFI_API_KEY }}
           NEAR_INTENTS_JWT: ${{ secrets.NEAR_INTENTS_JWT }}
+          RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}   # optional: unset, Relay's corridors are not probed
         run: node scripts/watch/routes.mjs --send --timeout 30
       - name: keep the state for the commit job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

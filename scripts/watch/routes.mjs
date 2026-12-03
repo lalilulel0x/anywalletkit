@@ -75,7 +75,9 @@ if (want("uniswap_v4")) providers.uniswap_v4 = (await dist("protocol-swap2-unisw
 if (want("wrap")) providers.wrap = (await dist("protocol-swap2-wrap", "provider.js")).wrapProvider({enabled: true, rpcUrls: venueRpc});
 if (want("balancer")) providers.balancer = (await dist("protocol-swap2-balancer", "provider.js")).balancerProvider({enabled: true, rpcUrls: venueRpc});
 if (want("curve")) providers.curve = (await dist("protocol-swap2-curve", "provider.js")).curveProvider({enabled: true, rpcUrls: venueRpc, onWarning: () => {}});
-if (want("relay")) providers.relay = (await dist("protocol-swap2-relay", "provider.js")).relayProvider({enabled: true, ...(env.RELAY_API_KEY ? {apiKey: env.RELAY_API_KEY} : {})});
+// Relay's /quote/v3 needs a key on every quote: without RELAY_API_KEY the provider is not built, so its corridors are not
+// probed and nothing transitions. The key travels only in the request header.
+if (want("relay") && env.RELAY_API_KEY) providers.relay = (await dist("protocol-swap2-relay", "provider.js")).relayProvider({enabled: true, apiKey: env.RELAY_API_KEY});
 if (want("cow")) providers.cow = (await dist("protocol-swap2-cow", "provider.js")).cowProvider({enabled: true});
 if (want("fynd") && env.FYND_API_KEY) providers.fynd = (await dist("protocol-swap2-fynd", "provider.js")).fyndProvider({enabled: true, apiKey: env.FYND_API_KEY});
 // 0x needs a key on every request: without ZEROEX_API_KEY the provider is not built, so its corridors are not probed and

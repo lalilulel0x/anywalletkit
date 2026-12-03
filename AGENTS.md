@@ -297,7 +297,8 @@ const { status, transactions } = await swaps.getSwap2Status(id)   // poll every 
   estimates at broadcast); Ethereum swaps belong on an MEV-protected RPC. Behind a backend use
   `...curveRemotePins({ rpcUrls, defaultSlippageBps? })` (the backend's fixed default, if it sets one): a build's
   output and `min_dy` are held to a fresh on-device `get_dy`.
-- Relay (`relayProvider({ baseUrl?, apiKey? })`, no key needed; a `baseUrl` proxy cannot redirect
+- Relay (`relayProvider({ baseUrl?, apiKey? })`, quotes from `/quote/v3`, which needs an API key — `apiKey` on a
+  server or a `baseUrl` proxy that adds it; a `baseUrl` proxy cannot redirect
   funds but can worsen the price — hold it with `minAmountOut` or the router's other quotes): EVM → EVM through
   the RelayDepository on 29 pinned chains. The order behind the deposit id is verified on the device (hash recomputed,
   pinned solver signature, recipient / tokens / amounts / minimum / deadlines / refunds held to the request) and the

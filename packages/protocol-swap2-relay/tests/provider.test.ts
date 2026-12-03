@@ -47,7 +47,7 @@ describe("getQuote", () => {
     const {f, quote, seen, params} = await quoted(USDC);
     expect(params.reasons).toEqual([]);
     expect(seen).toHaveLength(1);
-    expect(seen[0]!.url).toBe("https://api.relay.link/quote/v2");
+    expect(seen[0]!.url).toBe("https://api.relay.link/quote/v3");
     const asked = JSON.parse(seen[0]!.init!.body as string) as Record<string, unknown>;
     expect(asked).toEqual({
       user: f.request.depositor, recipient: f.request.recipient, refundTo: f.request.depositor,
@@ -58,7 +58,7 @@ describe("getQuote", () => {
     expect((seen[0]!.init!.headers as Record<string, string>)["x-api-key"]).toBeUndefined();
     const order = protoOf(f).orderData;
     expect(quote).toMatchObject({
-      provider: "relay", intentId: `relay:${f.response.steps.find((s) => s.id === "deposit")!.requestId}`, depositAddress: "",
+      provider: "relay", intentId: `relay:${f.response.requestId}`, depositAddress: "",
       sourceAmount: f.request.amount,
       destAmount: order.output.payments[0]!.expectedAmount,
       minDestAmount: order.output.payments[0]!.minimumAmount,
@@ -75,7 +75,7 @@ describe("getQuote", () => {
   });
   it("itemizes Relay's fee only in a currency of the source chain (a fee token carries no chain; the zero address is every EVM chain's coin)", async () => {
     const name = "user.arb-usdc_base-usdc";
-    const fee = (f: QuoteFixture) => (f.response as unknown as {fees: {relayer: {currency: Record<string, unknown>}}}).fees.relayer.currency;
+    const fee = (f: QuoteFixture) => f.response.fees.currency as Record<string, unknown>;
     const elsewhere = await quoted(name, {}, (f) => { fee(f).chainId = 8453; });
     expect(elsewhere.quote).not.toBeNull();
     expect(elsewhere.quote!.fees).toEqual([]);
@@ -92,8 +92,8 @@ describe("getQuote", () => {
   it("never takes the approval from the API: an approve step naming another spender changes nothing", async () => {
     const {quote, f} = await quoted(USDC, {}, (g) => {
       const approve = g.response.steps.find((s) => s.id === "approve")!;
-      approve.items[0]!.data.data = `0x095ea7b3${OTHER.slice(2).padStart(64, "0")}${"f".repeat(64)}`;
-      approve.items[0]!.data.to = OTHER;
+      approve.data.data = `0x095ea7b3${OTHER.slice(2).padStart(64, "0")}${"f".repeat(64)}`;
+      approve.data.to = OTHER;
     });
     expect(quote!.txRequest!.approvalAddress).toBe(relayChain(f.request.sourceChain)!.depository);
   });
@@ -103,7 +103,7 @@ describe("getQuote", () => {
     const seen: Seen[] = [];
     const provider = relayProvider({baseUrl: "https://proxy.example/relay/", apiKey: "test-key-not-a-real-one", fetchImpl: serve(f.response, seen)});
     expect(await provider.getQuote(paramsOf(f))).not.toBeNull();
-    expect(seen[0]!.url).toBe("https://proxy.example/relay/quote/v2");
+    expect(seen[0]!.url).toBe("https://proxy.example/relay/quote/v3");
     expect((seen[0]!.init!.headers as Record<string, string>)["x-api-key"]).toBe("test-key-not-a-real-one");
   });
   it("refuses a bad configuration", () => {
@@ -149,12 +149,15 @@ describe("getQuote", () => {
 
   it.each<[string, (f: QuoteFixture) => void, RegExp]>([
     ["no steps", (f) => { f.response.steps = []; }, /\[quote-steps\]$/],
-    ["an unknown step", (f) => { f.response.steps.push({id: "signature", requestId: f.response.steps[0]!.requestId, items: []}); }, /\[quote-steps\]$/],
-    ["a swap step", (f) => { f.response.steps.unshift({id: "swap", requestId: f.response.steps[0]!.requestId, items: f.response.steps.at(-1)!.items}); }, /\[quote-steps\]$/],
+    ["an unknown step", (f) => { f.response.steps.push({id: "signature", data: {} as never}); }, /\[quote-steps\]$/],
+    ["an authorize step", (f) => { f.response.steps.unshift({id: "authorize", data: {} as never}); }, /\[quote-steps\]$/],
+    ["a swap step", (f) => { f.response.steps.unshift({id: "swap", data: f.response.steps.at(-1)!.data}); }, /\[quote-steps\]$/],
     ["two deposits", (f) => { f.response.steps.push(f.response.steps.at(-1)!); }, /\[quote-steps\]$/],
-    ["a deposit of two transactions", (f) => { const s = f.response.steps.at(-1)!; s.items.push(s.items[0]!); }, /\[quote-steps\]$/],
+    ["a deposit of two transactions", (f) => { const s = f.response.steps.at(-1)!; (s as {data: unknown}).data = [s.data, s.data]; }, /\[quote-steps\]$/],
     ["only an approval", (f) => { f.response.steps = f.response.steps.filter((s) => s.id === "approve"); }, /\[quote-steps\]$/],
-    ["no request id", (f) => { (f.response.steps.at(-1) as {requestId?: string}).requestId = "0x12"; }, /\[quote-steps\]$/],
+    ["no request id", (f) => { f.response.requestId = "0x12"; }, /\[quote-steps\]$/],
+    ["a request id only on the step (the v2 place)", (f) => { const s = f.response.steps.at(-1)! as {requestId?: string}; s.requestId = f.response.requestId; delete (f.response as {requestId?: string}).requestId; }, /\[quote-steps\]$/],
+    ["a v2 deposit step (items, no data)", (f) => { const s = f.response.steps.at(-1)! as {data?: unknown; items?: unknown}; s.items = [{data: s.data}]; delete s.data; }, /\[quote-steps\]$/],
     ["no protocol data", (f) => { delete (f.response as {protocol?: unknown}).protocol; }, /\[protocol-data-missing\]$/],
     ["a deposit into another contract", (f) => { depositOf(f).to = OTHER; }, /\[tx-target\]$/],
     ["the whole-allowance deposit", (f) => { const t = depositOf(f); t.data = `0x5a1ee3ac${t.data.slice(10, 138)}${t.data.slice(-64)}`; }, /\[tx-selector\]$/],

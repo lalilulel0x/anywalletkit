@@ -1,5 +1,5 @@
 {
- "note": "Relay POST /quote/v2 (includeProtocolData), keyless, read 2026-11-10; trimmed to the fields the module reads.",
+ "note": "Relay POST /quote/v2 (includeProtocolData), keyless, read 2026-11-10; trimmed to the fields the module reads. Reshaped 2026-12-03 to the /quote/v3 answer: each step's single item is the step's data, the request id is the answer's own, and v2's fees.relayer total is carried as fees.execution. The order and its signature are as received.",
  "request": {
   "sourceChain": "eip155:10",
   "destChain": "eip155:8453",
@@ -11,33 +11,49 @@
   "nowMs": 1794267894397
  },
  "response": {
+  "requestId": "0x1794267894901173754f6d526da39d748e9a289eec8a498f78fe429286a1161f",
   "steps": [
    {
     "id": "deposit",
-    "requestId": "0x1794267894901173754f6d526da39d748e9a289eec8a498f78fe429286a1161f",
-    "items": [
-     {
-      "data": {
-       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-       "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
-       "data": "0x49290c1c00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c876f5e5c61459215b07536a7cb46fc0b2812dae56245dfeeb2388e3b4d3c1ed29",
-       "value": "4000000000000000",
-       "chainId": 10,
-       "gas": "32713",
-       "maxFeePerGas": "622",
-       "maxPriorityFeePerGas": "100"
-      }
-     }
-    ]
+    "data": {
+     "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+     "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "data": "0x49290c1c00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c876f5e5c61459215b07536a7cb46fc0b2812dae56245dfeeb2388e3b4d3c1ed29",
+     "value": "4000000000000000",
+     "chainId": 10,
+     "gas": "32713",
+     "maxFeePerGas": "622",
+     "maxPriorityFeePerGas": "100"
+    }
    }
   ],
   "fees": {
-   "relayer": {
-    "currency": {
-     "address": "0x0000000000000000000000000000000000000000"
-    },
-    "amount": "11356474389945",
-    "amountUsd": "0.024170"
+   "swap": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "execution": {
+    "usd": "-0.024170",
+    "amount": "11356474389945"
+   },
+   "platform": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "app": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "sponsored": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "currency": {
+    "address": "0x0000000000000000000000000000000000000000"
    }
   },
   "details": {

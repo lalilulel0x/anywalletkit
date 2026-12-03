@@ -7,13 +7,13 @@ A Relay deposit names an order by its hash. The hash commits to everything that 
 - EVM → EVM, exact input, native coin and ERC-20, 29 chains (below).
 - One source transaction: `depositNative` / `depositErc20` on the chain's RelayDepository. An ERC-20 input is approved for exactly the input amount, to the pinned depository; the API's own `approve` step is never used.
 - No provider SDK: `viem` for hashing and ABI, `@noble/curves` for signature recovery.
-- No key needed for quotes today. `baseUrl` can point at your own proxy that adds one — the proxy needs no trust.
+- Quotes come from Relay's `POST /quote/v3`, which answers only with an API key (from the Relay dashboard). Pass it as `apiKey` on a server, or point `baseUrl` at your own proxy that adds it — the proxy needs no trust. Relay's short-lived browser/mobile access tokens are not used by this module.
 
 ```ts
 import {relayProvider} from "@anywalletkit/protocol-swap2-relay";
 import {CrossChainRouter} from "@anywalletkit/protocol-swap2-router";
 
-const relay = relayProvider({baseUrl: "https://your-backend.example/relay"}); // or nothing: https://api.relay.link
+const relay = relayProvider({baseUrl: "https://your-backend.example/relay"}); // or, on a server: {apiKey: process.env.RELAY_API_KEY}
 const router = new CrossChainRouter([relay /*, …other providers */]);
 ```
 
@@ -22,7 +22,7 @@ Standalone: `new RelaySwap2Protocol(account, {fromChain: "eip155:42161"})`.
 | option | |
 |---|---|
 | `baseUrl` | Relay's API (default) or your proxy in front of it. Untrusted either way. |
-| `apiKey` | Sent as `x-api-key`. Prefer a proxy: a key shipped in an app is public. |
+| `apiKey` | Sent as `x-api-key`; Relay's `/quote/v3` refuses a quote without one (401, `key_rejected`). Prefer a proxy: a key shipped in an app is public. |
 | `quoteTtlMs` | Local lifetime of a quote, default 60 s, at most 5 min. |
 | `fetchImpl` | Your own `fetch`. |
 | `enabled` | Default `true`. |
@@ -122,8 +122,8 @@ Relay's figure, at least 90 000 native / 180 000 ERC-20).
 
 ```
 pnpm test                 # unit: hash vectors, signature recovery, a negative for every check
-RELAY_LIVE=1 pnpm test    # + live quotes through the provider and the router (read-only, keyless)
-pnpm verify:live          # every pin against /chains and on chain, twelve live corridors (read-only)
+RELAY_LIVE=1 RELAY_API_KEY=… pnpm test   # + live quotes through the provider and the router (read-only)
+pnpm verify:live          # every pin against /chains and on chain; with RELAY_API_KEY also twelve live corridors (read-only)
 ```
 
 ## `blockNumber`

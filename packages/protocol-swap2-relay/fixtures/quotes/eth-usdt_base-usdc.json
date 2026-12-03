@@ -1,5 +1,5 @@
 {
- "note": "Relay POST /quote/v2 (includeProtocolData), keyless, read 2026-11-10; trimmed to the fields the module reads.",
+ "note": "Relay POST /quote/v2 (includeProtocolData), keyless, read 2026-11-10; trimmed to the fields the module reads. Reshaped 2026-12-03 to the /quote/v3 answer: each step's single item is the step's data, the request id is the answer's own, and v2's fees.relayer total is carried as fees.execution. The order and its signature are as received.",
  "request": {
   "sourceChain": "eip155:1",
   "destChain": "eip155:8453",
@@ -11,51 +11,62 @@
   "nowMs": 1794266623000
  },
  "response": {
+  "requestId": "0x1794266618b45eb99c1122cf1a04f576987e4a377ece47027080e57c7c33e3ba",
   "steps": [
    {
     "id": "approve",
-    "requestId": "0x1794266618b45eb99c1122cf1a04f576987e4a377ece47027080e57c7c33e3ba",
-    "items": [
-     {
-      "data": {
-       "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
-       "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-       "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000001312d00",
-       "value": "0",
-       "chainId": 1,
-       "gas": "63616",
-       "maxFeePerGas": "116842028",
-       "maxPriorityFeePerGas": "62957336"
-      }
-     }
-    ]
+    "data": {
+     "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+     "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+     "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000001312d00",
+     "value": "0",
+     "chainId": 1,
+     "gas": "63616",
+     "maxFeePerGas": "116842028",
+     "maxPriorityFeePerGas": "62957336"
+    }
    },
    {
     "id": "deposit",
-    "requestId": "0x1794266618b45eb99c1122cf1a04f576987e4a377ece47027080e57c7c33e3ba",
-    "items": [
-     {
-      "data": {
-       "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
-       "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
-       "data": "0xe8017952000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec70000000000000000000000000000000000000000000000000000000001312d007e7f051c3e94f365694214060d5c68a9cb71217ca38ba94103ba8ee8982746ac",
-       "value": "0",
-       "chainId": 1,
-       "gas": "76908",
-       "maxFeePerGas": "116842028",
-       "maxPriorityFeePerGas": "62957336"
-      }
-     }
-    ]
+    "data": {
+     "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+     "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "data": "0xe8017952000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec70000000000000000000000000000000000000000000000000000000001312d007e7f051c3e94f365694214060d5c68a9cb71217ca38ba94103ba8ee8982746ac",
+     "value": "0",
+     "chainId": 1,
+     "gas": "76908",
+     "maxFeePerGas": "116842028",
+     "maxPriorityFeePerGas": "62957336"
+    }
    }
   ],
   "fees": {
-   "relayer": {
-    "currency": {
-     "address": "0xdac17f958d2ee523a2206206994597c13d831ec7"
-    },
-    "amount": "24841",
-    "amountUsd": "0.024811"
+   "swap": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "execution": {
+    "usd": "-0.024811",
+    "amount": "24841"
+   },
+   "platform": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "app": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "sponsored": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "currency": {
+    "address": "0xdac17f958d2ee523a2206206994597c13d831ec7"
    }
   },
   "details": {

@@ -58,6 +58,7 @@ import { RELAY_SOLVERS, RelayRefusal, parseRelayOrder, relayOrderId, relayOrderS
 import relayVectors from '../../packages/protocol-swap2-relay/fixtures/orders/vectors.json'
 import relayUsdcLive from '../../packages/protocol-swap2-relay/fixtures/quotes/user.arb-usdc_base-usdc.json'
 import relayNativeLive from '../../packages/protocol-swap2-relay/fixtures/quotes/base-eth_arb-eth.json'
+import relayV3Live from '../../packages/protocol-swap2-relay/fixtures/quotes-v3/base-usdc_op-usdc.json'
 import { LayerswapSwap2Protocol } from '@anywalletkit/protocol-swap2-layerswap/protocol'
 import { layerswapProvider } from '@anywalletkit/protocol-swap2-layerswap/provider'
 import { LAYERSWAP_DEPOSITORY } from '@anywalletkit/protocol-swap2-layerswap/config'
@@ -624,11 +625,11 @@ export async function smokeProtocols(check: Check): Promise<void> {
     check('relay: solver signature recovers to the pinned signer', vectors.filter((v) => v.orderSignature).length > 0
       && vectors.filter((v) => v.orderSignature).every((v) => relayOrderSigner(v.orderId as `0x${string}`, v.orderSignature) === solver))
     type Recorded = { request: { sourceChain: string; destChain: string; sourceToken: string; destToken: string; amount: string; depositor: string; recipient: string; nowMs: number }
-      response: { steps: { id: string; items: { data: { to: string; data: string; value: string; chainId: number } }[] }[]; protocol: { v2: Parameters<typeof verifyRelayOrder>[1] } } }
-    for (const [label, raw] of [['Arbitrum USDC → Base USDC', relayUsdcLive], ['Base ETH → Arbitrum ETH', relayNativeLive]] as const) {
+      response: { steps: { id: string; data: { to: string; data: string; value: string; chainId: number } }[]; protocol: { v2: Parameters<typeof verifyRelayOrder>[1] } } }
+    for (const [label, raw] of [['Arbitrum USDC → Base USDC', relayUsdcLive], ['Base ETH → Arbitrum ETH', relayNativeLive], ['Base USDC → OP USDC, /quote/v3', relayV3Live]] as const) {
       const f = raw as unknown as Recorded
       const request = { ...f.request, amount: BigInt(f.request.amount) }
-      const offered = f.response.steps.find((x) => x.id === 'deposit')!.items[0]!.data
+      const offered = f.response.steps.find((x) => x.id === 'deposit')!.data
       const ok = verifyRelayOrder(request, f.response.protocol.v2, offered)
       check(`relay: recorded quote passes the on-device check and the deposit is rebuilt byte for byte (${label})`, ok.deposit.data.toLowerCase() === offered.data.toLowerCase() && ok.deposit.to.toLowerCase() === offered.to.toLowerCase())
       let code = ''

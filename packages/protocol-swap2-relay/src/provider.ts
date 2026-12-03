@@ -10,7 +10,8 @@ import {RELAY_DEFAULT_SLIPPAGE_BPS, RELAY_GAS_CAP as GAS_CAP, RELAY_GAS_FLOOR_ER
  * Relay (relay.link) — a solver network. ONE source transaction: a deposit into the chain's RelayDepository that names
  * an order by its hash; Relay's solver then pays the recipient on the destination chain, or the deposit is refunded.
  *
- *  - Quote = `POST /quote/v2` with `includeProtocolData: true`, which returns the order itself next to the deposit.
+ *  - Quote = `POST /quote/v3` with `includeProtocolData: true`, which returns the order itself next to the deposit.
+ *    Relay answers it only with an API key (`x-api-key`): `apiKey` here, or a `baseUrl` proxy that adds it.
  *    The answer is only an input to `verify.ts`: the order is parsed, hashed and attributed on the device, compared
  *    with the request, and the deposit this module builds from its own pins must be byte-for-byte the one offered.
  *    What a quote carries afterwards is that own-built call; the amounts it shows are the order's (`expectedAmount`
@@ -44,7 +45,10 @@ export interface RelayProviderConfig {
    * every answer is verified on the device.
    */
   baseUrl?: string;
-  /** Sent as `x-api-key` when set. Prefer a proxy that adds it — a key shipped in an app is public. */
+  /**
+   * Sent as `x-api-key` when set. Relay's `/quote/v3` refuses a quote without one (401), so either this or a `baseUrl`
+   * proxy that adds it is needed. Prefer the proxy — a key shipped in an app is public.
+   */
   apiKey?: string;
   /** Local lifetime of a quote (default 60 s, at most 5 min). The order itself is refused once older than 10 min. */
   quoteTtlMs?: number;
@@ -63,10 +67,13 @@ export interface RelayClearedStore {
   add(orderId: string, expiresAtMs: number): void | Promise<void>;
 }
 
-interface RelayStep {id?: unknown; requestId?: unknown; items?: unknown}
+interface RelayStep {id?: unknown; data?: unknown}
+/** One fee component of a `/quote/v3` answer, in `fees.currency`; a cost has a negative `usd`. */
+interface RelayFeePart {amount?: unknown; usd?: unknown}
 interface RelayQuoteBody {
+  requestId?: unknown;
   steps?: unknown;
-  fees?: {relayer?: {currency?: {address?: unknown; chainId?: unknown}; amount?: unknown; amountUsd?: unknown}; app?: {amount?: unknown}};
+  fees?: {swap?: RelayFeePart; execution?: RelayFeePart; platform?: RelayFeePart; app?: RelayFeePart; currency?: {address?: unknown; chainId?: unknown}};
   details?: {timeEstimate?: unknown; currencyGasTopup?: {amount?: unknown}};
   protocol?: {v2?: unknown};
   message?: unknown;
@@ -133,12 +140,28 @@ function quoteHttpRefusal(res: Response, parsed: unknown, aborted: boolean): Swa
   return aborted ? undefined : {reason: "upstream_unavailable", httpStatus: res.status};
 }
 
+/**
+ * Relay's fee from a `/quote/v3` answer: `swap` + `execution` + `platform` in `fees.currency`, and its USD cost (Relay
+ * signs a cost negative). A component that is missing or not a plain number counts as nothing — the fee is display only.
+ */
+function relayFee(fees: RelayQuoteBody["fees"]): {amount: bigint; usd: number} {
+  let amount = 0n, usd = 0;
+  for (const part of [fees?.swap, fees?.execution, fees?.platform]) {
+    if (typeof part?.amount === "string" && /^\d{1,78}$/.test(part.amount)) amount += BigInt(part.amount);
+    if (typeof part?.usd === "string" && /^-?\d{1,12}(?:\.\d{1,18})?$/.test(part.usd)) usd -= parseFloat(part.usd);
+  }
+  return {amount, usd: usd > 0 ? usd : 0};
+}
+
 function clip(text: string, max = 240): string {
   const t = redactUrls(text).replace(/\s+/g, " ").trim();
   return t.length > max ? `${t.slice(0, max)}…` : t;
 }
 
-/** The single deposit step of a quote response; an `approve` step is ignored, anything else refuses the quote. */
+/**
+ * The single deposit step of a `/quote/v3` answer (its transaction is the step's `data`; the request id is the answer's
+ * own); an `approve` step is ignored, anything else refuses the quote.
+ */
 function depositStep(body: RelayQuoteBody): {requestId: string; tx: {to?: unknown; data?: unknown; value?: unknown; chainId?: unknown; gas?: unknown}} {
   const steps = body.steps;
   if (!Array.isArray(steps) || steps.length === 0 || steps.length > 8) throw new RelayRefusal("quote-steps", "the quote has no steps", "upstream_unavailable");
@@ -151,11 +174,10 @@ function depositStep(body: RelayQuoteBody): {requestId: string; tx: {to?: unknow
     found = s;
   }
   if (!found) throw new RelayRefusal("quote-steps", "the quote has no deposit step", "upstream_unavailable");
-  const items = found.items;
-  if (!Array.isArray(items) || items.length !== 1) throw new RelayRefusal("quote-steps", "the deposit step is not a single transaction", "unsupported_pair");
-  const data = (items[0] as {data?: unknown} | null)?.data;
+  const data = found.data;
+  if (Array.isArray(data)) throw new RelayRefusal("quote-steps", "the deposit step is not a single transaction", "unsupported_pair");
   if (data === null || typeof data !== "object") throw new RelayRefusal("quote-steps", "the deposit step has no transaction", "upstream_unavailable");
-  const requestId = typeof found.requestId === "string" ? found.requestId.toLowerCase() : "";
+  const requestId = typeof body.requestId === "string" ? body.requestId.toLowerCase() : "";
   if (!REQUEST_ID.test(requestId)) throw new RelayRefusal("quote-steps", "the quote has no request id to track the deposit by", "upstream_unavailable");
   return {requestId, tx: data as never};
 }
@@ -237,7 +259,7 @@ export function relayProvider(config: RelayProviderConfig = {}): CrossChainProvi
       const dst = relayChain(request.destChain)!;
       let body: RelayQuoteBody;
       try {
-        const res = await doFetch(`${base}/quote/v2`, {
+        const res = await doFetch(`${base}/quote/v3`, {
           method: "POST",
           headers: headers(true),
           body: JSON.stringify({
@@ -261,7 +283,9 @@ export function relayProvider(config: RelayProviderConfig = {}): CrossChainProvi
         if (!res.ok) {
           const e = (parsed ?? {}) as RelayQuoteBody;
           const why = typeof e.message === "string" ? clip(e.message) : `HTTP ${res.status}`;
-          return refuse(`relay: no quote — ${typeof e.errorCode === "string" ? `${clip(e.errorCode, 60)}: ` : ""}${why}`, quoteHttpRefusal(res, parsed, signal?.aborted === true));
+          // Without a key of its own, a 401 is most likely the missing key, not a rejected one.
+          const hint = res.status === 401 && !config.apiKey ? " (Relay's /quote/v3 needs an API key: set apiKey, or a baseUrl proxy that adds it)" : "";
+          return refuse(`relay: no quote — ${typeof e.errorCode === "string" ? `${clip(e.errorCode, 60)}: ` : ""}${why}${hint}`, quoteHttpRefusal(res, parsed, signal?.aborted === true));
         }
         // A body cut off by the caller's own abort is not Relay's failure.
         if (parsed === null || typeof parsed !== "object") return refuse("relay: the quote response is not JSON", signal?.aborted ? undefined : {reason: "upstream_unavailable"});
@@ -287,14 +311,15 @@ export function relayProvider(config: RelayProviderConfig = {}): CrossChainProvi
         const gasLimit = apiGas > GAS_CAP ? GAS_CAP : apiGas > floor ? apiGas : floor;
 
         // Fees are Relay's own account of the quote: shown, never used in a check. They are already inside the output.
-        const relayer = body.fees?.relayer;
-        const usd = typeof relayer?.amountUsd === "string" && /^\d{1,12}(?:\.\d{1,18})?$/.test(relayer.amountUsd) ? parseFloat(relayer.amountUsd) : 0;
-        const feeToken = relayer?.currency?.address;
+        // Relay's fee is everything it keeps between the input and the order's expected output except an app fee:
+        // `swap` + `execution` (the fill's gas) + `platform` (its own fee) — what `/quote/v2` called `relayer`.
+        const {amount: feeAmount, usd} = relayFee(body.fees);
+        const feeToken = body.fees?.currency?.address;
         // Itemized only in a currency of the source chain: a fee token carries no chain, and the zero address names the
         // native coin of every EVM chain, so a fee priced on another chain must not be counted against the input.
-        const sameChain = relayer?.currency?.chainId === v.deposit.chainId;
-        const fees = sameChain && typeof relayer?.amount === "string" && /^[1-9]\d{0,77}$/.test(relayer.amount) && typeof feeToken === "string" && /^0x[0-9a-fA-F]{40}$/.test(feeToken)
-          ? [{type: "protocol" as const, amount: relayer.amount, token: feeToken.toLowerCase(), included: true, description: "Relay fee"}]
+        const sameChain = body.fees?.currency?.chainId === v.deposit.chainId;
+        const fees = sameChain && feeAmount > 0n && typeof feeToken === "string" && /^0x[0-9a-fA-F]{40}$/.test(feeToken)
+          ? [{type: "protocol" as const, amount: feeAmount.toString(10), token: feeToken.toLowerCase(), included: true, description: "Relay fee"}]
           : [];
         const eta = body.details?.timeEstimate;
         const etaSeconds = typeof eta === "number" && Number.isFinite(eta) && eta > 0 ? Math.min(Math.ceil(eta), 86_400) : 60;

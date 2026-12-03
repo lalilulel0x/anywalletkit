@@ -1,6 +1,8 @@
 // Regression tests for the independent review (2026-11-10). The orders in review-data/ are genuine: fetched keyless
 // from https://api.relay.link/quote/v2 for one and the same user request (25 USDC Arbitrum -> USDC Base), signed by
-// the pinned solver. Only the request options an answering side can add on the way to the real API differ:
+// the pinned solver; reshaped 2026-12-03 to the /quote/v3 answer (each step's single item is the step's data, the
+// fee lines are v3's components with v2's `relayer` total as `execution`, v2's `gas` as `originGas`) — orders and
+// signatures untouched. Only the request options an answering side can add on the way to the real API differ:
 //   base — what the module sends; appfee — + appFees (3 %); topup — + topupGas; slip — + slippageTolerance "4900".
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
@@ -15,7 +17,7 @@ import {loadQuote, type QuoteFixture} from "./fixtures.js";
 interface Live {request: Omit<RelayRequest, "amount"> & {amount: string; nowMs: number}; response: any}
 const load = (n: string): Live => JSON.parse(readFileSync(fileURLToPath(new URL(`./review-data/${n}.json`, import.meta.url)), "utf8")) as Live;
 const req = (l: Live, over: Partial<RelayRequest> = {}): RelayRequest => ({...l.request, amount: BigInt(l.request.amount), ...over});
-const dep = (l: Live) => l.response.steps.find((s: any) => s.id === "deposit").items[0].data;
+const dep = (l: Live) => l.response.steps.find((s: any) => s.id === "deposit").data;
 type Fx = {request: {sourceChain: string; destChain: string; sourceToken: string; destToken: string; amount: string; recipient: string; depositor: string}};
 const params = (l: Fx, over: Partial<QuoteParams> = {}): QuoteParams => ({
   sourceChain: l.request.sourceChain, destChain: l.request.destChain, sourceToken: l.request.sourceToken, destToken: l.request.destToken,

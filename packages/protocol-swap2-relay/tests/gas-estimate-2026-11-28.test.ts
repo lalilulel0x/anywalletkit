@@ -28,7 +28,7 @@ describe("Relay gasEstimate: absent — Relay's gas figure is a limit with a mar
       expect(q.gasEstimate, name).toBeUndefined();
       expect(q.gasEstimateSource, name).toBeUndefined();
       expect(gasEstimateProblem(q, f.request.sourceChain), name).toBeNull();
-      expect(BigInt(q.txRequest!.gasLimit!) >= 2n * BigInt(f.response.steps.find((s) => s.id === "deposit")!.items[0]!.data.gas!) || BigInt(q.txRequest!.gasLimit!) >= 90_000n, name).toBe(true);
+      expect(BigInt(q.txRequest!.gasLimit!) >= 2n * BigInt(f.response.steps.find((s) => s.id === "deposit")!.data.gas!) || BigInt(q.txRequest!.gasLimit!) >= 90_000n, name).toBe(true);
     }
     expect(n).toBeGreaterThan(5);
   });

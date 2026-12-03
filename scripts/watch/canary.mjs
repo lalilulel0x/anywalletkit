@@ -88,7 +88,8 @@ const CURVE = existsSync(curvePools) ? readdirSync(curvePools).map((f) => /^(\d+
 for (const chainId of CURVE) jobs.push({id: `curve:${chainId}`, module: "curve", script: pkg("protocol-swap2-curve"), args: [String(chainId), "--rpc", rpcFor(chainId)]});
 jobs.push({id: "scrvusd", module: "scrvusd", script: pkg("protocol-lending-curve-evm"), args: [], env: {CURVE_RPC: rpcFor(1)}});
 // Relay: every pin against /chains and on chain (depository code, allocator, owner, selectors), then live quotes verified,
-// built and preflighted through the provider and the router. Keyless; RELAY_API_KEY is passed through when set.
+// built and preflighted through the provider and the router — the quotes only with RELAY_API_KEY (Relay's /quote/v3
+// needs one); without it the script says so in a neutral line and checks the pins only.
 if (existsSync(pkg("protocol-swap2-relay"))) jobs.push({id: "relay", module: "relay", script: pkg("protocol-swap2-relay"), args: [], timeoutS: 300});
 // 0x: the registry (ERC-1967 proxy, owner, the Settlers it names are CREATE3 deployments with code), Permit2 and the wrapped
 // natives on every chain of its table — keyless, always; a chain no RPC answered on fails it. Our RPCs go in as the

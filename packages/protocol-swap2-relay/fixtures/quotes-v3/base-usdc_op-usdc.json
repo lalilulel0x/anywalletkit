@@ -1,0 +1,160 @@
+{
+ "note": "Relay POST /quote/v3 (includeProtocolData, slippageTolerance 50), with an API key, read 2026-12-03; trimmed to the fields the module reads.",
+ "request": {
+  "sourceChain": "eip155:8453",
+  "destChain": "eip155:10",
+  "sourceToken": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "destToken": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+  "amount": "15000000",
+  "depositor": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "nowMs": 1796308292000
+ },
+ "response": {
+  "requestId": "0x179630829255f7d1cfa0fc31be465007425adab1dba7fb152a1f33754e7a3151",
+  "steps": [
+   {
+    "id": "approve",
+    "kind": "transaction",
+    "status": "incomplete",
+    "data": {
+     "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000000e4e1c0",
+     "value": "0",
+     "chainId": 8453,
+     "gas": "73112"
+    }
+   },
+   {
+    "id": "deposit",
+    "kind": "transaction",
+    "status": "incomplete",
+    "data": {
+     "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+     "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "data": "0xe801795200000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000e4e1c0648b3484e4b0b6f6b5a2b24c96b073e0bb8e53f5ada62b06f52c1865ef14d866",
+     "value": "0",
+     "chainId": 8453,
+     "gas": "76195"
+    },
+    "depositAddress": null,
+    "check": {
+     "endpoint": "/intents/status/v3?requestId=0x179630829255f7d1cfa0fc31be465007425adab1dba7fb152a1f33754e7a3151",
+     "method": "GET"
+    }
+   }
+  ],
+  "fees": {
+   "swap": {
+    "usd": "-0.001499",
+    "amount": "1500",
+    "amountFormatted": "0.0015"
+   },
+   "execution": {
+    "usd": "-0.020734",
+    "amount": "20742",
+    "amountFormatted": "0.020742"
+   },
+   "platform": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "app": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "sponsored": {
+    "usd": "0",
+    "amount": "0",
+    "amountFormatted": "0"
+   },
+   "currency": {
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "decimals": 6
+   }
+  },
+  "details": {
+   "timeEstimate": 2,
+   "slippageTolerance": {
+    "total": "50",
+    "origin": {
+     "usd": "0.000000",
+     "value": "0",
+     "percent": "0.00"
+    },
+    "destination": {
+     "usd": "0.073362",
+     "value": "74888",
+     "percent": "0.49"
+    }
+   }
+  },
+  "protocol": {
+   "v2": {
+    "orderId": "0x648b3484e4b0b6f6b5a2b24c96b073e0bb8e53f5ada62b06f52c1865ef14d866",
+    "hubType": "onchain",
+    "orderData": {
+     "version": "v1",
+     "solverChainId": "base",
+     "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+     "salt": "0x759ee04500759d83668616c0d457ea0ba3338c586e3fa7f31c0b85b639db0199",
+     "inputs": [
+      {
+       "payment": {
+        "chainId": "base",
+        "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "amount": "15000000",
+        "weight": "1"
+       },
+       "refunds": [
+        {
+         "chainId": "base",
+         "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+         "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+         "minimumAmount": "0",
+         "deadline": 1796913092,
+         "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+        },
+        {
+         "chainId": "optimism",
+         "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+         "currency": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+         "minimumAmount": "0",
+         "deadline": 1796913092,
+         "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+        }
+       ]
+      }
+     ],
+     "output": {
+      "chainId": "optimism",
+      "payments": [
+       {
+        "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "currency": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+        "minimumAmount": "14902870",
+        "expectedAmount": "14977758"
+       }
+      ],
+      "calls": [],
+      "deadline": 1796913092,
+      "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+     },
+     "fees": []
+    },
+    "orderSignature": "0x841e89930e8629edd8b973a53e7405a294ef31fd31c6ccf1675b76cdf14dbcf16e6ae0ff3061e5a26816b1eac7d7fff3192eb7e97a8d9e0f86e6991db1d5b1d61b",
+    "paymentDetails": {
+     "chainId": "base",
+     "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+     "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "15000000"
+    }
+   }
+  }
+ }
+}
