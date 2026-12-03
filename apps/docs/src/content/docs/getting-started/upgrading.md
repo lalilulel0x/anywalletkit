@@ -10,6 +10,18 @@ release by itself: you take these changes when you bump. Each package's CHANGELO
 the lines marked **Breaking** are the ones that need something from you. This page groups them by what
 your app does.
 
+## 2026-12-03: Relay quotes from `/quote/v3`
+
+Relay retires `POST /quote/v2` on 2027-02-23 (rate limits are cut from 2027-01-09). `protocol-swap2-relay` 0.1.10
+quotes from `POST /quote/v3`; the order is verified exactly as before.
+
+- **An API key is now required.** `/quote/v3` answers `401` without one (`key_rejected`). Pass `apiKey` on a server,
+  or point `baseUrl` at a proxy that adds `x-api-key`. Status reads stay keyless.
+- **A proxy in front of Relay** must let `POST /quote/v3` through (it no longer calls `/quote/v2`); the request body
+  has the same fields as before.
+- **Fees:** the quote's "Relay fee" is now `swap` + `execution` + `platform` from v3's `fees` — the same total v2
+  called `relayer`.
+
 ## 2026-12-01: Layerswap
 
 Nothing to change in code unless you opt in.
