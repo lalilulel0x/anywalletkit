@@ -1,0 +1,137 @@
+/**
+ * Post-quantum signers (RFC 0001). A separate interface from {@link Signer} on purpose: a chain
+ * manager calls `requireCurve` on what it is handed, so a post-quantum key behind `Signer` would
+ * reach code that expects an ECDSA or EdDSA signature. Nothing takes a `PqSigner` unless it was
+ * written for one.
+ *
+ * Core holds the interface and the wrapper for keys kept elsewhere. The schemes themselves live in
+ * `@anywalletkit/pq-hash`.
+ *
+ * | context                    | scheme         | message                                              |
+ * |----------------------------|----------------|------------------------------------------------------|
+ * | `evm-frame`                | `lean-sphincs` | EIP-8141 signature hash (32 bytes)                   |
+ * | `evm-userop`               | `lean-sphincs` | the account's operation hash (32 bytes)              |
+ * | `vault`                    | `lean-sphincs` | a vault digest built by `pq-hash` (32 bytes)         |
+ * | `pq-message`               | `lean-sphincs` | a message digest built by `pq-hash` (32 bytes)       |
+ * | `solana-recovery-register` | `slh-dsa-*`    | what the recovery-key program specifies              |
+ * | `solana-recovery-sign`     | `slh-dsa-*`    | what the recovery-key program specifies              |
+ */
+import { SignerError } from './errors.js'
+
+/**
+ * Signature schemes a {@link PqSigner} can carry. The first four are hash-based. `ml-dsa-*` and
+ * `falcon-512` are lattice schemes: they exist because some chains verify them, and a signer for
+ * one is built only with an explicit opt-in.
+ */
+export type PqAlgorithm =
+  | 'lean-sphincs'
+  | 'slh-dsa-sha2-128s'
+  | 'slh-dsa-sha2-128f'
+  | 'slh-dsa-shake-128s'
+  | 'ml-dsa-44'
+  | 'ml-dsa-65'
+  | 'falcon-512'
+
+/** What a scheme's security rests on: hash functions only, or a structured lattice problem. */
+export type PqAssumption = 'hash' | 'lattice'
+
+/** The assumption behind `algorithm`. Policies use it to refuse lattice signatures by default. */
+export function pqAssumption(algorithm: PqAlgorithm): PqAssumption {
+  return algorithm === 'ml-dsa-44' || algorithm === 'ml-dsa-65' || algorithm === 'falcon-512' ? 'lattice' : 'hash'
+}
+
+/** Per-call options for {@link PqSigner.sign}. */
+export interface PqSignOptions {
+  /** What is being signed (see the table in this module's summary). Required: there is no default. */
+  context: string
+}
+
+/**
+ * Turns bytes into post-quantum signatures; the only object that may hold a post-quantum secret
+ * key. Same rules as {@link Signer}: the secret is never an own property, `dispose()` zeroizes.
+ */
+export interface PqSigner {
+  /** Where the key lives: derived from a seed, or outside the SDK. */
+  readonly kind: 'seed' | 'external'
+  /** The signature scheme. */
+  readonly algorithm: PqAlgorithm
+  /**
+   * The pinned parameter set, e.g. `lean-sphincs/v0+c4474ed`. A changed specification is a new
+   * version: keys and signatures of two versions are not interchangeable.
+   */
+  readonly version: string
+  /**
+   * Signatures one key may produce under the scheme's security proof (2^30 for leanSPHINCS).
+   * Informational: stateless schemes keep no counter. A server that signs at volume counts its own.
+   */
+  readonly lifetime: bigint
+  /** The public key (32 bytes for the hash-based schemes). */
+  getPublicKey(): Promise<Uint8Array>
+  /** Sign `message`. `lean-sphincs` signs exactly 32 bytes. */
+  sign(message: Uint8Array, options: PqSignOptions): Promise<Uint8Array>
+  /** Zeroize key material. Idempotent; the signer is unusable afterwards. */
+  dispose(): void
+}
+
+/** Checks a signature. Supplied by the package that implements the scheme. */
+export type PqVerify = (publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array) => boolean
+
+/** Options for {@link externalPqSigner}. */
+export interface ExternalPqSignerOptions {
+  algorithm: PqAlgorithm
+  version: string
+  lifetime: bigint
+  publicKey: Uint8Array
+  /** The scheme's verifier. Every signature the backend returns is checked with it before release. */
+  verify: PqVerify
+  /** Asks the backend, HSM or device for a signature. Throw `UserRejectedError` when it declines. */
+  sign: (message: Uint8Array, options: PqSignOptions) => Promise<Uint8Array>
+  /** Called once before every signature, with the running count: a place to enforce a signature budget. */
+  onSign?: (count: bigint) => void | Promise<void>
+  /** Called once by the signer's `dispose()`. */
+  dispose?: () => void
+}
+
+/**
+ * Wrap a signing callback (HSM, MPC, backend) as a {@link PqSigner}. The signature that comes back
+ * is verified against `publicKey` before it is returned: a backend that answers with another key's
+ * signature, or with a faulty one, does not get through.
+ */
+export function externalPqSigner(options: ExternalPqSignerOptions): PqSigner {
+  const publicKey = options.publicKey.slice()
+  let disposed = false
+  let count = 0n
+  const alive = (): void => {
+    if (disposed) throw new SignerError('This signer has been disposed.')
+  }
+  return {
+    kind: 'external',
+    algorithm: options.algorithm,
+    version: options.version,
+    lifetime: options.lifetime,
+    async getPublicKey() {
+      alive()
+      return publicKey.slice()
+    },
+    async sign(message, signOptions) {
+      alive()
+      if (typeof signOptions?.context !== 'string' || signOptions.context === '') throw new SignerError('A post-quantum signature needs a context.')
+      count += 1n
+      await options.onSign?.(count)
+      const signature = await options.sign(message, signOptions)
+      let ok = false
+      try {
+        ok = options.verify(publicKey, message, signature)
+      } catch {
+        ok = false
+      }
+      if (!ok) throw new SignerError(`External signer returned a signature that does not verify against its public key ('${options.algorithm}').`)
+      return signature
+    },
+    dispose() {
+      if (disposed) return
+      disposed = true
+      options.dispose?.()
+    },
+  }
+}

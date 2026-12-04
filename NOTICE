@@ -1,2 +1,5 @@
 Any Wallet Kit
 Copyright 2026 Any Wallet Kit contributors
+
+packages/pq-hash/vectors/lean-sphincs.json holds known-answer vectors of leanSPHINCS from
+ethereum/EthLib (CC0-1.0), as vendored in leanEthereum/leanVM (Apache-2.0).

@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest'
+import { commitBindings, isPqDigest, keccak256, pqDigest, verifyBinding, type PqBinding } from '../src/index.js'
+
+const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')
+
+describe('pqDigest', () => {
+  const base = { domain: 'vault', chain: 'eip155:1', account: '0x000000000000000000000000000000000000dEaD', nonce: 7n, payload: Uint8Array.of(1, 2, 3) } as const
+
+  it('is Keccak-256 (not SHA3-256)', () => {
+    expect(hex(keccak256(''))).toBe('c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470')
+  })
+
+  it('changes with every field it binds', () => {
+    const d = hex(pqDigest(base))
+    expect(d).toHaveLength(64)
+    expect(hex(pqDigest(base))).toBe(d)
+    for (const other of [
+      { ...base, domain: 'pq-message' as const },
+      { ...base, chain: 'eip155:10' },
+      { ...base, account: '0x000000000000000000000000000000000000bEEF' },
+      { ...base, nonce: 8n },
+      { ...base, payload: Uint8Array.of(1, 2, 4) },
+    ]) expect(hex(pqDigest(other))).not.toBe(d)
+  })
+
+  it('remembers what it built, by identity', () => {
+    const d = pqDigest(base)
+    expect(isPqDigest(d)).toBe(true)
+    expect(isPqDigest(d.slice())).toBe(false)
+  })
+
+  it('refuses a chain that is not CAIP-2, an empty account, a negative nonce', () => {
+    expect(() => pqDigest({ ...base, chain: 'ethereum' })).toThrow(/CAIP-2/)
+    expect(() => pqDigest({ ...base, account: '' })).toThrow(RangeError)
+    expect(() => pqDigest({ ...base, nonce: -1n })).toThrow(RangeError)
+  })
+})
+
+describe('binding commitment', () => {
+  const key = (n: number) => new Uint8Array(32).fill(n)
+  const bindings: PqBinding[] = [
+    { chain: 'eip155:1', address: '0x9858EfFD232B4033E47d90003D41EC34EcaEda94', version: 'lean-sphincs/v0+c4474ed', publicKey: key(1) },
+    { chain: 'bip122:000000000019d6689c085ae165831e93', address: 'bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu', version: 'lean-sphincs/v0+c4474ed', publicKey: key(2) },
+    { chain: 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', address: 'HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk', version: 'lean-sphincs/v0+c4474ed', publicKey: key(3) },
+  ]
+  const salt = new Uint8Array(32).fill(9)
+
+  it('opens every binding against one root', () => {
+    const { root, proofs } = commitBindings(bindings, salt)
+    expect(root.length).toBe(32)
+    expect(proofs).toHaveLength(3)
+    bindings.forEach((b, i) => expect(verifyBinding(root, b, proofs[i]!)).toBe(true))
+    expect(hex(commitBindings(bindings, salt).root)).toBe(hex(root))
+  })
+
+  it('refuses a binding with another key, address or position', () => {
+    const { root, proofs } = commitBindings(bindings, salt)
+    expect(verifyBinding(root, { ...bindings[0]!, publicKey: key(4) }, proofs[0]!)).toBe(false)
+    expect(verifyBinding(root, { ...bindings[0]!, address: bindings[1]!.address }, proofs[0]!)).toBe(false)
+    expect(verifyBinding(root, bindings[0]!, proofs[1]!)).toBe(false)
+    expect(verifyBinding(root, bindings[0]!, { ...proofs[0]!, index: 99 })).toBe(false)
+  })
+
+  it('hides the bindings: another salt gives another root', () => {
+    expect(hex(commitBindings(bindings, new Uint8Array(32).fill(8)).root)).not.toBe(hex(commitBindings(bindings, salt).root))
+    expect(() => commitBindings([], salt)).toThrow(RangeError)
+    expect(() => commitBindings(bindings, new Uint8Array(16))).toThrow(RangeError)
+  })
+})

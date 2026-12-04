@@ -1,0 +1,52 @@
+{
+  "name": "@anywalletkit/pq-hash",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hash-based post-quantum signatures for Any Wallet Kit: leanSPHINCS (Lean Ethereum, Keccak-256 only) in TypeScript, checked against the EthLib reference vectors; a PqSigner that verifies every signature before releasing it; key derivation from the existing BIP-39 seed; the digest and commitment helpers of RFC 0001. EXPERIMENTAL and unaudited: testnets only.",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.anywallet.tech",
+  "bugs": { "url": "https://github.com/ultratestbro/anywalletkit/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/ultratestbro/anywalletkit.git", "directory": "packages/pq-hash" },
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@anywalletkit/core": "workspace:*",
+    "@noble/hashes": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "vitest": "^5.1.0"
+  },
+  "keywords": [
+    "post-quantum",
+    "hash-based-signatures",
+    "leansphincs",
+    "sphincs",
+    "keccak",
+    "lean-ethereum",
+    "anywalletkit"
+  ],
+  "publishConfig": { "access": "public", "provenance": true }
+}

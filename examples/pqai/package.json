@@ -1,0 +1,22 @@
+{
+  "name": "@anywalletkit/example-pqai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "RFC 0001 as running code: Bunker mode over the kit's policies, a leanSPHINCS key from the wallet's seed, the commitment that binds every address to it, and a vault signature. CI typechecks and tests it.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anywalletkit/bunker": "workspace:*",
+    "@anywalletkit/core": "workspace:*",
+    "@anywalletkit/kit": "workspace:*",
+    "@anywalletkit/pq-hash": "workspace:*"
+  },
+  "devDependencies": {
+    "@anywalletkit/conformance": "workspace:*",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

@@ -27,6 +27,7 @@ let packed = 0
 // Unfinished packages that stay private on purpose; publish.mjs skips them. Each entry names its blocker.
 const UNRELEASED = new Map([
   ['@anywalletkit/protocol-swap2-layerzero', 'SDK-330/331: authenticated Value Transfer API responses and userSteps execution'],
+  ['@anywalletkit/pq-hash', 'RFC 0001: unaudited, and the leanSPHINCS parameter set and the derivation path are not final'],
 ])
 
 const targets = (node, acc = []) => {

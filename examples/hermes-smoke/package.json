@@ -12,6 +12,7 @@
     "@anywalletkit/core": "workspace:*",
     "@anywalletkit/names-ens": "workspace:*",
     "@anywalletkit/networks": "workspace:*",
+    "@anywalletkit/pq-hash": "workspace:*",
     "@anywalletkit/protocol-approvals-evm": "workspace:*",
     "@anywalletkit/protocol-lending-aave-evm": "workspace:*",
     "@anywalletkit/protocol-lending-curve-evm": "workspace:*",
