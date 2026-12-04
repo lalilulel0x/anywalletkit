@@ -15,6 +15,7 @@
  * Leaves are padded to a power of two with keccak256(0x02).
  */
 import { keccak256, uint256 } from './keccak.js'
+import { assertPqTestnet } from './testnets.js'
 
 /** One legacy address and the post-quantum key that takes it over. */
 export interface PqBinding {
@@ -46,10 +47,15 @@ function leafOf(binding: PqBinding, leafSalt: Uint8Array): Uint8Array {
 /**
  * The root over `bindings` and one proof per binding, in the same order. `salt` is 32 random bytes
  * the holder keeps (it can be derived from the seed); without it a proof cannot be rebuilt.
+ *
+ * @throws `SignerError` for a binding on a chain that is not a testnet, while the package is
+ * locked to testnets (`PQ_TESTNET_ONLY`).
  */
 export function commitBindings(bindings: readonly PqBinding[], salt: Uint8Array): { root: Uint8Array; proofs: PqBindingProof[] } {
   if (bindings.length === 0) throw new RangeError('Nothing to commit to.')
   if (salt.length !== 32) throw new RangeError('The salt is 32 bytes.')
+  // A published commitment ties an address to a key for good: not for a mainnet address while the key type is a draft.
+  for (const binding of bindings) assertPqTestnet(binding.chain, 'A binding commitment')
   const salts = bindings.map((_, i) => keccak256('anywalletkit/pq-binding/v1/salt', salt, uint256(BigInt(i))))
   let width = 1
   while (width < bindings.length) width *= 2

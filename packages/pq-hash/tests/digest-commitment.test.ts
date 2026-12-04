@@ -39,9 +39,9 @@ describe('pqDigest', () => {
 describe('binding commitment', () => {
   const key = (n: number) => new Uint8Array(32).fill(n)
   const bindings: PqBinding[] = [
-    { chain: 'eip155:1', address: '0x9858EfFD232B4033E47d90003D41EC34EcaEda94', version: 'lean-sphincs/v0+c4474ed', publicKey: key(1) },
-    { chain: 'bip122:000000000019d6689c085ae165831e93', address: 'bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu', version: 'lean-sphincs/v0+c4474ed', publicKey: key(2) },
-    { chain: 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', address: 'HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk', version: 'lean-sphincs/v0+c4474ed', publicKey: key(3) },
+    { chain: 'eip155:11155111', address: '0x9858EfFD232B4033E47d90003D41EC34EcaEda94', version: 'lean-sphincs/v0+c4474ed', publicKey: key(1) },
+    { chain: 'bip122:00000000da84f2bafbbc53dee25a72ae', address: 'tb1qcr8te4kr609gcawutmrza0j4xv80jy8zmfp6l0', version: 'lean-sphincs/v0+c4474ed', publicKey: key(2) },
+    { chain: 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1', address: 'HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk', version: 'lean-sphincs/v0+c4474ed', publicKey: key(3) },
   ]
   const salt = new Uint8Array(32).fill(9)
 

@@ -10,6 +10,7 @@ const SEED = bytes('5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da
 const HOLDING = '0x9858effd232b4033e47d90003d41ec34ecaeda94'
 const FRESH = '0x6fac4d18c912343bf86fa7049364dd4e424ab9c0'
 const USED = '0xb6716976a3ebe8d39aceb04372f22ff8e6802d7a'
+const SEPOLIA = 'eip155:11155111'
 
 const storage = (): LedgerStorage => {
   let saved: ExposureEntry[] | null = null
@@ -43,45 +44,53 @@ describe('Step 1: Bunker mode and the leanSPHINCS key', () => {
     expect(ledger.isExposed('eip155:1', HOLDING)).toBe(true)
   })
 
-  it('derives one leanSPHINCS key per chain from the same seed, and commits to all of them', () => {
+  it('derives one leanSPHINCS key per account, for every chain, and commits each address to it', () => {
     const accounts = [
-      { family: 'evm', chain: 'eip155:1', address: HOLDING },
-      { family: 'btc', chain: 'bip122:000000000019d6689c085ae165831e93', address: 'bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu' },
-      { family: 'solana', chain: 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp', address: 'HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk' },
-    ] as const
-    const { root, bindings, proofs } = commitAccounts(SEED, new Uint8Array(32).fill(5), [...accounts])
+      { account: 0, chain: SEPOLIA, address: HOLDING },
+      { account: 0, chain: 'bip122:00000000da84f2bafbbc53dee25a72ae', address: 'tb1qcr8te4kr609gcawutmrza0j4xv80jy8zmfp6l0' },
+      { account: 0, chain: 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1', address: 'HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk' },
+      { account: 1, chain: SEPOLIA, address: FRESH },
+    ]
+    const { root, bindings, proofs } = commitAccounts(SEED, new Uint8Array(32).fill(5), accounts)
     expect(root).toHaveLength(32)
-    expect(new Set(bindings.map((b) => b.publicKey.join())).size).toBe(3)
+    // Account 0 has one key on its three chains; account 1 has another.
+    expect(new Set(bindings.map((b) => b.publicKey.join())).size).toBe(2)
+    expect(bindings[0]!.publicKey).toEqual(bindings[2]!.publicKey)
     bindings.forEach((b, i) => expect(verifyBinding(root, b, proofs[i]!)).toBe(true))
+    // The key's derivation is a draft: no commitment for a mainnet address until it is settled.
+    expect(() => commitAccounts(SEED, new Uint8Array(32).fill(5), [{ account: 0, chain: 'eip155:1', address: HOLDING }])).toThrow(/locked to testnets/)
   })
 })
 
 describe('Steps 2 and 3: what the key signs', () => {
-  const signer = leanKey(SEED, 'tron')
+  const signer = leanKey(SEED)
 
   it('signs an account transaction hash (Step 2)', async () => {
     const hash = new Uint8Array(32).fill(0xee)
-    expect(leanSphincsVerify(signer.publicKey, hash, await signForLeanAccount(signer, hash))).toBe(true)
+    expect(leanSphincsVerify(signer.publicKey, hash, await signForLeanAccount(signer, SEPOLIA, hash))).toBe(true)
+    // Testnets only, until the derivation is settled and the package audited.
+    await expect(signForLeanAccount(signer, 'eip155:1', hash)).rejects.toThrow(/locked to testnets/)
   })
 
   it('signs a vault call that only this vault, chain and nonce accept (Step 3)', async () => {
-    const vault = { chain: 'tron:0x2b6653dc', address: 'TLeanVault1111111111111111111111111', publicKey: signer.publicKey, nonce: 4n }
+    const vault = { chain: 'tron:nile', address: 'TLeanVault1111111111111111111111111', publicKey: signer.publicKey, nonce: 4n }
     const payload = new TextEncoder().encode('transfer 25 USDT to TRecipient')
     const { signature } = await signVaultCall(signer, { chain: vault.chain, vault: vault.address, nonce: vault.nonce, payload })
     expect(signature).toHaveLength(7740)
     expect(vaultWouldAccept(vault, payload, signature)).toBe(true)
     expect(vaultWouldAccept({ ...vault, nonce: 5n }, payload, signature)).toBe(false) // replay
-    expect(vaultWouldAccept({ ...vault, chain: 'tron:0x94a9059e' }, payload, signature)).toBe(false) // another network
+    expect(vaultWouldAccept({ ...vault, chain: 'tron:0x2b6653dc' }, payload, signature)).toBe(false) // another network
+    await expect(signVaultCall(signer, { chain: 'tron:0x2b6653dc', vault: vault.address, nonce: vault.nonce, payload })).rejects.toThrow(/locked to testnets/) // mainnet
     expect(vaultWouldAccept({ ...vault, address: 'TOtherVault' }, payload, signature)).toBe(false) // another vault
     expect(vaultWouldAccept(vault, new TextEncoder().encode('transfer 2500 USDT to TAttacker'), signature)).toBe(false)
   })
 
   it('on a phone: the native module signs, TypeScript checks before release', async () => {
     const key = bytes('11'.repeat(32))
-    const honest = leanKeyOnPhone(leanKey(SEED, 'evm').publicKey, { sign: async (m) => (await leanKey(SEED, 'evm').sign(m, { context: 'evm-frame' })) })
+    const honest = leanKeyOnPhone(leanKey(SEED).publicKey, { sign: async (m) => (await leanKey(SEED).sign(m, { context: 'evm-frame', chain: SEPOLIA })) })
     const hash = new Uint8Array(32).fill(1)
-    expect((await signForLeanAccount(honest, hash)).length).toBe(7740)
-    const faulty = leanKeyOnPhone(leanKey(SEED, 'evm').publicKey, { sign: async (m) => leanSphincsSign(key, m) })
-    await expect(signForLeanAccount(faulty, hash)).rejects.toThrow(/does not verify/)
+    expect((await signForLeanAccount(honest, SEPOLIA, hash)).length).toBe(7740)
+    const faulty = leanKeyOnPhone(leanKey(SEED).publicKey, { sign: async (m) => leanSphincsSign(key, m) })
+    await expect(signForLeanAccount(faulty, SEPOLIA, hash)).rejects.toThrow(/does not verify/)
   })
 })

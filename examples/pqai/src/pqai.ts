@@ -4,7 +4,7 @@
 import type { IWalletAccount, PqSigner } from '@anywalletkit/core'
 import { applyPolicies, type Policies } from '@anywalletkit/kit'
 import { ExposureLedger, bunkerPolicies, evmNonceProbe, nextSealedIndex, scanExposure, type ExposureReport, type LedgerStorage } from '@anywalletkit/bunker'
-import { LEAN_SPHINCS_VERSION, LeanSphincsSigner, PQ_COIN_TYPE, commitBindings, externalLeanSphincsSigner, leanSphincsVerify, pqDigest, pqPath, type PqBinding, type PqBindingProof } from '@anywalletkit/pq-hash'
+import { LEAN_SPHINCS_VERSION, LeanSphincsSigner, commitBindings, externalLeanSphincsSigner, leanSphincsVerify, pqDigest, type PqBinding, type PqBindingProof } from '@anywalletkit/pq-hash'
 // #endregion imports
 
 // #region step1-scan
@@ -46,11 +46,14 @@ export function sweepTarget(ledger: ExposureLedger, chain: string, addressAt: (i
 
 // #region step1-key
 /**
- * Step 1b. The leanSPHINCS key of one account on one chain, from the seed the wallet already has.
- * Nothing new to back up. Generate it once and keep the public key in the keyring's metadata.
+ * Step 1b. The leanSPHINCS key of one account, from the seed the wallet already has, derived as
+ * ERC-8499 does. The same key protects that account on every chain; what a signature is valid for
+ * is fixed by the signed bytes. Nothing new to back up. Generate it once and keep the public key in
+ * the keyring's metadata with `signer.keyType`: the key type is a draft, and the key signs for
+ * testnets only until a published proposal defines the final one.
  */
-export function leanKey(seed: Uint8Array, chain: keyof typeof PQ_COIN_TYPE, account = 0, keyIndex = 0): LeanSphincsSigner {
-  return LeanSphincsSigner.fromSeed(seed, pqPath(PQ_COIN_TYPE[chain], account, keyIndex))
+export function leanKey(seed: Uint8Array, account = 0): LeanSphincsSigner {
+  return LeanSphincsSigner.fromSeed(seed, account)
 }
 
 /**
@@ -66,11 +69,12 @@ export function leanKeyOnPhone(publicKey: Uint8Array, native: { sign(message: Ui
 /**
  * Step 1c. One commitment for "each of my addresses is bound to this leanSPHINCS key". Publish the
  * 32-byte root in an Ethereum transaction: it reveals nothing, and it proves the bindings existed
- * before any curve was broken. Keep `salt` and `proofs`; they open a binding later.
+ * before any curve was broken. Keep `salt` and `proofs`; they open a binding later. Testnet
+ * addresses only, for now: a commitment is for good, and the key's derivation is still a draft.
  */
-export function commitAccounts(seed: Uint8Array, salt: Uint8Array, accounts: Array<{ family: keyof typeof PQ_COIN_TYPE; chain: string; address: string }>): { root: Uint8Array; bindings: PqBinding[]; proofs: PqBindingProof[] } {
-  const bindings = accounts.map(({ family, chain, address }) => {
-    const signer = leanKey(seed, family)
+export function commitAccounts(seed: Uint8Array, salt: Uint8Array, accounts: Array<{ account: number; chain: string; address: string }>): { root: Uint8Array; bindings: PqBinding[]; proofs: PqBindingProof[] } {
+  const bindings = accounts.map(({ account, chain, address }) => {
+    const signer = leanKey(seed, account)
     try {
       return { chain, address, version: LEAN_SPHINCS_VERSION, publicKey: signer.publicKey }
     } finally {
@@ -86,10 +90,11 @@ export function commitAccounts(seed: Uint8Array, salt: Uint8Array, accounts: Arr
  * Step 2 (Ethereum). The leanSPHINCS account's transaction hash is what the key signs: 32 bytes
  * that already bind the chain, the account and the nonce. The standard account is not published
  * yet, so the transport that builds and submits the transaction is the missing piece; the signature
- * is ready today.
+ * is ready today. A hash does not show its chain, so the caller names it: `chain` is the chain id
+ * the transaction was built with, and the signer refuses anything that is not a testnet.
  */
-export async function signForLeanAccount(signer: PqSigner, transactionHash: Uint8Array): Promise<Uint8Array> {
-  return signer.sign(transactionHash, { context: 'evm-frame' })
+export async function signForLeanAccount(signer: PqSigner, chain: string, transactionHash: Uint8Array): Promise<Uint8Array> {
+  return signer.sign(transactionHash, { context: 'evm-frame', chain })
 }
 // #endregion step2-evm
 

@@ -30,7 +30,8 @@ export interface PqDigestInput {
   payload: Uint8Array
 }
 
-const BUILT = new WeakSet<Uint8Array>()
+/** Every digest this module built, with the chain it names. */
+const BUILT = new WeakMap<Uint8Array, string>()
 
 /** The digest of `input`. The returned array is remembered: see {@link isPqDigest}. */
 export function pqDigest(input: PqDigestInput): Uint8Array {
@@ -44,11 +45,16 @@ export function pqDigest(input: PqDigestInput): Uint8Array {
     uint256(input.nonce),
     keccak256(input.payload),
   )
-  BUILT.add(digest)
+  BUILT.set(digest, input.chain)
   return digest
 }
 
 /** True for an array returned by {@link pqDigest} (the same object, not a copy). */
 export function isPqDigest(bytes: Uint8Array): boolean {
   return BUILT.has(bytes)
+}
+
+/** The chain a digest built by {@link pqDigest} names; `undefined` for any other bytes. */
+export function pqDigestChain(bytes: Uint8Array): string | undefined {
+  return BUILT.get(bytes)
 }

@@ -248,19 +248,19 @@ Rules, mirroring the existing `signer.ts`:
 
 ### 5.3 Derivation from the existing BIP-39 seed
 
-There is no cross-wallet standard yet for deriving hash-based keys from BIP-39. We propose a SLIP-10-style, **hardened-only** scheme with domain separation per algorithm. We'd publish it (SLIP / ERC draft) so other wallets derive the same keys:
+The derivation is [ERC-8499](https://eips.ethereum.org/EIPS/eip-8499), "Hash-Based Key Derivation from BIP-39" (Draft, merged 2026-11-27). It is Ethereum's own answer for the hash-based keys of accounts: HMAC-SHA512 only, no BIP-32, **no path and no purpose number**. A key is named by an account and a key type:
 
 ```
-I0      = HMAC-SHA512(key = "anywalletkit pq seed v1/" ‖ algorithm, data = bip39Seed)
-child_i = HMAC-SHA512(key = chainCode, data = 0x00 ‖ key ‖ ser32(index | 2^31))    // as SLIP-10 ed25519
-path    = m / PQ_PURPOSE' / coin' / account' / keyIndex'
-SK.seed = IL (32 bytes)   // leanSPHINCS: the whole secret key
-                          // SLH-DSA: SK.seed ‖ SK.prf ‖ PK.seed expanded from IL by SHAKE256 with a label (n = 16)
+R    = HKDF-Extract(salt = "HBKD/v1", IKM = bip39Seed)                        // 64 bytes
+seed = HKDF-Expand(R, 0x01 ‖ be32(account) ‖ be16(L) ‖ len8(t) ‖ t, L)        // SHA-512; t = key type
+SK.seed = seed (L = 32)   // leanSPHINCS: the whole secret key
+                          // SLH-DSA: L = 3n, cut into SK.seed ‖ SK.prf ‖ PK.seed, as the ERC defines
 ```
 
-- `PQ_PURPOSE` is TBD (open question Q2). Vectors are pinned in `conformance/vectors/derivation.json` under a new `pq` section.
-- `keyIndex'` rotates keys under one account (6.3, 7.3).
-- It reuses `deriveEd25519`'s wipe-as-you-go loop with a different master key string.
+`packages/pq-hash/src/derive.ts` implements it and reproduces the ERC's own test vectors (roots, stateless seeds, SLH-DSA seeds, rejected inputs).
+
+- **One key per account, for every chain.** ERC-8499 has no chain in a key's name, so account `n` has one leanSPHINCS key and it protects that account on every chain. This is the design rule of this RFC taken literally, and it means any wallet, hardware wallet or recovery tool that implements the ERC restores the key behind every chain's vault from the phrase. What a signature is valid for is fixed by the signed bytes: a transaction hash, or `pqDigest`, which names the chain, the account and the nonce (Section 11, item 11). A wallet that wants a chain's key to be unlinkable from the others uses another account number for that chain and records it (Q2).
+- **Rotation** takes the key of the next unused `account`, as the ERC describes for a key that is replaced (6.3, 7.3). The account or vault names its current key; the keyring records which ERC-8499 account each wallet account uses.
 - **No new backup.** `seed-vault`, `backup-cloud` and `secure-storage-react-native` stay unchanged: the seed already covers every PQ key. Because the scheme is stateless, restoring a backup is always safe (unlike XMSS, Section 5.6).
 - Public keys are expensive: leanSPHINCS key generation is 271,361 Keccak-f permutations (the top tree; 0.3–0.5 s on V8, measured). So the keyring computes each PQ public key and address once and stores it in public metadata.
 - **Cache the top tree.** The same top tree (2,047 nodes, 32 KB) is rebuilt for every signature and is more than half of the signing work. Its nodes are public values (hashes of one-time public keys), so they can be cached per unlock or stored with the public metadata. This halves signing time (5.5). A corrupted cache can only produce an invalid signature, which verify-before-release rejects.
@@ -269,8 +269,40 @@ The stored metadata:
 
 ```ts
 // AccountMeta (KeyringState version 2; migration adds the empty record)
-pq?: Partial<Record<ChainKey, { algorithm: PqAlgorithm; version: string; publicKey: string; address?: string; path: string }>>
+pq?: { algorithm: PqAlgorithm; version: string; derivation: 'HBKD/v1'; keyType: string; account: number; publicKey: string; addresses?: Partial<Record<ChainKey, string>> }
 ```
+
+#### 5.3.1 What is not settled, and how it gets settled
+
+ERC-8499 defines the key types of SLH-DSA and no other. A key type the ERC does not define "MUST start with the name of its definer and `/`: `eip-` or `erc-` with the number of the proposal that defines it, or a domain name that the definer controls". **No proposal defines a leanSPHINCS key type yet.** We checked the places it could be:
+
+| Where | What it says about deriving a leanSPHINCS key from a phrase |
+|---|---|
+| The leanSPHINCS scheme for frame transactions ([EIPs#12616](https://github.com/ethereum/EIPs/pull/12616)) | Nothing. A 32-byte public key and a 7,740-byte signature. |
+| The specification, the Rust crate and its bindings ([leanVM](https://github.com/leanEthereum/leanVM)), the Lean 4 reference ([EthLib](https://github.com/ethereum/EthLib)) | Nothing. Key generation takes 32 uniform bytes. |
+| [ERC-8517](https://eips.ethereum.org/EIPS/eip-8517) (Draft) | Validator and builder seeds only, under a tree of its own. ERC-8499 puts those keys out of its scope. |
+| [SLIP-0027](https://github.com/satoshilabs/slips/blob/master/slip-0027.md) (Draft, merged 2026-12-01) | A registry of ML-DSA, ML-KEM, SLH-DSA, XMSS and LMS under SLIP-21 labels. No leanSPHINCS. It rejects the "new master key string, hardened only" route of SLIP-0010. |
+| Bitcoin ([BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)) | No derivation, and no signature scheme yet. |
+
+So there is nothing to register, and a purpose number is the wrong tool: [BIP-43](https://github.com/bitcoin/bips/blob/master/bip-0043.mediawiki) purposes belong to BIP-32 paths, and neither Draft uses one. (An earlier revision of this RFC used a SLIP-10-style tree under `m/8141'/…`. 8141 is the number of the frame-transaction EIP, not a registered purpose, and "HMAC-SHA512 over the BIP-39 seed, under its own label" is one of the divergences ERC-8499 was written to end.)
+
+**Until a proposal defines the key type**, `pq-hash` derives leanSPHINCS keys under a key type of its own, as the ERC allows a definer to: `docs.anywallet.tech/lean-sphincs/draft-0-testnet` (`LEAN_SPHINCS_KEY_TYPE`). Once a real key is derived, a change to the key type moves every key. So the draft is built to never produce a real key:
+
+- **The key type says `draft` and `testnet`.** ERC-8499 requires another string for another procedure, so the final key type is a different string. No key of the draft is ever a key of the final scheme, and nobody has to keep the draft alive for mainnet funds. A change to the draft is a new string, never an edit. The key type is stored with every key.
+- **Locked to testnets in code**, not only in the README (`packages/pq-hash/src/testnets.ts`). While `PQ_TESTNET_ONLY` is `true`, every place that ties a key to a chain calls `assertPqTestnet(chain)`:
+  - both signers refuse a signature without a chain or for a chain outside `PQ_TESTNET_CHAINS`. For a `pqDigest` the chain is read from the digest, so it cannot be misstated. For a transaction hash, which does not show its chain, the caller states it (`PqSignOptions.chain`); the Step 2 transport passes the chain id it built the transaction with. An external signer (native module, HSM) is not even asked;
+  - `commitBindings` refuses a binding for a mainnet address, because a published commitment is for good;
+  - the account and vault address builders of Steps 2 and 3 must make the same call before they compute an address.
+
+  The list is an allowlist, equal to the SDK's default testnets (`DEFAULT_TESTNETS` in `networks`; a test keeps them equal), so an unknown chain is locked by default. There is no option that opens the lock. What it cannot do: stop someone who copies a public key into other code or edits the file. It stops accidents, and it keeps the SDK from producing or using a mainnet key of a draft key type.
+
+**How it gets settled**, in this order of preference:
+
+1. The proposal that standardizes the leanSPHINCS account (or the scheme itself, once its parameter set is final) defines the key type, `eip-N/…` or `erc-N/…`. We ask for it on ERC-8499's discussion thread and in EIPs#12616, and adopt it unchanged.
+2. If nobody does, we write that proposal: a short ERC that defines one key type per final leanSPHINCS parameter set (32-byte seed, stateless, limit 2^30, key generation as the specification has it), with vectors, and with the other wallets that ship leanSPHINCS as co-authors.
+3. If ERC-8499 itself changes before it is Final (its key-type naming changed on the day it was merged), we follow it. The draft key type costs nothing to move.
+
+The lock opens in one release, which does all of this at once: takes the published key type, pins its vectors in `conformance/vectors/derivation.json` under a new `pq` section, and follows the audit. Draft keys are not migrated: they were testnet keys.
 
 ### 5.4 Implementation
 
@@ -381,7 +413,7 @@ What follows for this SDK:
    - **With Bunker mode:** for a sealed address, that migration transaction is the first and last ECDSA signature the key ever makes.
    - **Multisig:** replace each owner with that owner's leanSPHINCS account. Safe support is already on this repo's roadmap.
    - **EIP-7702 delegation alone is never shown as post-quantum safe.** The ECDSA key can still sign and re-delegate.
-4. **Key rotation.** The account must allow replacing `Q` (a changed parameter set, a compromised device, a server signer near 2^30). The SDK derives the next key from the same seed (`keyIndex'`, 5.3).
+4. **Key rotation.** The account must allow replacing `Q` (a changed parameter set, a compromised device, a server signer near 2^30). The SDK derives the next key from the same seed (the next ERC-8499 `account`, 5.3).
 5. **Fees.** The 7,740-byte signature dominates the cost. Today that is the EIP-7623 floor. Under EIP-8141 the draft prices signature bytes by length, so "a wallet can compute the exact intrinsic gas before any signature exists" (#12616). The kit's `maxFee` policy applies as it does to ECDSA writes.
 6. **Review and policies.** `tx-preview-evm` decodes frames (which frame calls what, who pays). `WriteIntent` gains `pq?: { algorithm, version, assumption: 'hash' | 'lattice' }`. `networks` gets per-network `features` flags; mainnet stays off until the standard account and the scheme are final.
 
@@ -518,7 +550,7 @@ Solana has announced this as part of its plan: Ed25519-PoKoS, a zero-knowledge p
    - `scanExposure` reports `seedRooted: true | false` per account. Imported private keys are `false`, and the UI says plainly that they cannot be rescued by a seed proof.
    - **Never export an extended public key (xpub) for a non-hardened path** (EVM `…/0/i`, BTC `…/0/i`, Tron, Zcash) from a protected source. An xpub plus **one** child private key gives the parent private key and every sibling (BIP-32), and a quantum attacker gets that child private key from any exposed public key. The `/0/i` levels are non-hardened in the standard paths this SDK uses for compatibility (Section 4.1).
    - Keep the seed and the BIP-39 passphrase recoverable: no "convert this account to an imported key" flows for protected sources.
-2. **The leanSPHINCS key for every chain (Step 1).** The same derivation as 5.3 gives one leanSPHINCS public key `Q` per chain and account, including chains with no PQ scheme yet. It is a 32-byte value that a vault, a recovery program or a future fork can name.
+2. **The leanSPHINCS key for every chain (Step 1).** The same derivation as 5.3 gives one leanSPHINCS public key `Q` per account, the same on every chain, including chains with no PQ scheme yet. It is a 32-byte value that a vault, a recovery program or a future fork can name.
 3. **The migration certificate (new: `@anywalletkit/seed-proof`, research track).**
 
 ```ts
@@ -584,8 +616,9 @@ A certificate **protects nothing until a chain accepts it**: an emergency fork t
 6. **Reading the review sheet.** A 7,740-byte signature has nothing to show. What the user sees is the decoded transaction plus the scheme, exactly as for ECDSA.
 7. **Proof-system assumptions.** A seed proof is only PQAI if its soundness is hash-only. A STARK wrapped in Groth16/PLONK-over-pairings (common in zkVMs to shrink proofs) reintroduces a curve assumption and is refused by the verifier's pinned list.
 8. **Privacy.** `scanExposure` queries RPCs for every address of a source. That links them at the RPC provider. Default to the user's own RPCs (`onlyOwnRpc`) and offer a slow, randomized scan mode.
-9. **One scheme is one point of failure.** If leanSPHINCS or Keccak-256 fails, every chain is affected together. On the device there is one more hash: the path from the BIP-39 seed to the leanSPHINCS secret uses HMAC-SHA512 (5.3), as BIP-39 and BIP-32 already do. No chain verifies it, and breaking it means inverting a hash, not finding a collision. We accept this because the alternative is a different, less studied assumption per chain; chain-native second locks (Section 8) reduce it where they exist.
+9. **One scheme is one point of failure.** If leanSPHINCS or Keccak-256 fails, every chain is affected together. On the device there is one more hash: the path from the BIP-39 seed to the leanSPHINCS secret is HKDF with HMAC-SHA512 (ERC-8499, 5.3), the primitive BIP-39 itself already uses. No chain verifies it, and breaking it means inverting a hash, not finding a collision. We accept this because the alternative is a different, less studied assumption per chain; chain-native second locks (Section 8) reduce it where they exist.
 10. **Vault code.** A vault on a non-EVM chain is new contract code with no formal proof. It must be immutable or upgradable only by `Q`, pinned by code hash, and audited before mainnet (7.3, 7.4).
+11. **One key on several chains.** leanSPHINCS verification checks no context, and ERC-8499 gives an account one key for every chain (5.3). A signature must therefore be useless anywhere but where it was meant: every signed 32 bytes bind their chain. An EVM transaction hash binds the chain id; everything else is a `pqDigest` over the chain, the account and the nonce, and the signer refuses a 'vault' or 'pq-message' signature over anything else. The price is linkability: the same `Q` appears in every chain's account or vault. A wallet that does not want that uses another ERC-8499 account for that chain. The 2^30 limit is shared by all chains of one key, which no wallet use approaches.
 
 ---
 
@@ -666,7 +699,7 @@ After Step 1 a user knows which keys are exposed, cannot expose a protected one 
 ## 14. Open questions for maintainers
 
 - **Q1.** Do you agree with `PqSigner` as a separate interface rather than widening `SignerCurve`/`SignScheme` (Section 3)?
-- **Q2.** `PQ_PURPOSE` and the derivation scheme (5.3). Publish it as a SLIP / ERC from this repo, or wait for an ecosystem standard and keep ours behind a version tag?
+- **Q2.** The leanSPHINCS key type under ERC-8499 (5.3.1). Who defines it: the leanSPHINCS account proposal, or a short ERC from us and other wallets? Is `docs.anywallet.tech` the right definer name for the draft key type? And should every chain use the key of the same ERC-8499 account (one key, restorable anywhere, linkable across chains), or should the SDK give each chain family its own account number by a fixed rule?
 - **Q3.** The standard leanSPHINCS account: where is its specification, and which transport does it use before Hegotá? We found no public repository as of 2026-12-04.
 - **Q4.** The public mempool: with `MAX_VERIFY_GAS = 100,000`, does a leanSPHINCS account need the native scheme to be relayed, and which submission path should the SDK default to until then?
 - **Q5.** A native signing module for React Native (5.4): is this exception to the "pure TypeScript chain packages" rule acceptable? Which Android device is the reference for the gates in 5.5?
@@ -741,6 +774,13 @@ Seed-rooted ownership proofs
 - ZKPoSP for HD wallets, ePrint 2026/1508: https://eprint.iacr.org/2026/1508
 - Stewart, Ilie et al., *Committing to quantum resistance* (commit–delay–reveal), Royal Society Open Science 2018: https://pmc.ncbi.nlm.nih.gov/articles/PMC6030263
 - bitcoin-dev, *Post-Quantum commit / reveal Fawkescoin variant as a soft fork*: https://groups.google.com/g/bitcoindev/c/LpWOcXMcvk8
+
+Key derivation
+- ERC-8499 Hash-Based Key Derivation from BIP-39 (Draft): https://eips.ethereum.org/EIPS/eip-8499 · source and history: https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8499.md · discussion: https://ethereum-magicians.org/t/erc-8499-hash-based-key-derivation-from-bip-39/30375
+- ERC-8517 Post-Quantum Validator Seed Derivation (Draft, validators only): https://eips.ethereum.org/EIPS/eip-8517
+- SLIP-0027 Hierarchical key generation without public derivation (Draft): https://github.com/satoshilabs/slips/blob/master/slip-0027.md · SLIP-0010: https://github.com/satoshilabs/slips/blob/master/slip-0010.md
+- BIP-43 Purpose Field: https://github.com/bitcoin/bips/blob/master/bip-0043.mediawiki
+- RFC 5869 (HKDF): https://www.rfc-editor.org/rfc/rfc5869
 
 Standards and libraries
 - FIPS 205 (SLH-DSA): https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf

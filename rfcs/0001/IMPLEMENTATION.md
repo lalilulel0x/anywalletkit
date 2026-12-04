@@ -10,8 +10,9 @@ Everything here is Step 1 of the roadmap. Nothing touches mainnet funds, and the
 |---|---|---|
 | `packages/core/src/pq-signer.ts` | `PqSigner`, `PqAlgorithm`, `pqAssumption`, `externalPqSigner`. The only change to an existing package: one new file and one export line. | `packages/core/test/pq-signer.test.ts` (6) |
 | `packages/pq-hash/src/lean-sphincs.ts` | leanSPHINCS key generation, signing and verification in TypeScript | `tests/lean-sphincs.test.ts` (11): the 5 EthLib vectors byte for byte, 515 permutations per verification, bit flips refused |
-| `packages/pq-hash/src/signer.ts` | `LeanSphincsSigner` (secret outside the object, verify before release, zeroize) and `externalLeanSphincsSigner` (for a native module, HSM or backend) | `tests/signer.test.ts` (12) |
-| `packages/pq-hash/src/derive.ts` | `derivePqSecretSeed`, `pqPath`, `PQ_COIN_TYPE`: keys from the existing BIP-39 seed | same file; expected values computed independently with Python's `hmac` |
+| `packages/pq-hash/src/signer.ts` | `LeanSphincsSigner` (secret outside the object, verify before release, zeroize) and `externalLeanSphincsSigner` (for a native module, HSM or backend) | `tests/signer.test.ts` (15) |
+| `packages/pq-hash/src/derive.ts` | `hbkdRoot`, `hbkdStatelessSeed`, `derivePqSecretSeed`, `LEAN_SPHINCS_KEY_TYPE`: keys from the existing BIP-39 seed as ERC-8499 derives them (HKDF-SHA512, no BIP-32, no purpose number). leanSPHINCS under a draft key type that says `draft` and `testnet` | `tests/signer.test.ts`: the ERC's own vectors (roots, stateless seeds, SLH-DSA seeds, rejected inputs); the leanSPHINCS values computed independently with Python's `hmac` |
+| `packages/pq-hash/src/testnets.ts` | The testnet lock: `PQ_TESTNET_ONLY`, `PQ_TESTNET_CHAINS`, `assertPqTestnet`. Both signers and `commitBindings` call it | `tests/testnets.test.ts` (8): every catalog mainnet refused, the list equal to the SDK's default testnets, a digest's chain read from the digest |
 | `packages/pq-hash/src/digest.ts` | `pqDigest`: 32 bytes bound to a domain, a chain, an account and a nonce | `tests/digest-commitment.test.ts` (7) |
 | `packages/pq-hash/src/commitment.ts` | `commitBindings`, `verifyBinding`: one root for all address-to-key bindings | same file |
 | `packages/pq-hash/vectors/lean-sphincs.json` | The reference vectors, with their source commit and file hashes | |
@@ -72,14 +73,16 @@ Keyring metadata (public values only):
 export interface PqKeyMeta {
   algorithm: PqAlgorithm            // 'lean-sphincs'
   version: string                   // 'lean-sphincs/v0+c4474ed'
-  path: string                      // "m/8141'/60'/0'/0'"
+  derivation: 'HBKD/v1'             // ERC-8499's version
+  keyType: string                   // 'docs.anywallet.tech/lean-sphincs/draft-0-testnet' until a proposal defines the final one
+  account: number                   // the ERC-8499 account of the key: one key for every chain
   publicKey: string                 // hex, 32 bytes: generated once (0.3 s), then read from here
-  /** The account or vault this key controls, once one exists (Steps 2 and 3). */
-  address?: string
+  /** The account or vault this key controls on each chain, once one exists (Steps 2 and 3). */
+  addresses?: Partial<Record<ChainKey, string>>
 }
 export interface AccountMeta {
   // …existing fields
-  pq?: Partial<Record<ChainKey, PqKeyMeta>>
+  pq?: PqKeyMeta
 }
 export interface KeyringState { version: 2 /* was 1; load() upgrades 1 → 2 by adding nothing */ }
 ```
@@ -99,7 +102,7 @@ Done here: `commitBindings` / `verifyBinding`, and `commitAccounts` in the examp
 
 | File | Change |
 |---|---|
-| `packages/wallet-evm/src/pq-account.ts` (new) | `PqEvmAccount implements IWalletAccount`. Address = the account contract's address. `sendTransaction` asks the transport for the hash to sign, signs it with the `PqSigner`, hands the signature back. |
+| `packages/wallet-evm/src/pq-account.ts` (new) | `PqEvmAccount implements IWalletAccount`. Address = the account contract's address. `sendTransaction` asks the transport for the hash to sign, signs it with the `PqSigner` (passing the transaction's own chain id as `chain`), hands the signature back. The address builder calls `assertPqTestnet(chain)` first, so no mainnet address is ever computed from a draft key. |
 | `packages/wallet-evm/src/pq-transport.ts` (new) | The interface below, and one implementation per way of getting a transaction on-chain. |
 | `packages/wallet-evm/src/frame-tx.ts` (new) | EIP-8141 frame-transaction encoding, byte-checked against execution-specs fixtures. Only once the format is final. |
 | `packages/wallet-evm/src/manager.ts` | `getPqAccount(index, pqSigner)`. |
@@ -139,7 +142,7 @@ Migration flows, each one function in `packages/wallet-evm/src/pq-migrate.ts` (n
 | `sweepToLeanAccount(account, leanAddress)` | 2a | With Bunker mode: the one transaction a sealed address ever signs. `leanAddress` is added to `isSealedDestination`. |
 | `replaceMultisigOwner(safe, owner, leanAddress)` | 2a | Swaps an ECDSA owner for that owner's leanSPHINCS account. |
 | `migrateInPlace(account, pqSigner)` | 2c | One ECDSA transaction that stores `Q` and calls `SETCODEFROM`. Irreversible: write kind `'setCode'`. |
-| `rotateKey(leanAccount, nextSigner)` | any | Replaces `Q` with the key at the next `keyIndex`. |
+| `rotateKey(leanAccount, nextSigner)` | any | Replaces `Q` with the key of the next unused ERC-8499 `account`. |
 
 ## 4. Step 3: leanSPHINCS on Tron, Solana, TON and NEAR
 
@@ -149,7 +152,7 @@ The signing side is ready: `signVaultCall` in the example builds the digest and 
 
 | File | Change |
 |---|---|
-| `packages/wallet-tron/src/pq-vault.ts`, `wallet-solana/…`, `wallet-ton/…`, `wallet-near/…` (new) | `PqVaultAccount implements IWalletAccount` per chain: reads the vault's nonce and key, builds the payload in the chain's own encoding, signs `pqDigest(...)`, submits through a relayer. |
+| `packages/wallet-tron/src/pq-vault.ts`, `wallet-solana/…`, `wallet-ton/…`, `wallet-near/…` (new) | `PqVaultAccount implements IWalletAccount` per chain: reads the vault's nonce and key, builds the payload in the chain's own encoding, signs `pqDigest(...)`, submits through a relayer. The vault address builder calls `assertPqTestnet(chain)` first. |
 | `packages/pq-hash/src/digest.ts` | Freeze the digest layout once the vault specification exists (it is marked provisional). |
 | `packages/wallet-solana/src/chunked-writer.ts` (new) | Writes 7,740 bytes to a buffer account in several transactions, then calls the vault. Also used for SLH-DSA recovery-key registration. |
 | `packages/tx-preview-solana/src/*` | Decoders for the vault program and the recovery-key program. |
@@ -198,6 +201,7 @@ Research track (RFC 9). `packages/seed-proof/` (new) would hold the certificate 
 
 - [ ] Independent audit of `pq-hash`, the derivation and the transaction signing.
 - [ ] The leanSPHINCS parameter set is final upstream, and `LEAN_SPHINCS_VERSION` names it.
-- [ ] The derivation path is agreed (RFC Q2) and its vectors are in `conformance`.
+- [ ] A published proposal defines the leanSPHINCS key type of ERC-8499 (RFC 5.3.1, Q2), `LEAN_SPHINCS_KEY_TYPE` is that string, and its vectors are in `conformance`.
+- [ ] Only then, and in that same release: `PQ_TESTNET_ONLY` becomes `false` (`packages/pq-hash/src/testnets.ts`). Draft keys are not migrated: they were testnet keys.
 - [ ] Native signer measured on the reference phone (RFC 5.5 gates).
 - [ ] Per chain: the account or vault is published, audited, and pinned by code hash.

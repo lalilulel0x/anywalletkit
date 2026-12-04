@@ -44,6 +44,11 @@ export function pqAssumption(algorithm: PqAlgorithm): PqAssumption {
 export interface PqSignOptions {
   /** What is being signed (see the table in this module's summary). Required: there is no default. */
   context: string
+  /**
+   * CAIP-2 id of the chain the signature is for. A signer may require it: a 32-byte hash does not
+   * say which network it belongs to, and a signer that is limited to some networks has to be told.
+   */
+  chain?: string
 }
 
 /**
