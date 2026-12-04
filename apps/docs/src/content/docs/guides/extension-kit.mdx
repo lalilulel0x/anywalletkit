@@ -189,6 +189,13 @@ Your injected provider (the `window.ethereum` object, EIP-6963 announcements) po
 `PageRequest` messages with `target: PAGE_TARGET.toContent` and listens for responses and
 events. Keep it small: it runs in the page's world, where the page can see and change it.
 
+## Bunker mode
+
+Experimental: a journal of every signature the wallet makes, a scan that says which keys are
+still unseen, and protected accounts that sites cannot see. It is a separate entry,
+`@anywalletkit/extension-kit/bunker`, and an extension that does not import it is not changed
+by it. See [Bunker mode in an extension](/guides/extension-bunker/).
+
 ## What you still build
 
 - The popup, the onboarding and unlock screens, and the approval page.

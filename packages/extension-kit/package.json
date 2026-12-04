@@ -18,6 +18,11 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./bunker": {
+      "types": "./dist/bunker.d.ts",
+      "import": "./dist/bunker.js",
+      "require": "./dist/bunker.cjs"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -50,7 +55,23 @@
     "@anywalletkit/wallet-ton": "workspace:*",
     "@noble/hashes": "^2.4.0"
   },
+  "peerDependencies": {
+    "@anywalletkit/bunker": "workspace:^",
+    "@anywalletkit/kit": ">=0.9.0 <1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@anywalletkit/bunker": { "optional": true },
+    "@anywalletkit/kit": { "optional": true }
+  },
   "devDependencies": {
+    "@anywalletkit/bunker": "workspace:*",
+    "@anywalletkit/conformance": "workspace:*",
+    "@anywalletkit/kit": "workspace:*",
+    "@anywalletkit/wallet-btc": "workspace:*",
+    "@anywalletkit/wallet-near": "workspace:*",
+    "@anywalletkit/wallet-solana": "workspace:*",
+    "@anywalletkit/wallet-tron": "workspace:*",
+    "@anywalletkit/wallet-zcash": "workspace:*",
     "vitest": "^5.1.0",
     "viem": "^2.57.16"
   },

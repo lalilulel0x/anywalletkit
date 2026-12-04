@@ -39,7 +39,12 @@
     "lint": "eslint src"
   },
   "peerDependencies": {
-    "@anywalletkit/kit": "workspace:*"
+    "@anywalletkit/kit": ">=0.9.0 <1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@anywalletkit/kit": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@anywalletkit/conformance": "workspace:*",

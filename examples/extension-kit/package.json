@@ -9,9 +9,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@anywalletkit/bunker": "workspace:*",
     "@anywalletkit/core": "workspace:*",
     "@anywalletkit/extension-kit": "workspace:*",
     "@anywalletkit/keyring": "workspace:*",
+    "@anywalletkit/kit": "workspace:*",
     "@anywalletkit/wallet-evm": "workspace:*"
   },
   "devDependencies": {

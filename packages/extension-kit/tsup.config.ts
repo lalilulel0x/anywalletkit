@@ -1,2 +1,2 @@
 import { defineConfig } from 'tsup'
-export default defineConfig({ entry: { index: 'src/index.ts' }, format: ['esm', 'cjs'], dts: true, sourcemap: true, clean: true, target: 'es2022', platform: 'neutral', external: ['@anywalletkit/core', '@anywalletkit/keyring', '@anywalletkit/swap2-assets', '@anywalletkit/protocol-swap2-core'] })
+export default defineConfig({ entry: { index: 'src/index.ts', bunker: 'src/bunker/index.ts' }, format: ['esm', 'cjs'], dts: true, sourcemap: true, clean: true, target: 'es2022', platform: 'neutral', external: ['@anywalletkit/core', '@anywalletkit/keyring', '@anywalletkit/swap2-assets', '@anywalletkit/protocol-swap2-core', '@anywalletkit/bunker', '@anywalletkit/kit'] })

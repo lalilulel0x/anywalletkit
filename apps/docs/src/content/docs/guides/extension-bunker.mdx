@@ -1,0 +1,238 @@
+---
+title: Bunker mode in an extension
+description: The exposure journal, the exposure scan and protected accounts that sites cannot see, for a wallet extension built on extension-kit.
+sidebar:
+  order: 12
+---
+
+import Snippet from '../../../components/Snippet.astro'
+
+:::caution[Experimental]
+Bunker mode is the first step of the post-quantum roadmap. `@anywalletkit/bunker` and the
+`@anywalletkit/extension-kit/bunker` entry may change in any release.
+:::
+
+An attacker who can turn a public key into a private key needs the public key first. On most
+chains an address is only a hash of it, so the key stays unseen until the account signs
+something. [`@anywalletkit/bunker`](https://www.npmjs.com/package/@anywalletkit/bunker) tracks
+that, and the `@anywalletkit/extension-kit/bunker` entry puts it into a
+[browser extension](/guides/extension-kit/):
+
+- **A journal** of every signature the wallet makes, written before the key signs.
+- **A scan** that says which accounts are still sealed, which are exposed, and which cannot be
+  sealed at all.
+- **Protected accounts.** Sites cannot see them, and they sign one thing: a full sweep to a
+  sealed address of the same wallet.
+
+It is a separate entry. An extension that does not import it gets the kit as it was, and the
+two packages it needs are optional. Snippets come from
+[`examples/extension-kit`](https://github.com/ultratestbro/anywalletkit/tree/main/examples/extension-kit),
+which our CI typechecks and tests.
+
+```sh
+npm install @anywalletkit/bunker @anywalletkit/kit
+```
+
+<Snippet file="extension-kit/src/bunker.ts" region="imports" />
+
+## The journal
+
+The journal holds no secret: addresses and reasons. But it must not be editable. An entry taken
+out, or an older list put back, would turn an exposed key into a "sealed" one. So keep it where
+the kit keeps state a page must not change: a `macJsonStorage` store, with your
+`storageVersionLedger` against rollback.
+
+<Snippet file="extension-kit/src/bunker.ts" region="ledger" />
+
+Open it in the service worker after unlock (the check needs the vault key), and again at every
+worker start. Keep one instance: it holds the list in memory.
+
+`bunkerLedgerStorage` loads only a value that verifies. Anything else throws
+`BunkerLedgerError`; a refused journal is never read as an empty one.
+
+| `error.state` | What happened | What to do |
+|---|---|---|
+| `no-key` | The wallet is locked | Open the journal after unlock |
+| `unsigned` | The value carries no check | Moving from a plain store: sign it once (`store.read()`, then `store.write(value)`). Otherwise treat it as `invalid` |
+| `invalid` | Edited, or signed under another vault key | Tell the user. Start again with `store.write([])` and scan |
+| `stale` | An older list was put back, or the list was deleted | The same |
+| `malformed` | Not a list of journal entries | The same |
+
+After a journal is lost, the scan still finds transactions. It cannot find a login signature:
+only the journal knew about it. Say so on the screen where the user starts again.
+
+## Who is protected
+
+The adapter does not decide which accounts are in the bunker. You do, with a `protect` function:
+by the user's choice, or by balance. Keep your list signed too, and read a list that does not
+verify as "every account is protected".
+
+<Snippet file="extension-kit/src/bunker.ts" region="safe" />
+
+`exposureKey` is one value per key: the same for an EVM address on every network, and for a
+TON address in its raw (`0:ab…`) and friendly (`UQ…`) forms.
+
+**The way out is this list.** Bunker mode keeps no state of its own that could lock funds. When
+your own screen takes an account off the list, the next request finds it unprotected: it signs,
+connects and sends like any other account, and you can sweep it. No site can do this, because
+the request router has no method that reaches your list.
+
+## Wire it in
+
+<Snippet file="extension-kit/src/bunker.ts" region="bunker" />
+
+<Snippet file="extension-kit/src/bunker.ts" region="router" />
+
+An extension uses a key in two places. The adapter guards both, and each writes the journal
+before the key signs:
+
+| Place | Guard | What goes through it |
+|---|---|---|
+| The account a keyring handle opens | `bunker.keyring(keyring)` | Every chain and every method that signs: your Send, the swap engine, Earn modules, and the providers you write for Solana, TON Connect, Tron, Bitcoin, NEAR and WalletConnect |
+| The signer of `createSignHandler` | `bunker.signerFor(signerFor)` | `personal_sign`, typed data and `eth_sendTransaction` from sites: the only signatures the kit itself calls a key for |
+
+Use the keyring `createBunker` returns everywhere, and hand the raw one to nothing else. A
+router you write next year then cannot get a key that skips the journal. The guarded keyring
+is [`applyPolicies`](/concepts/policies/) with `bunkerPolicies`; pass your own policies as the
+second argument of `bunker.keyring` and they apply after the bunker rules.
+
+If your `signerFor` opens its key through the guarded keyring, as the
+[extension guide](/guides/extension-kit/) does, both guards run for a dApp signature. The journal
+entry is one; in `warn` mode you are told twice, once that a site asked and once what it asked
+for.
+
+There is no single point below these two. The kit holds no key outside the sign handler, and the
+vault only sees that a secret was read, not what it is used for. Our build fails when the
+keyring, the signer or the permission store gains a public method the adapter does not
+classify.
+
+When the journal cannot be saved, nothing is signed. `ledgerFailure: 'continue'` lets an account
+that is not protected go on and tells `onLedgerError`; in `enforce` mode a protected account is
+always refused.
+
+## What a protected account can do
+
+| It is asked to… | Result |
+|---|---|
+| connect to a site, or sign anything for one | `dapp-request` |
+| sign a message or typed data (a permit, a gasless order) | `off-chain-signature` |
+| approve or revoke | `not-a-sweep` |
+| call a contract | `unsealed-destination` at the keyring account, `not-a-sweep` at the sign handler |
+| send to an address that is not sealed and its own | `unsealed-destination` |
+| send part of its balance | `partial-spend` |
+| sweep everything to a sealed address of the same wallet, from your own screen | Signed, after the journal is written |
+
+The refusal is a `BunkerViolationError` with `rule` and a `message` you can show. A swap or an
+Earn plan fails at its first operation, after its sheet. Refuse it earlier:
+
+```ts
+await bunker.check({ kind: 'other', what: 'swap', chain: plan.fromChain, from: account }) // before reviewSwapPlan
+```
+
+`mode: 'warn'` refuses nothing and hides nothing. `onWarning` gets the rule `enforce` would have
+used, and the journal is still written. Use it to show users what Bunker mode would change
+before you turn it on.
+
+## Hidden from sites
+
+A protected account is in no list a site gets:
+
+- `bunker.accounts` keeps it out of `eth_accounts`, out of the connect sheet, and out of the
+  check every signing request passes.
+- `bunker.permissions(store)` is the permission store as sites may see it. Reads leave protected
+  accounts out of every list: EVM, Solana, TON, Tron, Bitcoin, NEAR. `grant`, `connect` and
+  `connectChain` refuse one. Give this view, not the store, to the router and to your own
+  providers.
+
+A site that asks for a protected account gets the answer it would get for an account it was
+never granted (`4100`), so it cannot tell a protected account from one that is not there. Keep
+it that way in your own providers: never pass the message of a `BunkerViolationError` to a page.
+
+When the active account is protected, the connect sheet gets an empty account list. Offer the
+user another account there, or decline.
+
+The stored grant is not rewritten. An account that becomes protected stops being shown at once,
+and is shown again to the same sites when it leaves the bunker. Tell the pages when you protect
+an account:
+
+<Snippet file="extension-kit/src/bunker.ts" region="protect" />
+
+### Your own providers
+
+The kit routes EVM requests. The Solana, TON Connect, Tron, Bitcoin and NEAR providers are your
+code, and three rules cover them:
+
+1. **Keys from the guarded keyring.** Every signature is then in the journal, and a protected
+   account refuses it.
+2. **Grants through the view.** What your provider reads from `permissions.get(origin)` has no
+   protected account in it.
+3. **Store the grant before you answer a connection.** A TON Connect reply hands the site the
+   public key and the wallet's StateInit; a Bitcoin connection hands out the public key of each
+   address. The view writes that to the journal (`dapp-session`) before the grant is stored.
+
+<Snippet file="extension-kit/src/bunker.ts" region="ton-connect" />
+
+| Chain | What a connection shows | In the journal |
+|---|---|---|
+| EVM, Tron | The address (a hash of the key) | No |
+| TON | The public key | Yes |
+| Bitcoin | The public key of each address | Yes |
+| Solana, NEAR | The address, which is the key: these accounts cannot be sealed | No |
+
+Change the list with `sessionExposesKey` if your provider differs. For a key that never passes
+the keyring (a hardware signer), call `await bunker.admit(request)` before it signs.
+
+## Sweep to a sealed address
+
+A sealed address is one of the wallet's own that the chain has never seen and the journal does
+not list. `nextSealedIndex` from `@anywalletkit/bunker` finds the first one; your
+`isSealedDestination` says yes to it, and `isFullSweep` says whether the send leaves nothing of
+its asset behind. When your `isUsed` cannot reach the chain, answer `undefined`: the search stops
+with a `SealedIndexError` (`code: 'cannot-tell'`) instead of picking an address it knows nothing
+about.
+
+<Snippet file="extension-kit/src/bunker.ts" region="sweep" />
+
+The journal is written before the account signs. If the send then fails, the key stays marked
+exposed, never the other way round.
+
+The sign handler's guard reads no calldata, so for it only a native send without data can be a
+sweep. Sweep tokens through the keyring account (`account.transfer`), as above: there the kit
+reads who the transfer pays.
+
+## Scan
+
+<Snippet file="extension-kit/src/bunker.ts" region="scan" />
+
+Each account comes back `sealed`, `exposed`, `unsealable` (Solana, NEAR, Taproot) or `unknown`.
+`codes` says why, for your own text and styling: how the key was exposed (`transaction`,
+`message`, `typed-data`, `dapp-session`, `on-chain`), or why nothing is known (`no-probe`: you
+gave no probe for that chain; `probe-failed`: the chain did not answer). `reasons` holds the
+default English sentence of each code, and `firstExposedAt` the time the journal first knew.
+The EVM check reads the pending nonce on every network you name,
+through your own RPC. One key is one address on all EVM networks, so name every network the
+user may have used: a network you leave out is not asked. A network that does not answer makes
+the result `unknown`, never `sealed`.
+
+:::note[Privacy]
+A scan asks an RPC about every address, which links them at that provider. Scan when the user
+asks, and through the user's own RPC where that matters.
+:::
+
+## What you still build
+
+- The screens: the scan result, "protect this account", "move to safety", and the notice when a
+  request was refused.
+- Your list of protected accounts, and `isSealedDestination` / `isFullSweep` over your own
+  balance reads.
+- The providers for the chains you support, following the three rules above.
+
+## Limits
+
+- `keyring.exportSecret` and `exportPrivateKey` hand out the secret itself. Nothing guards a key
+  after that.
+- Hidden means the wallet does not hand the account out. A site that learned the address
+  elsewhere still knows it.
+- The sweep transaction shows the key while it waits in the mempool.
+- Only an EVM probe ships with the scan. Bitcoin, Zcash, Tron and TON probes are planned; pass
+  your own with `probes`.

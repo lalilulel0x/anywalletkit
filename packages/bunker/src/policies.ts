@@ -1,30 +1,6 @@
 import type { Policies, WriteIntent } from '@anywalletkit/kit'
+import { BunkerViolationError, bunkerGate, type BunkerRequest, type BunkerRule } from './judge.js'
 import type { ExposureLedger, ExposureReason } from './ledger.js'
-
-/** Why Bunker mode refused a write. */
-export type BunkerRule =
-  /** A message or typed-data signature: it exposes the key and moves nothing to safety. */
-  | 'off-chain-signature'
-  /** An approval, a revoke or another transaction that is not a sweep. */
-  | 'not-a-sweep'
-  /** The destination could not be read. */
-  | 'unknown-destination'
-  /** A destination that is not a sealed address of this wallet. */
-  | 'unsealed-destination'
-  /** A send that leaves funds behind on a key the send itself exposes. */
-  | 'partial-spend'
-
-/** Thrown from the `confirm` hook in `enforce` mode; the kit signs nothing. */
-export class BunkerViolationError extends Error {
-  readonly rule: BunkerRule
-  readonly intent: WriteIntent
-  constructor(rule: BunkerRule, message: string, intent: WriteIntent) {
-    super(message)
-    this.name = 'BunkerViolationError'
-    this.rule = rule
-    this.intent = intent
-  }
-}
 
 /** Options for {@link bunkerPolicies}. */
 export interface BunkerOptions {
@@ -33,8 +9,12 @@ export interface BunkerOptions {
   /**
    * Is `address` a sealed address of this wallet: derived from the same seed, never used on-chain
    * and absent from the ledger? Use `nextSealedIndex` to pick one, or a vault address.
+   *
+   * Without it no address counts as sealed: every send of a protected account is an
+   * `unsealed-destination`, refused in `enforce` mode and reported in `warn` mode. An app that runs
+   * `warn` only can leave it out.
    */
-  isSealedDestination: (chain: string, address: string) => boolean | Promise<boolean>
+  isSealedDestination?: (chain: string, address: string) => boolean | Promise<boolean>
   /**
    * Does this send move the whole balance of its asset? A partial send exposes the key and leaves
    * the rest behind it. Without this check, `enforce` mode refuses every send of a protected account.
@@ -66,25 +46,15 @@ function reasonOf(intent: WriteIntent): ExposureReason {
   return 'transaction'
 }
 
-async function judge(intent: WriteIntent, options: BunkerOptions): Promise<[BunkerRule, string] | undefined> {
-  if (intent.message || intent.kind === 'message' || intent.kind === 'typedData' || intent.blindHash || reasonOf(intent) === 'typed-data') {
-    return ['off-chain-signature', 'This account is in Bunker mode. A message or typed-data signature would reveal its public key and move nothing to safety.']
-  }
-  if (intent.kind !== 'send') {
-    return ['not-a-sweep', `This account is in Bunker mode. Its only allowed transaction is a full sweep to a sealed address; this one is '${intent.kind}'.`]
-  }
-  if (intent.destinationUnknown || intent.destinations.length === 0) {
-    return ['unknown-destination', 'This account is in Bunker mode and the destination of this transaction could not be read.']
-  }
-  for (const destination of intent.destinations) {
-    if (!(await options.isSealedDestination(intent.chain, destination))) {
-      return ['unsealed-destination', `This account is in Bunker mode. ${destination} is not a sealed address of this wallet.`]
-    }
-  }
-  if (!options.isFullSweep || !(await options.isFullSweep(intent))) {
-    return ['partial-spend', 'This account is in Bunker mode. Sending part of the balance reveals the key and leaves the rest behind it; sweep everything.']
-  }
-  return undefined
+/**
+ * A kit write in the form the rules read ({@link BunkerRequest}): a message or typed-data signature, a `send`
+ * with its destinations, or `other` (an approval, a revoke) named by the kit's kind.
+ */
+export function bunkerRequestOf(intent: WriteIntent): BunkerRequest {
+  const reason = reasonOf(intent)
+  const offChain = intent.message || intent.kind === 'message' || intent.kind === 'typedData' || intent.blindHash === true || reason === 'typed-data'
+  const kind = offChain ? (reason === 'message' ? 'message' : 'typed-data') : intent.kind === 'send' ? 'send' : 'other'
+  return { kind, chain: intent.chain, from: intent.from, destinations: intent.destinations, destinationUnknown: intent.destinationUnknown, what: intent.kind }
 }
 
 /**
@@ -109,23 +79,26 @@ export function bunkerPolicies(ledger: ExposureLedger, options: BunkerOptions): 
   return {
     ...inner,
     async confirm(intent: WriteIntent): Promise<boolean> {
-      const guarded = await options.protect(intent)
-      if (guarded) {
-        const refused = await judge(intent, options)
-        if (refused) {
-          if (mode === 'enforce') throw new BunkerViolationError(refused[0], refused[1], intent)
-          await options.onWarning?.(refused[0], refused[1], intent)
-        }
+      const request = bunkerRequestOf(intent)
+      const isFullSweep = options.isFullSweep
+      const gate = bunkerGate(ledger, {
+        protect: () => options.protect(intent),
+        ...(options.isSealedDestination ? { isSealedDestination: options.isSealedDestination } : {}),
+        ...(isFullSweep ? { isFullSweep: () => isFullSweep(intent) } : {}),
+        mode,
+        ...(options.ledgerFailure ? { ledgerFailure: options.ledgerFailure } : {}),
+        onLedgerError: (error) => options.onLedgerError?.(error, intent),
+        ...(options.now ? { now: options.now } : {}),
+      })
+      const { guarded, refusal } = await gate.judge(request)
+      if (refusal) {
+        if (mode === 'enforce') throw new BunkerViolationError(refusal.rule, refusal.message, request, intent)
+        await options.onWarning?.(refusal.rule, refusal.message, intent)
       }
       if (typeof inner.confirm === 'function' && !(await inner.confirm(intent))) return false
-      // Write-ahead: from here the kit signs. Record first, so a crash cannot leave a signed
+      // Write-ahead: from here the kit signs. The gate records first, so a crash cannot leave a signed
       // transaction behind a key the ledger still calls sealed.
-      try {
-        await ledger.record({ chain: intent.chain, address: intent.from, reason: reasonOf(intent), at: (options.now ?? Date.now)() })
-      } catch (error) {
-        if ((guarded && mode === 'enforce') || (options.ledgerFailure ?? 'refuse') === 'refuse') throw error
-        await options.onLedgerError?.(error, intent)
-      }
+      await gate.record(request, guarded, reasonOf(intent))
       return true
     },
   }

@@ -51,6 +51,7 @@ pnpm add @anywalletkit/extension-kit @anywalletkit/core @anywalletkit/keyring
 | SIWE | `parseSiwe`, `siweProblems`, `describeSiwe`, `siweCrossSite` | EIP-4361 sign-in messages: domain vs. the asking site (`crossSite`), address, chain, expiry, nonce (warnings); bidi / zero-width characters refused |
 | Address poisoning | `lookalikeOf`, `RecipientBook` | warns when a new recipient imitates one the user confirmed |
 | WebAuthn | `verifyAssertion`, `approvalChallenge`, `derToRaw`, `rawToDer` | ES256 assertion check for "passkey on every signature"; the worker never trusts the page's word |
+| Bunker mode (experimental, separate entry `@anywalletkit/extension-kit/bunker`) | `extensionBunker`, `bunkerLedgerStorage`, `evmExposureProbe` | the exposure journal, the exposure scan and protected accounts that sites cannot see; see [Bunker mode](#bunker-mode-experimental) |
 
 ## Security model (summary)
 
@@ -120,6 +121,120 @@ What stays the wallet's job: the extension-page CSP (`script-src 'self'`, no
 remote images), a host allowlist for the worker's `fetch`, isolating third-party
 network SDKs (WalletConnect, Omniston) in a sandbox page, the reproducible
 release build and the store account.
+
+## Bunker mode (experimental)
+
+`@anywalletkit/extension-kit/bunker` brings [`@anywalletkit/bunker`](https://www.npmjs.com/package/@anywalletkit/bunker)
+to an extension: a journal of every signature the wallet makes, a scan that says which keys are still
+unseen, and protected accounts that sites cannot see and that sign one thing only, a full sweep to a
+sealed address of the same wallet. Like the package it builds on, it is experimental: the API may change
+in any release.
+
+It is a separate entry. The main entry does not import it, and its two packages are optional peers:
+
+```sh
+npm install @anywalletkit/bunker @anywalletkit/kit
+```
+
+```ts
+import { ExposureLedger, exposureKey } from '@anywalletkit/bunker'
+import { bunkerLedgerStorage, extensionBunker } from '@anywalletkit/extension-kit/bunker'
+
+// service worker, after unlock (the ledger's MAC needs the vault key)
+const ledgerStore = macJsonStorage(chromeJsonStorage(chrome.storage.local, 'my-wallet.bunker-ledger'), { label: 'bunker-ledger', key, versions })
+const ledger = await ExposureLedger.load(bunkerLedgerStorage(ledgerStore))
+const bunker = extensionBunker(ledger, {
+  protect: ({ chain, address }) => safe.has(exposureKey(chain, address)), // your own list of protected accounts
+  isSealedDestination: (chain, address) => mySealedAddresses.has(address),
+  isFullSweep: (sweep) => leavesNothingBehind(sweep),
+  own: (origin) => origin === myOwnOrigin,                                // your Send page, if it calls the sign handler
+})
+
+const keyring = bunker.keyring(await Keyring.load({ storage, secrets, chains })) // keep this one, drop the raw one
+const router = new RequestRouter({
+  permissions: bunker.permissions(permissions),   // also what your Solana / TON / Tron / Bitcoin / NEAR providers read
+  accounts: bunker.accounts(accounts),
+  sign: createSignHandler({ approvals, rpc, signerFor: bunker.signerFor(signerFor) }),
+  networks, approvals, rpc, emit,
+})
+const reports = await bunker.scan(scanAccounts, { networks, rpc, chains: ['eip155:1', 'eip155:8453'] })
+```
+
+**Where a key is used.** An extension uses a key in two places, and the adapter guards both:
+
+| Place | Guard | What goes through it |
+| --- | --- | --- |
+| The account a keyring handle opens | `bunker.keyring(keyring)` (or `bunker.account(account)`) | every chain family and every method that signs: your Send, the swap engine, Earn modules, your own providers for Solana, TON Connect, Tron, Bitcoin, NEAR and WalletConnect. It is `applyPolicies` with `bunkerPolicies` from the kit, so a method the policies cannot read is refused, not signed |
+| The `EvmSigner` of `createSignHandler` | `bunker.signerFor(signerFor)` | `personal_sign`, typed data and `eth_sendTransaction` from sites, the only signatures this kit calls a key for itself. `signerFor` now gets a third argument, `{ origin, request }` |
+
+Each records the signature in the ledger **before** the key signs. When the record cannot be saved,
+nothing is signed (`ledgerFailure: 'continue'` lets an account that is not protected go on and tells
+`onLedgerError`). There is no single point below these two: the kit holds no key outside
+`createSignHandler`, and the vault only sees "a secret was read", not what it is used for. The build
+fails when the keyring, the signer or the permission store gains a public method the adapter does not
+classify, and the tests fail with it.
+
+**A protected account** (your `protect` predicate says so) in `enforce` mode, the default:
+
+| It is asked to… | Result |
+| --- | --- |
+| connect to a site, or sign anything for one | `dapp-request`; the site is answered as if it had never been connected |
+| sign a message or typed data (a permit, a gasless order) | `off-chain-signature` |
+| approve, revoke | `not-a-sweep` |
+| call a contract | `unsealed-destination` at the keyring account, `not-a-sweep` at the sign handler |
+| send to an address that is not sealed and its own | `unsealed-destination` |
+| run a swap or an Earn plan | each operation by its rule above; `bunker.check` refuses the plan before its sheet (`not-a-sweep`) |
+| send part of its balance | `partial-spend` |
+| sweep everything to a sealed address of the same wallet, from the wallet's own screen | signed, after the ledger is written |
+
+The refusal is a `BunkerViolationError` with the rule. `bunker.check(request)` gives the same answer
+before a sheet opens (`{ kind: 'other', what: 'swap', chain, from }` before `reviewSwapPlan`).
+`mode: 'warn'` refuses and hides nothing: `onWarning` is told the rule, and the ledger is still written.
+
+**Hidden from sites.** `bunker.accounts` keeps a protected account out of `eth_accounts`, the connect
+sheet and the signing check. `bunker.permissions(store)` is the permission store as sites may see it:
+`get`, `list`, `onChange` and what the writes return leave protected accounts out of every list (EVM,
+Solana, TON, Tron, Bitcoin, NEAR); `grant`, `connect` and `connectChain` refuse one. Hand this view,
+not the store, to the router and to your own providers. The stored grant is not rewritten, so an
+account that becomes protected later stops being shown at once, and is shown again to the same sites
+when it leaves the bunker; `bunker.hiddenGrants(store)` lists those grants for your own screen. A TON
+Connect or Bitcoin connection hands the site the public key, so the view writes it to the ledger
+(`dapp-session`) before the grant is stored: store the grant first, then answer the site.
+
+**Storage.** The ledger holds no secret, but an entry removed, or an older list put back, would turn an
+exposed key into a "sealed" one. Keep it where the kit keeps state a page must not edit: a
+`macJsonStorage` store with your `storageVersionLedger`. `bunkerLedgerStorage` then loads only a value
+that verifies and throws `BunkerLedgerError` (`no-key`, `unsigned`, `invalid`, `stale`, `malformed`)
+for anything else; it never loads a refused ledger as an empty one. Starting a new journal is your own
+write (`store.write([])`) after the user was told. Keep your list of protected accounts in such a
+store too, and read a list that does not verify as "every account is protected".
+
+**The way out.** Bunker mode keeps no state of its own that could lock funds. Who is protected is your
+predicate: when your own screen takes an account off your list, the next request finds it unprotected
+and it signs, connects and sends like any other; then sweep it. No site can do this: the request
+router has no method that reaches the predicate. If the ledger's storage is broken for good, take the
+account out of the bunker and set `ledgerFailure: 'continue'`.
+
+**Limits.**
+
+- The sign handler's guard reads no calldata: for it only a native send without data can be a sweep. A
+  protected account sweeps tokens through its keyring account (`account.transfer`), where the kit
+  reads who the transfer pays.
+- A key that never passes the keyring (a hardware signer) is not seen: call `bunker.admit(request)`
+  before it signs.
+- `keyring.exportSecret` / `exportPrivateKey` hand out the secret itself. Nothing guards a key after that.
+- Hidden means the wallet does not hand the account out. A site that learned the address elsewhere
+  still knows it.
+- Only an EVM probe ships with the scan; every network you name learns every address scanned.
+
+`bunker.scan` reports carry `codes` beside the sentences (how a key was exposed, or `no-probe` /
+`probe-failed` when nothing is known) and `firstExposedAt`. `isSealedDestination` is optional: a
+wallet that runs `warn` only can leave it out; in `enforce` every send of a protected account is
+then refused.
+
+What you build: the screens (the scan result, "protect this account", "move to safety", the notice
+when a request was refused), your list of protected accounts, and `isSealedDestination` /
+`isFullSweep` over your own balance reads.
 
 ## Using the chrome adapters
 

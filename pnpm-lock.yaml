@@ -191,6 +191,9 @@ importers:
 
   examples/extension-kit:
     dependencies:
+      '@anywalletkit/bunker':
+        specifier: workspace:*
+        version: link:../../packages/bunker
       '@anywalletkit/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -200,6 +203,9 @@ importers:
       '@anywalletkit/keyring':
         specifier: workspace:*
         version: link:../../packages/keyring
+      '@anywalletkit/kit':
+        specifier: workspace:*
+        version: link:../../packages/kit
       '@anywalletkit/wallet-evm':
         specifier: workspace:*
         version: link:../../packages/wallet-evm
@@ -826,6 +832,30 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
     devDependencies:
+      '@anywalletkit/bunker':
+        specifier: workspace:*
+        version: link:../bunker
+      '@anywalletkit/conformance':
+        specifier: workspace:*
+        version: link:../conformance
+      '@anywalletkit/kit':
+        specifier: workspace:*
+        version: link:../kit
+      '@anywalletkit/wallet-btc':
+        specifier: workspace:*
+        version: link:../wallet-btc
+      '@anywalletkit/wallet-near':
+        specifier: workspace:*
+        version: link:../wallet-near
+      '@anywalletkit/wallet-solana':
+        specifier: workspace:*
+        version: link:../wallet-solana
+      '@anywalletkit/wallet-tron':
+        specifier: workspace:*
+        version: link:../wallet-tron
+      '@anywalletkit/wallet-zcash':
+        specifier: workspace:*
+        version: link:../wallet-zcash
       viem:
         specifier: ^2.57.16
         version: 2.57.16(typescript@5.9.3)(zod@4.6.7)

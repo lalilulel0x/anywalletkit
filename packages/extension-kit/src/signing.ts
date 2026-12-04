@@ -107,11 +107,23 @@ export interface EvmSigner {
   signTransaction(tx: { chainId: number; nonce: number; to: string; value: bigint; data: string; gasLimit: bigint; maxFeePerGas?: bigint; maxPriorityFeePerGas?: bigint; gasPrice?: bigint }): Promise<string>
 }
 
+/** What a key is about to be opened for: the third argument of {@link SignDeps.signerFor}. */
+export interface SignContext {
+  /** The origin that asked: the browser's, a transport pseudo-origin (`wc:<topic>`), or the wallet's own page. */
+  origin: string
+  /** The classified request the user approved. */
+  request: SignRequestInfo
+}
+
 export interface SignDeps {
   approvals: ApprovalQueue
   rpc(network: EvmNetwork, method: string, params: unknown[]): Promise<unknown>
-  /** Opens the key for `address`; `dispose()` zeroizes it. */
-  signerFor(address: string, network: EvmNetwork): Promise<{ signer: EvmSigner; dispose(): void }>
+  /**
+   * Opens the key for `address`; `dispose()` zeroizes it. `context` says what the key is opened for (the asking
+   * origin and the request the user approved): a signer that keeps a journal or rules of its own reads it, any
+   * other ignores it.
+   */
+  signerFor(address: string, network: EvmNetwork, context?: SignContext): Promise<{ signer: EvmSigner; dispose(): void }>
   /** Review data for the window (errors inside are the wallet's to swallow → `null`). */
   preview?(input: { network: EvmNetwork; request: SignRequestInfo; accounts: string[] }): Promise<unknown>
   /** Tip floor per chain id in wei (default 0.1 gwei everywhere). */
@@ -401,7 +413,7 @@ export function createSignHandler(deps: SignDeps): NonNullable<RouterDeps['sign'
           // A lower cap than the one approved needs no second sheet: the user pays at most what they saw.
           const fresh = withFees(network.chainId, nonce, big(shown.gasLimit), fees)
           if (overpriced(shown, fresh)) shown = fresh
-          const handle = await deps.signerFor(info.account, network)
+          const handle = await deps.signerFor(info.account, network, { origin, request: info })
           let raw: string
           try {
             raw = await handle.signer.signTransaction({
@@ -418,7 +430,7 @@ export function createSignHandler(deps: SignDeps): NonNullable<RouterDeps['sign'
       })
     }
 
-    const handle = await deps.signerFor(info.account, network)
+    const handle = await deps.signerFor(info.account, network, { origin, request: info })
     try {
       switch (info.kind) {
         case 'sign-message':
