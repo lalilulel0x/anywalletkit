@@ -1040,6 +1040,9 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
     devDependencies:
+      '@anywalletkit/conformance':
+        specifier: workspace:*
+        version: link:../conformance
       '@anywalletkit/networks':
         specifier: workspace:*
         version: link:../networks

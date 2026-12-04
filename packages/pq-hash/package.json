@@ -36,6 +36,7 @@
     "@noble/hashes": "^2.4.0"
   },
   "devDependencies": {
+    "@anywalletkit/conformance": "workspace:*",
     "@anywalletkit/networks": "workspace:*",
     "@types/node": "^22",
     "vitest": "^5.1.0"
