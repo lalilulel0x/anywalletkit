@@ -93,8 +93,8 @@ uniswapProvider({rpcUrls, v4: "all", maxPriceImpactBps: 500}) // or "native-in";
   is for a provider running in the app itself.
 - A v4 deadline is at most 600 s ahead whatever `deadlineSeconds` says (the bound the pins hold it to, with 60 s of
   clock skew; `uniswapPinsWith({clockSkewSeconds})` allows more).
-- The local provider declares `ownGasEstimate`: the engine sends each Uniswap call with the account's own estimate
-  (Monad charges the gas limit, not the gas used).
+- The local provider declares `ownGasEstimate`: the engine sends each Uniswap call with a limit built on the
+  account's own estimate, `estimate × 1.3 + 100 000` (Monad charges the gas limit, not the gas used).
 
 On Monad, 62,000 MON → AUSD pays about 1 AUSD on v3 and about 670 AUSD on v4 (the hookless MON → USDC → AUSD route).
 
@@ -388,6 +388,10 @@ const kyber = kyberswapProvider({ apiKey: process.env.KYBERSWAP_API_KEY, rpcUrls
 - **Simulated first.** A native input is simulated with a balance override. A token input's approval
   and swap run as one simulated block before any approval is sent, so a route that reverts never
   costs the user an approval. Execution needs `rpcUrls` for the chain.
+- **Gas limit.** The swap is dry-run from the account right before broadcast and sent with
+  `max(the account's estimate, the build's gas) × 1.3 + 100 000`, at most 10,000,000 (30,000,000 on Monad). KyberSwap's figure is
+  a floor, never a ceiling. The wallet's own estimate with its usual 1.2 headroom ran out of gas on routes
+  through oracle-priced pools (Ethereum, 2026-12-04).
 - **Price impact.** `providerData.priceImpactBps` comes from KyberSwap's own USD valuation, so the
   router can warn about a bad route even when your app has no price for the tokens.
 - `destAmount` is KyberSwap's quote, a ceiling: executed outputs come a few basis points under it, and

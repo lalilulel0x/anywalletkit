@@ -104,8 +104,15 @@ export interface IWalletAccountReadOnly {
    * cannot read token metadata leave it out.
    */
   getTokenInfo?(token: string): Promise<TokenInfo>
-  /** Network fee the transaction would pay, in native base units. Nothing is signed. */
-  quoteSendTransaction(tx: unknown): Promise<{ fee: bigint }>
+  /**
+   * Network fee the transaction would pay, in native base units. Nothing is signed.
+   *
+   * `gas`, where the chain counts gas: the gas units `fee` prices — the transaction's own gas limit, else the network's
+   * estimate of it, without headroom (wallet-evm reports it). Chain packages that do not report it leave it out; a
+   * caller that builds a gas limit on it (the swap engine's `ownGasEstimate` calls) falls back to the account's own
+   * estimate at send.
+   */
+  quoteSendTransaction(tx: unknown): Promise<{ fee: bigint; gas?: bigint }>
   /** Network fee a {@link TransferOptions} transfer would pay, in native base units. */
   quoteTransfer(options: TransferOptions): Promise<{ fee: bigint }>
   /** The receipt of a transaction, or `undefined` while it is not yet included. */

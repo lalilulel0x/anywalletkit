@@ -62,8 +62,9 @@ returns is checked on the device against the pinned router and the app's own req
   allowance is already there — so a route that reverts never asks for an approval. A wallet without the input, or an
   RPC without `eth_simulateV1` (Monad, Avalanche, HyperEVM on 2026-11-25), skips that early check
   (`providerData.simulated: "none"`). Every swap is simulated again from the account at the latest block right before
-  signing (`preflightDeposit`). A revert, or no RPC answering, refuses the swap — nothing is sent unsimulated. Gas is
-  the account's own estimate of the exact call (`ownGasEstimate`).
+  signing (`preflightDeposit`). A revert, or no RPC answering, refuses the swap — nothing is sent unsimulated. The
+  gas limit is built on the account's own estimate of the exact call (`ownGasEstimate`): `max(estimate, build gas) ×
+  1.3 + 100 000`, see "Gas" below.
 - Token inputs approve exactly the amount to the router (the engine default), spent in the same transaction.
 - KyberSwap's own USD values of the input and the output (`amountInUsd` / `amountOutUsd`) reach the router's
   `quoteValues` as `providerData.priceImpactBps` — the value lost to pool impact and pool fees — so a near-total loss
@@ -190,9 +191,35 @@ the execution quote, asking without RFQ, may not reach.
 Every quote, dry or for execution, carries `gasEstimate` = KyberSwap's `routeSummary.gas` from `GET /routes` (asked
 with `gasInclude=true`), `gasEstimateSource: "venue"`. It is there to compare routes (see protocol-swap2-core, "Gas:
 `gasEstimate` vs `gasLimit`"): a dry quote has no transaction, so before this the router could only assume a gas limit
-for it. Nothing in execution reads it: the swap still goes out with the account's own estimate of the exact call
-(`ownGasEstimate`), and the transaction carries no gas limit. It counts the swap call only, no approval. A route that
-states no gas (or 0) gives a quote without one.
+for it. It counts the swap call only, no approval. A route that states no gas (or 0) gives a dry quote without one;
+an execution quote then takes the build's `gas` instead, when that is a valid figure.
+
+## Gas: the limit the swap is sent with
+
+The execution quote carries the build's `gas` as `txRequest.venueGas` (a decimal string from 21 000 to
+10 000 000; anything else is left out, never refused), and the transaction carries no `gasLimit`. Right before the
+broadcast the engine dry-runs the exact call from the account (`ownGasEstimate`) and sends it with
+`max(the account's estimate, venueGas) × 1.3 + 100 000`, at most 10 000 000 (30 000 000 on Monad; above it the swap is refused,
+`policy_refused`); the native-gas check prices that limit. KyberSwap's figure is a floor, never a ceiling: it can
+raise the limit, never lower it below the account's estimate. An account that does not report its estimate
+(`quoteSendTransaction` without `gas`) sends with its own estimate, as before. A remote stub with `kyberPins` declares
+`ownGasEstimate` too, and a swap2 server carries `venueGas` in the sealed quote.
+
+Why (2026-12-04, Ethereum, 19 WETH → USDC through MetaAggregationRouterV2, three execution quotes in a row): the
+routes went through many oracle-priced PMM pools, whose gas moves between the estimate and inclusion, and the router's
+catch turns an out-of-gas inside the executor into a plain "Call failed".
+
+| Transaction | Sent with (the wallet's estimate × 1.2) | Gas used | Result | The new rule from that estimate alone |
+|---|---|---|---|---|
+| 0x4da3fd71… | 1 187 136 (989 280) | 1 152 501 | out of gas | 1 386 064 |
+| 0x05151ebb… | 2 882 809 (2 402 341) | 2 762 524 | out of gas | 3 223 044 |
+| 0x6fc9f8ac… | 4 316 655 (3 597 212) | 2 864 620 | success | 4 776 376 |
+
+For the first one the build's `gas` decides: the new limit reaches the 2 864 620 the successful route used when that
+figure is at least 2 126 631. A fresh build of the same swap (19 WETH → USDC, 2026-12-04, a public WETH holder as
+sender) stated 1 949 706 (RFQ excluded, as the module asks; limit 2 634 618) and 2 241 582 (all sources; limit
+3 014 057). The first route's own figure is not recoverable and its calldata was about half the size of the
+successful one (7.5 kB against 15.8 kB), so what it needed is not known.
 
 What KyberSwap's figure is: its own model of the route's gas, not a simulation. The build answers the same number
 (`gas` of `POST /route/build` equalled `routeSummary.gas` in all 16 recordings), and routine routes land on round model

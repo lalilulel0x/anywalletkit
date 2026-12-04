@@ -98,6 +98,12 @@ export interface RemoteProviderOptions {
    */
   exactAllowanceOnly?: (chain: string) => boolean;
   /**
+   * Declare `ownGasEstimate` on the stub (shipped with the pins: `kyberPins`): the engine dry-runs its EVM calls from
+   * the account right before broadcast and sends them with a limit from the account's own estimate (at least the
+   * backend's `venueGas`), never with a gas limit the backend quoted. The app's answer, not the server's.
+   */
+  ownGasEstimate?: boolean;
+  /**
    * Allow a non-https absolute `baseUrl` (local development only). Quotes, builds and typed orders travel this
    * channel; over plain http anyone on the path can rewrite them (scan 2026-10-27 modules, F4).
    */
@@ -303,6 +309,7 @@ export function remoteProvider(opts: RemoteProviderOptions): CrossChainProvider 
     ...(opts.callTargets ? {callTargets: opts.callTargets} : {}),
     ...(opts.spenders ? {spenders: opts.spenders} : {}),
     ...(opts.exactAllowanceOnly ? {exactAllowanceOnly: opts.exactAllowanceOnly} : {}),
+    ...(opts.ownGasEstimate === true ? {ownGasEstimate: true} : {}),
   };
 }
 

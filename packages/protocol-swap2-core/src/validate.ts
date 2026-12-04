@@ -1,4 +1,4 @@
-import type {CrossChainProvider, GasEstimateSource, Quote, QuoteParams} from "./types.js";
+import type {CrossChainProvider, GasEstimateSource, Quote, QuoteParams, UnsignedTx} from "./types.js";
 import type {Swap2RefusalReason} from "./errors.js";
 
 /** Every {@link GasEstimateSource}, in the order the type lists them. */
@@ -26,6 +26,50 @@ export function gasEstimateProblem(q: Pick<Quote, "gasEstimate" | "gasEstimateSo
   const limit = q.txRequest?.gasLimit;
   if (limit !== undefined && /^[0-9]+$/.test(limit) && units > BigInt(limit)) return `gasEstimate ${estimate} is above txRequest.gasLimit ${limit}`;
   return null;
+}
+
+/** The smallest {@link UnsignedTx.venueGas} taken: a plain transfer's 21 000. */
+export const VENUE_GAS_MIN = 21_000n;
+/**
+ * The largest gas limit the engine sends an {@link CrossChainProvider.ownGasEstimate} call with, and the largest
+ * {@link UnsignedTx.venueGas} taken: 10 000 000. A call whose limit ({@link ownGasLimit}) comes out above it is refused
+ * (`policy_refused`), nothing sent.
+ */
+export const OWN_GAS_LIMIT_MAX = 10_000_000n;
+/**
+ * Chains whose swaps legitimately need more than {@link OWN_GAS_LIMIT_MAX}: their own per-transaction gas limit. Monad
+ * (143): colder storage and account access cost more, its transaction gas limit is 30 000 000 (docs.monad.xyz), and the
+ * 0x and Uniswap modules already allow swaps above 10 000 000 there.
+ */
+const OWN_GAS_LIMIT_MAX_BY_CHAIN: Readonly<Record<string, bigint>> = Object.freeze({"eip155:143": 30_000_000n});
+/** The largest gas limit an {@link CrossChainProvider.ownGasEstimate} call is sent with on `chain` (CAIP-2). */
+export function ownGasLimitMax(chain: string): bigint {
+  return Object.prototype.hasOwnProperty.call(OWN_GAS_LIMIT_MAX_BY_CHAIN, chain) ? OWN_GAS_LIMIT_MAX_BY_CHAIN[chain]! : OWN_GAS_LIMIT_MAX;
+}
+/** The multiplier of {@link ownGasLimit}, in percent: × 1.3. */
+export const OWN_GAS_HEADROOM_PERCENT = 130n;
+/** The gas {@link ownGasLimit} adds on top of the multiplied figure: 100 000. */
+export const OWN_GAS_HEADROOM_EXTRA = 100_000n;
+
+/**
+ * A venue's stated gas as {@link UnsignedTx.venueGas} takes it: a decimal string of digits, no leading zero, from
+ * {@link VENUE_GAS_MIN} to {@link OWN_GAS_LIMIT_MAX}. Anything else — a number, hex, a figure out of range — is not a
+ * venue gas figure, and the engine (and a swap2 server) ignores it.
+ */
+export function validVenueGas(value: unknown): value is NonNullable<UnsignedTx["venueGas"]> {
+  return typeof value === "string" && /^[1-9][0-9]{4,7}$/.test(value) && BigInt(value) >= VENUE_GAS_MIN && BigInt(value) <= OWN_GAS_LIMIT_MAX;
+}
+
+/**
+ * The gas limit an {@link CrossChainProvider.ownGasEstimate} call is sent with: `max(estimate, venueGas) × 1.3 + 100 000`,
+ * rounded up. `estimate` is the account's own estimate of the exact call (its dry run); `venueGas` the venue's figure
+ * ({@link UnsignedTx.venueGas}), a floor that can only raise the limit, never lower it below the estimate. The headroom
+ * covers what moves between the estimate and inclusion (oracle-priced pools, gas-dependent code paths). The caller
+ * refuses a result above {@link ownGasLimitMax} for the chain.
+ */
+export function ownGasLimit(estimate: bigint, venueGas?: bigint): bigint {
+  const base = venueGas !== undefined && venueGas > estimate ? venueGas : estimate;
+  return (base * OWN_GAS_HEADROOM_PERCENT + 99n) / 100n + OWN_GAS_HEADROOM_EXTRA;
 }
 
 /**

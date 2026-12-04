@@ -1,7 +1,7 @@
 import type {Asset, CrossChainProvider, GasEstimateSource, IntentRef, Quote, QuoteParams, TxRequest, UnsignedTx} from "./types.js";
 import {redactUrls} from "./util.js";
 import {refusalInfo, refusalOf, withReason, type Swap2RefusalInfo} from "./errors.js";
-import {GAS_ESTIMATE_SOURCES, quoteRejection, validBlockNumber, validQuote, validRouteId} from "./validate.js";
+import {GAS_ESTIMATE_SOURCES, quoteRejection, validBlockNumber, validQuote, validRouteId, validVenueGas} from "./validate.js";
 
 /**
  * The server side of {@link remoteProvider}: runs real providers behind your backend so API
@@ -475,6 +475,9 @@ function txRequest(v: unknown): TxRequest {
     out.chainId = id;
   }
   if (t.gasLimit !== undefined) out.gasLimit = digits(t.gasLimit, "quote.txRequest.gasLimit", 80);
+  // A floor for an ownGasEstimate call's limit, never a limit: carried (and sealed) when it is a valid figure, dropped
+  // otherwise, as the engine would ignore it.
+  if (validVenueGas(t.venueGas)) out.venueGas = t.venueGas;
   if (t.approvalAddress !== undefined) out.approvalAddress = str(t.approvalAddress, "quote.txRequest.approvalAddress", 200);
   if (t.serializedTx !== undefined) out.serializedTx = str(t.serializedTx, "quote.txRequest.serializedTx", 2_000_000);
   if (t.nativeFee !== undefined) out.nativeFee = digits(t.nativeFee, "quote.txRequest.nativeFee", 80);
@@ -493,6 +496,7 @@ function unsignedTx(v: unknown): UnsignedTx {
     out.memoEncoding = t.memoEncoding;
   }
   if (t.chainId !== undefined) out.chainId = num(t.chainId, "tx.chainId", 1);
+  if (validVenueGas(t.venueGas)) out.venueGas = t.venueGas;
   return out;
 }
 

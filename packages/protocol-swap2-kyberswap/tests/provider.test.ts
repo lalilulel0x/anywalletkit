@@ -288,5 +288,7 @@ describeProtocolBehaviour("protocol-swap2-kyberswap", {
   fixtures: [
     {name: "USDC → WETH (exact approve to the router, then swap)", options: {fromToken: "USDC", toToken: WETH, toChain: 8453, recipient: ME, fromTokenAmount: 1_000_000_000n, minAmountOut: 390_000_000_000_000_000n}, fetch: stub(), account: {address: ME, chain: "eip155:8453"}, own: [ME], spender: KYBER_ROUTER_V2, sourceToken: USDC, decode: kyberReceiver},
     {name: "ETH → USDC (native value, no approval)", options: {fromToken: "ETH", toToken: USDC, toChain: 8453, recipient: ME, fromTokenAmount: 10n ** 18n, minAmountOut: 2_900_000_000n}, fetch: stub({out: 3_000_000_000n}), account: {address: ME, chain: "eip155:8453"}, own: [ME], callTargets: [KYBER_ROUTER_V2], decode: kyberReceiver},
+    // An account that reports its estimate (as wallet-evm does): the swap goes out with an explicit gas limit.
+    {name: "USDC → WETH, account reports its gas estimate (explicit limit)", options: {fromToken: "USDC", toToken: WETH, toChain: 8453, recipient: ME, fromTokenAmount: 1_000_000_000n, minAmountOut: 390_000_000_000_000_000n}, fetch: stub(), account: {address: ME, chain: "eip155:8453", gas: 600_000n}, own: [ME], spender: KYBER_ROUTER_V2, sourceToken: USDC, decode: kyberReceiver},
   ],
 });

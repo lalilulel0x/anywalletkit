@@ -9,7 +9,7 @@ import { createClient } from './client.js'
 import { TOKEN_INFO_SELECTORS, PROXY_SLOTS, decodeTokenString } from './token-info.js'
 import { UnsafeTransactionError } from './errors.js'
 import { ERC20_ABI } from './erc20.js'
-import type { EvmConfig, EvmReceipt, EvmTransaction, EvmTransferOptions, SimulationResult, TypedDataInput } from './types.js'
+import type { EvmConfig, EvmFeeQuote, EvmReceipt, EvmTransaction, EvmTransferOptions, SimulationResult, TypedDataInput } from './types.js'
 import { encodeTransfer } from './erc20.js'
 
 export const CAIP2_UNKNOWN = 'eip155:unknown'
@@ -318,9 +318,10 @@ export class WalletAccountReadOnlyEvm implements IWalletAccountReadOnly {
   /**
    * Upper-bound fee in wei: `gas × fee cap`, with the cap the transaction would be signed with —
    * its own `gasPrice` / `maxFeePerGas` when it sets one, else the network's (`gasPrice` on chains
-   * without EIP-1559).
+   * without EIP-1559). `gas` is the gas units priced: the transaction's own `gasLimit`, else the
+   * network's estimate (no headroom).
    */
-  async quoteSendTransaction(tx: EvmTransaction): Promise<{ fee: bigint }> {
+  async quoteSendTransaction(tx: EvmTransaction): Promise<EvmFeeQuote> {
     assertTxShape(tx)
     this.requireClient('quote send transaction operations')
     // The same fee fields the send signs (gasPrice on a chain without EIP-1559, see feeFields).
@@ -330,7 +331,7 @@ export class WalletAccountReadOnlyEvm implements IWalletAccountReadOnly {
       return 'gasPrice' in f ? f.gasPrice : f.maxFeePerGas
     }
     const [gas, rate] = await Promise.all([this.gasFor(tx), cap()])
-    return { fee: gas * rate }
+    return { fee: gas * rate, gas }
   }
 
   /**
@@ -360,8 +361,8 @@ export class WalletAccountReadOnlyEvm implements IWalletAccountReadOnly {
     }
   }
 
-  /** Network fee of a transfer, in wei. */
-  async quoteTransfer(options: EvmTransferOptions): Promise<{ fee: bigint }> {
+  /** Network fee of a transfer, in wei, and the gas units it prices. */
+  async quoteTransfer(options: EvmTransferOptions): Promise<EvmFeeQuote> {
     return this.quoteSendTransaction(transferTransaction(options))
   }
 

@@ -20,7 +20,7 @@ On npm: [@anywalletkit/conformance](https://www.npmjs.com/package/@anywalletkit/
 | `describeProtocolBehaviour` | a swap2 module run to the review gate: only own or declared recipients — also the ones inside router calldata and typed orders, which the fixture's `decode` reads — calls and native value only into declared contracts (`callTargets`, the spender, the source token), approvals exactly to the declared spender, amounts equal to the quote |
 | `describeActivitySuite` | `describeActivity` recognizes the module's recorded real transactions |
 | `namesSuite` | a `NameResolver` implementation |
-| `createMockAccount` | a recording `IWalletAccount` for tests |
+| `createMockAccount` | a recording `IWalletAccount` for tests (`gas`: its quotes report gas units, as wallet-evm's do) |
 | `derivationVectors` | golden addresses, public keys and signatures per chain |
 
 The suites run under [Vitest](https://vitest.dev):

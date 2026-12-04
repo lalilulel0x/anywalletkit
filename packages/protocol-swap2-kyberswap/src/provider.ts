@@ -1,11 +1,12 @@
 import {decodeErrorResult, decodeFunctionData, encodeFunctionData, getAddress, parseAbi, type Hex} from "viem";
 import {evmRef, isEvm, timeoutSignal, sourceAssetOf} from "@anywalletkit/protocol-swap2-core/util";
+import {validVenueGas} from "@anywalletkit/protocol-swap2-core/validate";
 import {httpRefusal, refusal, refusalOf, withReason, type Swap2RefusalInfo, type Swap2RefusalReason} from "@anywalletkit/protocol-swap2-core/errors";
 import type {Asset, CrossChainProvider, IntentRef, IntentStatus, Quote, QuoteParams, UnsignedTx} from "@anywalletkit/protocol-swap2-core/types";
 import {ccAssetByToken} from "@anywalletkit/swap2-assets";
 import {WRAPPED_NATIVE} from "@anywalletkit/protocol-swap2-wrap/provider";
 import {describeKyberActivity} from "./activity.js";
-import {KYBER_LIMIT_ORDER_SOURCES, KYBER_NATIVE, KYBER_RFQ_SOURCES, KYBER_ROUTER_ABI, KYBER_ROUTER_V2, KYBER_ROUTER_V3, checkKyberTransaction, kyberApiSlippage, kyberChain, kyberExactAllowanceOnly, kyberMinimum, kyberNativeSwaps, kyberSourceKind} from "./router.js";
+import {KYBER_DEFAULT_SLIPPAGE_BPS, KYBER_LIMIT_ORDER_SOURCES, KYBER_NATIVE, KYBER_RFQ_SOURCES, KYBER_ROUTER_ABI, KYBER_ROUTER_V2, KYBER_ROUTER_V3, checkKyberTransaction, kyberApiSlippage, kyberChain, kyberExactAllowanceOnly, kyberMinimum, kyberNativeSwaps, kyberSourceKind} from "./router.js";
 
 /**
  * KyberSwap Aggregator (docs.kyberswap.com) as a same-chain swap2 provider: exact-input swaps on the chains in
@@ -24,7 +25,7 @@ import {KYBER_LIMIT_ORDER_SOURCES, KYBER_NATIVE, KYBER_RFQ_SOURCES, KYBER_ROUTER
 const ZERO = "0x0000000000000000000000000000000000000000";
 const PUBLIC_BASE_URL = "https://aggregator-api.kyberswap.com";
 const GATEWAY_BASE_URL = "https://api.kyberswap.com/swap";
-const DEFAULT_SLIPPAGE_BPS = 50;
+const DEFAULT_SLIPPAGE_BPS = KYBER_DEFAULT_SLIPPAGE_BPS;
 /** How long a quote stays executable for the engine: the user's review fits, an approval mined meanwhile gets one re-quote. */
 const DEFAULT_TTL_MS = 30_000;
 /** A dry route is reused this long for the same request (KyberSwap asks not to cache routes for more than 5–10 s). */
@@ -128,6 +129,16 @@ const short = (s: unknown): string => String(s ?? "").replace(/\s+/g, " ").slice
 export function kyberGasEstimate(routeGas: unknown): string | undefined {
   const gas = uint(routeGas);
   return gas !== null && gas > 0n && gas < 10_000_000_000n ? gas.toString() : undefined;
+}
+
+/**
+ * The build's `gas` (`POST /route/build`) as the swap's {@link UnsignedTx.venueGas}: a decimal string from 21 000 to
+ * 10 000 000 (`validVenueGas`), else undefined — a malformed figure is ignored, never refused. KyberSwap's model of the
+ * route's gas (the same number as `routeSummary.gas` in every recording), so the engine takes it as a floor for the
+ * limit the swap is sent with — `max(the account's estimate, it) × 1.3 + 100 000` — never as a ceiling.
+ */
+function kyberBuildGas(gas: unknown): string | undefined {
+  return validVenueGas(gas) ? gas : undefined;
 }
 
 const ERC20_READS = parseAbi(["function balanceOf(address) view returns (uint256)", "function allowance(address, address) view returns (uint256)", "function approve(address, uint256) returns (bool)"]);
@@ -371,7 +382,8 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
     name: "kyberswap",
     describeActivity: describeKyberActivity,
     supportsSameChain: true,
-    // The account's own estimate of the exact call, never the API's gas model.
+    // The account's own estimate of the exact call, dry-run before broadcast: the limit is built on it (× 1.3 + 100 000),
+    // with the build's gas as a floor (`venueGas`), never the API's figure alone.
     ownGasEstimate: true,
     // On a generic-build router (an owner-managed swapGeneric whitelist) no allowance may outlive the swap.
     exactAllowanceOnly: kyberExactAllowanceOnly,
@@ -449,7 +461,8 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
       const minOut = kyberMinimum(r.amountOut, apiBps);
       if (minOut < floor) return refuse(`floor breach (min=${minOut} < floor=${floor})`, "price_check_failed");
 
-      // The route's own gas figure, for comparing routes; execution still sends the account's own estimate.
+      // The route's own gas figure, for comparing routes. Execution builds its limit on the account's own estimate, with
+      // the build's gas (`venueGas`) as a floor.
       const gasEstimate = kyberGasEstimate(r.summary.gas);
       // A route through an RFQ maker or a limit order lives no longer than that liquidity (KYBER_RFQ_TTL_MS, KYBER_LIMIT_ORDER_TTL_MS).
       const offchain = [...(r.offchain.rfq ? ["rfq"] : []), ...(r.offchain.limitOrder ? ["limit-order"] : [])].join(",");
@@ -512,6 +525,10 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
         if (builtOut < destAmount) destAmount = builtOut;
       }
       if (same(b.routerAddress, KYBER_ROUTER_V3)) return refuse("Kyber router V3 not supported yet", "policy_refused");
+      // KyberSwap's own gas figure for the built call: the floor of the limit the engine sends (`venueGas`), and the
+      // quote's gasEstimate when the route stated none.
+      const buildGas = kyberBuildGas(b.gas);
+      const shownGas = base.gasEstimate === undefined && buildGas !== undefined ? kyberGasEstimate(buildGas) : undefined;
       const value = uint(b.transactionValue ?? "0");
       if (value === null || typeof b.data !== "string") return refuse("malformed build response", "upstream_unavailable");
       const tx = {to: typeof b.routerAddress === "string" ? b.routerAddress : "", value, data: b.data};
@@ -546,6 +563,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
       }
       return {
         ...base,
+        ...(shownGas !== undefined ? {gasEstimate: shownGas, gasEstimateSource: "venue" as const} : {}),
         destAmount: destAmount.toString(),
         minDestAmount: decoded.minReturnAmount.toString(),
         txRequest: {
@@ -553,6 +571,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
           data: tx.data,
           value: value.toString(),
           chainId,
+          ...(buildGas !== undefined ? {venueGas: buildGas} : {}),
           ...(tokenIn === ZERO ? {} : {approvalAddress: KYBER_ROUTER_V2}),
         },
         providerData: {...providerData, sender, minOut: decoded.minReturnAmount.toString(), simulated},
@@ -583,7 +602,7 @@ export function kyberswapProvider(config: KyberswapProviderConfig = {}): CrossCh
     async buildDeposit(quote: Quote): Promise<UnsignedTx> {
       const tx = quote.txRequest;
       if (!tx?.to || !tx.data) throw refusal("policy_refused", "swap2: KyberSwap quote has no transaction request (a dry quote cannot be executed)");
-      return {chain: "", to: tx.to, value: tx.value ?? "0", data: tx.data, ...(tx.chainId !== undefined ? {chainId: tx.chainId} : {}), ...(tx.approvalAddress ? {approvalAddress: tx.approvalAddress} : {})};
+      return {chain: "", to: tx.to, value: tx.value ?? "0", data: tx.data, ...(tx.chainId !== undefined ? {chainId: tx.chainId} : {}), ...(tx.venueGas !== undefined ? {venueGas: tx.venueGas} : {}), ...(tx.approvalAddress ? {approvalAddress: tx.approvalAddress} : {})};
     },
 
     async trackIntent(ref: IntentRef): Promise<IntentStatus> {

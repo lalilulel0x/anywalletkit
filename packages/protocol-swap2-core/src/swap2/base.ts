@@ -39,7 +39,7 @@ import {
   type CcChain,
 } from "@anywalletkit/swap2-assets";
 import type {CrossChainProvider, IntentStatus, QuoteParams, Quote, UnsignedTx, RecoveryQuote} from "../types.js";
-import {validRouteId} from "../validate.js";
+import {ownGasLimit, ownGasLimitMax, validRouteId, validVenueGas} from "../validate.js";
 import {tonRawAddress} from "../util.js";
 import {PERMIT2_ADDRESS, appendPermit2Signature, readPermit2Transfer, type Permit2Transfer} from "../permit2.js";
 import {GPV2_ORDER_FIELDS, assertGpv2Cancellation, assertGpv2Order, assertGpv2Permit, isGpv2Order, type Gpv2OrderExpectation} from "./gpv2.js";
@@ -823,7 +823,12 @@ interface Swap2Signer {
   getAllowance?: (token: string, spender: string) => Promise<bigint | number | string>;
   /** EVM gas pre-check before approvals: native balance and a fee upper bound per tx. */
   getBalance?: () => Promise<bigint | number | string>;
-  quoteSendTransaction?: (tx: {to: string; data?: string; value?: bigint; chainId?: number; gasLimit?: bigint}) => Promise<{fee: bigint}>;
+  /**
+   * A fee upper bound for the transaction (gas × fee cap). `gas`: the gas units that fee prices — the transaction's own
+   * `gasLimit`, else the account's estimate of it (wallet-evm reports it). An `ownGasEstimate` call's limit is built on
+   * that estimate; an account that leaves `gas` out keeps such calls on its own estimate (no limit passed).
+   */
+  quoteSendTransaction?: (tx: {to: string; data?: string; value?: bigint; chainId?: number; gasLimit?: bigint}) => Promise<{fee: bigint; gas?: bigint}>;
   /** CAIP-2 id of a @anywalletkit/core account. */
   chain?: string;
   getChainId?: () => Promise<number | bigint> | number | bigint;
@@ -855,6 +860,29 @@ interface CarriedAllowance {
   adopted: boolean;
   /** What the first pass's `reviewExecution` approved; the re-quote is reviewed again if it differs. */
   reviewed?: Swap2ExecutionPlan;
+}
+
+/** An `ownGasEstimate` call that goes out with an explicit limit, and the venue's own gas figure when it gave a valid one. */
+interface ExplicitGas {
+  venueGas?: bigint;
+  /** The chain's ceiling ({@link ownGasLimitMax}). */
+  maxLimit: bigint;
+}
+
+/** Gas units an account reported (`quoteSendTransaction`'s `gas`): a positive bigint or safe integer; undefined otherwise. */
+function gasUnitsOf(gas: unknown): bigint | undefined {
+  if (typeof gas === "bigint") return gas > 0n ? gas : undefined;
+  return typeof gas === "number" && Number.isSafeInteger(gas) && gas > 0 ? BigInt(gas) : undefined;
+}
+
+/** {@link ownGasLimit} of the account's estimate and the venue's figure, refused above the chain's {@link ownGasLimitMax}. */
+function cappedOwnGasLimit(estimate: bigint, explicit: ExplicitGas): bigint {
+  const limit = ownGasLimit(estimate, explicit.venueGas);
+  if (limit > explicit.maxLimit) {
+    const from = [...(estimate > 0n ? [`the account's estimate ${estimate}`] : []), ...(explicit.venueGas !== undefined ? [`the venue's ${explicit.venueGas}`] : [])].join(", ");
+    throw new Swap2ExecutionError(`swap2: the swap would need a gas limit of ${limit} (${from}, × 1.3 + 100000), above the ${explicit.maxLimit} this engine sends on this chain — refused, the swap was not sent`, {reason: "policy_refused"});
+  }
+  return limit;
 }
 
 /**
@@ -1527,6 +1555,7 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
         unsigned.value !== (tx.value ?? "0") ||
         unsigned.chainId !== tx.chainId ||
         unsigned.gasLimit !== tx.gasLimit ||
+        unsigned.venueGas !== tx.venueGas ||
         !sameAddress(unsigned.approvalAddress, tx.approvalAddress) ||
         unsigned.serializedTx !== tx.serializedTx ||
         unsigned.permit2Transfer !== tx.permit2Transfer
@@ -1535,9 +1564,9 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
       }
     } else if (!unsigned.bodyBoc && !unsigned.typedData) {
       // A deposit-address quote commits the address and the memo only: the build may not add
-      // calldata, a spender or a serialized transaction the quote never had (round 3, L15).
+      // calldata, a spender, a serialized transaction or a venue gas figure the quote never had (round 3, L15).
       if (!q.depositAddress || unsigned.to !== q.depositAddress || (unsigned.memo ?? null) !== q.depositMemo ||
-        unsigned.data !== undefined || unsigned.approvalAddress !== undefined || unsigned.serializedTx !== undefined) {
+        unsigned.data !== undefined || unsigned.approvalAddress !== undefined || unsigned.serializedTx !== undefined || unsigned.venueGas !== undefined) {
         throw refusal("vault_mismatch", "swap2: provider build does not match the validated quote deposit");
       }
     }
@@ -1773,6 +1802,12 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
     // the venue's — or a backend's — word, and is then neither shown as the limit nor sent.
     const ownGas = !!permit2 || (provider.ownGasEstimate === true && this.fromChain.startsWith("eip155:") && !serialized && !tokenId &&
       cellBody === undefined && unsigned.typedData === undefined && unsigned.memo === undefined);
+    // An `ownGasEstimate` provider's call goes out with an explicit limit built on that estimate (`ownGasLimit`: × 1.3 +
+    // 100 000, at least the venue's own figure, at most the chain's ownGasLimitMax) when the account reports the gas units it
+    // estimated. A Permit2 call of a provider without the flag keeps the account's own estimate, as before.
+    const explicitGas: ExplicitGas | undefined = ownGas && provider.ownGasEstimate === true
+      ? {maxLimit: ownGasLimitMax(this.fromChain), ...(validVenueGas(unsigned.venueGas) ? {venueGas: BigInt(unsigned.venueGas)} : {})}
+      : undefined;
     if (unsigned.data !== undefined && this.fromChain.startsWith("eip155:")) {
       const call = decodeCall({to: unsigned.to, data: unsigned.data, value: executionValue});
       // Calldata that is not hex bytes cannot be judged: refused, not passed as a plain call (scan 2026-10-27 modules F3).
@@ -1996,7 +2031,7 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
     }
 
     try {
-      await this.assertNativeGas(signer, unsigned, approvalAmounts, source.contract ?? undefined, !!unsigned.typedData || serialized || !!tokenId);
+      await this.assertNativeGas(signer, unsigned, approvalAmounts, source.contract ?? undefined, !!unsigned.typedData || serialized || !!tokenId, explicitGas);
     } catch (error) {
       // Re-quote pass: the allowance is adopted here, nobody else revokes it.
       if (carried) await revokeApproval?.().catch(() => {});
@@ -2220,14 +2255,27 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
     // the approval's block, a price moved past the minimum while the approval mined. Otherwise — an RPC that did not
     // answer, the re-quote pass itself, an allowance that was already there — the allowance this swap created is
     // revoked (or left, for a signature transfer).
+    // An `ownGasEstimate` call then gets its limit from that dry run's estimate (`explicitGas`), and the native balance
+    // is checked against the fee of exactly that limit before anything is signed.
+    let ownLimit: bigint | undefined;
     if (ownGas) {
+      let estimated: bigint | undefined;
       try {
-        await this.dryRunCall(signer, unsigned, signedData ?? unsigned.data, permit2);
+        estimated = await this.dryRunCall(signer, unsigned, signedData ?? unsigned.data, permit2);
       } catch (error) {
         const reason = refusalOf(error)?.reason;
         if (mayRequote && (reason === "simulation_failed" || reason === "quote_expired")) return await requote();
         await revokeApproval?.().catch(() => {});
         throw error;
+      }
+      if (explicitGas && estimated !== undefined) {
+        try {
+          ownLimit = cappedOwnGasLimit(estimated, explicitGas);
+          await this.assertOwnGasFee(signer, unsigned, signedData ?? unsigned.data, ownLimit);
+        } catch (error) {
+          await revokeApproval?.().catch(() => {});
+          throw error;
+        }
       }
     }
     try {
@@ -2265,11 +2313,13 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
             ...(data ? {data} : {}),
             value: BigInt(unsigned.value),
             ...(unsigned.chainId !== undefined ? {chainId: unsigned.chainId} : {}),
-            // A Permit2 call (and any call of an `ownGasEstimate` provider) goes out with the account's own estimate of the
-            // exact call, never the quoted gas limit: a limit below what the call needs would pass the dry run (which
-            // estimates) and then revert on-chain out of gas — paid for, and for a Permit2 call publishing an unspent
-            // signature and leaving the allowance behind.
-            ...(unsigned.gasLimit && !ownGas ? {gasLimit: BigInt(unsigned.gasLimit)} : {}),
+            // A Permit2 call (and any call of an `ownGasEstimate` provider) never goes out with the quoted gas limit: a
+            // limit below what the call needs would pass the dry run (which estimates) and then revert on-chain out of
+            // gas — paid for, and for a Permit2 call publishing an unspent signature and leaving the allowance behind.
+            // An `ownGasEstimate` provider's call carries the limit built on the dry run's estimate (`ownLimit`); without
+            // one (an account that does not report its estimate, a Permit2 call of another provider) the account's own
+            // estimate decides.
+            ...(ownLimit !== undefined ? {gasLimit: ownLimit} : unsigned.gasLimit && !ownGas ? {gasLimit: BigInt(unsigned.gasLimit)} : {}),
             ...(cellBody !== undefined
               ? {body: cellBody}
               : unsigned.memo
@@ -2332,20 +2382,21 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
   /**
    * The exact call — a Permit2 call with its signature appended — estimated from this account before it is broadcast
    * (no gas limit passed, so the account simulates it): a signature the router would not accept, a spent nonce or a
-   * price past the minimum stops here, with nothing sent (`simulation_failed`). The broadcast then uses the account's
-   * own estimate, not the quoted limit. An RPC that does not answer (a dead endpoint, a timeout, a 429) proves nothing
-   * about the call: it is asked once more, and then the swap is refused as `upstream_unavailable`, not as a revert.
+   * price past the minimum stops here, with nothing sent (`simulation_failed`). The broadcast then never uses the
+   * quoted limit. Returns the gas units the account estimated (`quoteSendTransaction`'s `gas`), when it reports them —
+   * an `ownGasEstimate` call's limit is built on them. An RPC that does not answer (a dead endpoint, a timeout, a 429)
+   * proves nothing about the call: it is asked once more, and then the swap is refused as `upstream_unavailable`, not as
+   * a revert.
    */
-  private async dryRunCall(signer: Swap2Signer, unsigned: UnsignedTx, data: string | undefined, permit2: Permit2Transfer | undefined): Promise<void> {
+  private async dryRunCall(signer: Swap2Signer, unsigned: UnsignedTx, data: string | undefined, permit2: Permit2Transfer | undefined): Promise<bigint | undefined> {
     if (permit2 && permit2.deadline <= BigInt(Math.floor(Date.now() / 1000))) throw new Swap2QuoteError("swap2: the Permit2 signature deadline passed before signing — nothing was sent", {reason: "quote_expired"});
-    if (typeof signer.quoteSendTransaction !== "function") return;
+    if (typeof signer.quoteSendTransaction !== "function") return undefined;
     const call = {to: unsigned.to, ...(data ? {data} : {}), value: BigInt(unsigned.value), ...(unsigned.chainId !== undefined ? {chainId: unsigned.chainId} : {})};
     const what = permit2 ? "signed swap" : "swap";
     const why = (error: unknown) => (error instanceof Error ? error.message : String(error)).slice(0, 160);
     for (let attempt = 0; ; attempt++) {
       try {
-        await signer.quoteSendTransaction(call);
-        return;
+        return gasUnitsOf((await signer.quoteSendTransaction(call))?.gas);
       } catch (error) {
         if (dryRunFailure(error) === "transport") {
           if (attempt === 0) {
@@ -2370,25 +2421,61 @@ export abstract class BaseSwap2Protocol extends Swap2Protocol {
    * not-yet-approved call cannot do — then only approvals + value count.
    * Accounts without `getBalance`/`quoteSendTransaction` (and non-EVM chains,
    * whose accounts check their own fee at send) are not checked here.
+   *
+   * An `ownGasEstimate` call (`explicit`) is priced at the limit it will go out with when that can be told now: from
+   * the account's estimate (`ownGasLimit`), or — while approvals are still to be mined — from the venue's own figure,
+   * the lowest that limit can be. A limit above the chain's ownGasLimitMax is refused here, before any approval. The figure
+   * above stays the floor. The exact limit is priced again right before the broadcast (`assertOwnGasFee`).
    */
-  private async assertNativeGas(signer: Swap2Signer, unsigned: UnsignedTx, approvalAmounts: bigint[], token: string | undefined, noMainCall: boolean): Promise<void> {
+  private async assertNativeGas(signer: Swap2Signer, unsigned: UnsignedTx, approvalAmounts: bigint[], token: string | undefined, noMainCall: boolean, explicit?: ExplicitGas): Promise<void> {
     if (!this.fromChain.startsWith("eip155:") || typeof signer.getBalance !== "function" || typeof signer.quoteSendTransaction !== "function") return;
     const chainId = unsigned.chainId !== undefined ? {chainId: unsigned.chainId} : {};
-    const fees = await Promise.all(approvalAmounts.map(async (amount) =>
-      (await signer.quoteSendTransaction!({to: token!, data: approveData(unsigned.approvalAddress!, amount), value: 0n, ...chainId})).fee));
+    const approvals = await Promise.all(approvalAmounts.map(async (amount) =>
+      await signer.quoteSendTransaction!({to: token!, data: approveData(unsigned.approvalAddress!, amount), value: 0n, ...chainId})));
+    const fees = approvals.map((q) => q.fee);
     const value = noMainCall ? 0n : BigInt(unsigned.value);
     if (!noMainCall) {
-      const main = {to: unsigned.to, ...(unsigned.data ? {data: unsigned.data} : {}), value, ...chainId, ...(unsigned.gasLimit ? {gasLimit: BigInt(unsigned.gasLimit)} : {})};
-      fees.push(await signer.quoteSendTransaction(main).then((r) => r.fee, (error) => {
+      const call = {to: unsigned.to, ...(unsigned.data ? {data: unsigned.data} : {}), value, ...chainId};
+      const main = {...call, ...(unsigned.gasLimit ? {gasLimit: BigInt(unsigned.gasLimit)} : {})};
+      let estimate: bigint | undefined;
+      let fee = await signer.quoteSendTransaction(main).then((r) => {
+        if (!unsigned.gasLimit) estimate = gasUnitsOf(r?.gas);
+        return r.fee;
+      }, (error) => {
         if (approvalAmounts.length) return 0n; // estimation needs the allowance the approval creates
         if (unsigned.permit2Transfer !== undefined && !unsigned.gasLimit) return 0n; // …and the signature not made yet
         throw error;
-      }));
+      });
+      // The account's estimate, else (approvals pending) the venue's figure — only from an account that reports its
+      // estimates, the only kind that is sent an explicit limit.
+      const reports = estimate !== undefined || approvals.some((q) => gasUnitsOf(q?.gas) !== undefined);
+      if (explicit && reports && (estimate !== undefined || explicit.venueGas !== undefined)) {
+        const limit = cappedOwnGasLimit(estimate ?? 0n, explicit);
+        const planned = (await signer.quoteSendTransaction({...call, gasLimit: limit})).fee;
+        if (planned > fee) fee = planned;
+      }
+      fees.push(fee);
     }
     const need = fees.reduce((a, b) => a + b, 0n) + value;
     const balance = BigInt(await signer.getBalance());
     if (balance < need) {
       throw new Swap2InsufficientGasError(`swap2: native balance ${balance} cannot pay this swap's gas: need ${need} (${fees.length} transaction${fees.length === 1 ? "" : "s"}${value ? ` + value ${value}` : ""}) — nothing was signed`);
+    }
+  }
+
+  /**
+   * Right before an `ownGasEstimate` call is signed, with its limit known: the native balance must pay that limit at
+   * the account's fee cap (`quoteSendTransaction` with the limit) plus the call's value. Refused otherwise
+   * (`Swap2InsufficientGasError`), nothing sent. Accounts without `getBalance` check their own fee at send.
+   */
+  private async assertOwnGasFee(signer: Swap2Signer, unsigned: UnsignedTx, data: string | undefined, limit: bigint): Promise<void> {
+    if (typeof signer.getBalance !== "function" || typeof signer.quoteSendTransaction !== "function") return;
+    const value = BigInt(unsigned.value);
+    const {fee} = await signer.quoteSendTransaction({to: unsigned.to, ...(data ? {data} : {}), value, ...(unsigned.chainId !== undefined ? {chainId: unsigned.chainId} : {}), gasLimit: limit});
+    const need = fee + value;
+    const balance = BigInt(await signer.getBalance());
+    if (balance < need) {
+      throw new Swap2InsufficientGasError(`swap2: native balance ${balance} cannot pay this swap at its gas limit ${limit}: need ${need} (fee ${fee}${value ? ` + value ${value}` : ""}) — the swap was not sent`);
     }
   }
 

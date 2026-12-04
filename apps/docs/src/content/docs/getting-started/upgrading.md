@@ -10,6 +10,37 @@ release by itself: you take these changes when you bump. Each package's CHANGELO
 the lines marked **Breaking** are the ones that need something from you. This page groups them by what
 your app does.
 
+## 2026-12-04: explicit gas limits for `ownGasEstimate` swaps (KyberSwap out of gas)
+
+On Ethereum a KyberSwap swap of 19 WETH → USDC ran out of gas twice in a row: the engine sent it with no gas limit,
+so the wallet's estimate × 1.2 decided, and on routes through oracle-priced pools that estimate was 2–3 times too
+low. Upgrade `protocol-swap2-core` 0.19.0, `wallet-evm` 0.9.0 and `protocol-swap2-kyberswap` 0.3.1 together. The
+kyberswap package depends on that exact swap2-core version. Without the wallet-evm upgrade nothing changes: the limit
+is built on the gas units its `quoteSendTransaction` now reports.
+
+- **What the engine sends.** A call of an `ownGasEstimate` provider (KyberSwap, 0x, Uniswap, CoW eth-flow, Layerswap)
+  goes out with `max(the dry run's estimate, txRequest.venueGas) × 1.3 + 100 000`. KyberSwap's `venueGas` is the
+  `gas` of its build, a floor and never a ceiling. A limit above 10,000,000 (30,000,000 on Monad, its own
+  per-transaction limit) is refused as `policy_refused`, nothing sent. Other providers are unchanged.
+- **More native coin for gas.** The native-gas check prices that limit, before the first approval when it can and
+  again right before the broadcast. A native "max" swap must leave the limit × the fee cap. Where it used to pass
+  you may now see `Swap2InsufficientGasError`; after a mined approval the approval is taken back. A kit `maxFee`
+  policy and wallet-evm's `transactionMaxFee` price the explicit limit too.
+- **Monad** charges the whole gas limit, so Uniswap and 0x swaps there now cost `estimate × 1.3 + 100 000` instead
+  of the wallet's `estimate × 1.2`. A Monad call is refused only above 30,000,000 (an estimate of about 23 million).
+- **Behind a backend.** `kyberPins` now declares `ownGasEstimate`, so `remoteProvider({name: 'kyberswap', baseUrl,
+  ...kyberPins})` is sent the same way. The backend needs this release of swap2-core to carry `venueGas` in its sealed
+  quote. Without it the limit is built on the estimate alone.
+- **KyberSwap quotes behind a backend are held to 0.5 % by default.** `kyberVerifyQuote` (in `kyberPins`) used to
+  skip the slippage check when the request named no slippage, so a backend's minimum of one unit passed. It now holds
+  the minimum to `KYBER_DEFAULT_SLIPPAGE_BPS` (50, the provider's own default). If your backend quotes KyberSwap with
+  a wider default, pass `slippageBps` from the app.
+- **Your own account implementation:** return `gas` from `quoteSendTransaction` (the gas units the fee prices: the
+  transaction's gas limit, else your estimate) to get the explicit limit. Without it such calls keep the earlier
+  behaviour.
+- **Your own provider:** put the venue's gas figure on `txRequest.venueGas` (decimal string, 21,000–10,000,000) and
+  carry it unchanged in `buildDeposit`. A build that changes it is refused.
+
 ## 2026-12-03: Relay quotes from `/quote/v3`
 
 Relay retires `POST /quote/v2` on 2027-02-23 (rate limits are cut from 2027-01-09). `protocol-swap2-relay` 0.1.10

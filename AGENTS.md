@@ -328,7 +328,7 @@ const { status, transactions } = await swaps.getSwap2Status(id)   // poll every 
   before the backend's preflight; the Permit2 payload is rebuilt
   on the device and signed as EIP-712 typed data (the account needs `signTypedData`; the engine signs it before the
   exact approval to Permit2 and appends it to the calldata); recipient, buy token and minimum are read from the
-  Settler call. Every call goes out with the account's own gas estimate (`ownGasEstimate`). A review screen shows
+  Settler call. Every call goes out with a gas limit built on the account's own estimate of it (`ownGasEstimate`: `max(estimate, txRequest.venueGas) × 1.3 + 100 000`, at most 10,000,000). A review screen shows
   `plan.source.permit2Transfer` — what the account signs; signing policies get the Settlers as `knownSpenders` from
   `await zeroExKnownSpenders(provider, chainId)`. Every refusal is classified (`onRefusal(text, info)`, `zeroExPins.reasonOf`).
 - Across (`acrossProvider({ apiKey, rpcUrls })` on your server, `acrossRemoteProvider({ baseUrl, maxFeeBps?, rpcUrls?, suggestedFeesUrl? })`

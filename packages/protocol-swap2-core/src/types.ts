@@ -79,6 +79,8 @@ export interface TxRequest {
   value?: string; // wei, decimal string
   chainId?: number;
   gasLimit?: string;
+  /** The venue's own figure for the gas this call uses, carried to the build — see {@link UnsignedTx.venueGas}. */
+  venueGas?: string;
   /** ERC-20 sources must approve this spender before executing. */
   approvalAddress?: string;
   /**
@@ -249,6 +251,16 @@ export interface UnsignedTx {
   data?: string;
   chainId?: number;
   gasLimit?: string;
+  /**
+   * The venue's own figure for the gas this call uses (KyberSwap: the `gas` of its `/route/build` answer), in gas units
+   * as a decimal string (`validVenueGas`: digits, 21 000 to 10 000 000). Read only for a provider that declares
+   * {@link CrossChainProvider.ownGasEstimate}, and only as a floor: the call is sent with
+   * `max(the account's own estimate, venueGas) × 1.3 + 100 000` (`ownGasLimit`), so it can raise the limit, never lower
+   * it below the account's estimate, and never stands in for an estimate the account could not report. Not a gas limit,
+   * not sent. A figure that is not valid is ignored. Like every field of a quoted transaction, the build must carry the
+   * quote's value unchanged.
+   */
+  venueGas?: string;
   /** ERC-20 spender that must be approved before the calldata is sent. */
   approvalAddress?: string;
   /** Provider-native serialized transaction (for accounts that expose a hook). */
@@ -339,6 +351,11 @@ export interface RemotePins {
   depositAddressRoutes?: boolean;
   /** The provider's {@link CrossChainProvider.exactAllowanceOnly}, carried to the stub (`kyberPins`). */
   exactAllowanceOnly?(chain: string): boolean;
+  /**
+   * The provider's {@link CrossChainProvider.ownGasEstimate}, carried to the stub (`kyberPins`): the engine dry-runs the
+   * stub's EVM calls from the account and sends them with a limit from the account's own estimate, never the backend's.
+   */
+  ownGasEstimate?: boolean;
 }
 
 /**
@@ -439,6 +456,15 @@ export interface CrossChainProvider {
    * revert on-chain out of gas, after the account paid for it. A dry run that reverts refuses the swap
    * (`simulation_failed`); an RPC that does not answer it is asked once more, then refuses it (`upstream_unavailable`).
    * A Permit2 signature transfer always goes out this way. Set by the 0x provider; the router's snapshot carries it.
+   *
+   * The call goes out with an explicit gas limit: `max(the dry run's estimate, UnsignedTx.venueGas) × 1.3 + 100 000`
+   * (`ownGasLimit`), at most 10 000 000 (`OWN_GAS_LIMIT_MAX`; 30 000 000 on Monad, `ownGasLimitMax`; above it the swap is refused, `policy_refused`), and the
+   * native-gas check right before the broadcast prices that limit. An estimate is not a limit: eth_estimateGas never
+   * fails for lack of gas, and on routes through oracle-priced pools it ran 2–3 times under what the call used on-chain
+   * (KyberSwap, Ethereum, 2026-12-04), so a call sent with the wallet's own small headroom ran out of gas. An account
+   * whose `quoteSendTransaction` does not report the gas units it estimated (`gas`) keeps the earlier behaviour: no
+   * limit is passed and the account's own estimate decides. A Permit2 call of a provider without this flag is dry-run the
+   * same way and keeps that earlier behaviour too.
    */
   readonly ownGasEstimate?: boolean;
   /**

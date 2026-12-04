@@ -66,6 +66,9 @@ Every send goes through, in order: static refusals → simulation → fee cap �
 - **Fee cap.** `transferMaxFee` / `transactionMaxFee` are checked on the transaction about to be
   signed — gas limit × its `gasPrice` / `maxFeePerGas`, fee fields you set yourself included — before
   every signature. `quoteSendTransaction` prices the same fields, so a kit `maxFee` policy sees them too.
+  Its answer (`EvmFeeQuote`) carries `gas` next to `fee`: the gas units priced — the transaction's own `gasLimit`,
+  else the node's estimate without the send's headroom (the swap engine builds an `ownGasEstimate` call's gas limit
+  on it).
 - **Fee-rate ceiling.** A `gasPrice` / `maxFeePerGas` / `maxPriorityFeePerGas` you set yourself is
   refused (`UnsafeTransactionError`) when its rate is above `maxFeeRateMultiplier` (default 10) × the
   network's current quote (the higher of `eth_gasPrice` and the EIP-1559 estimate) and above 10 gwei.

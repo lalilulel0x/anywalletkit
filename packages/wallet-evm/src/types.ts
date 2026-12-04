@@ -139,6 +139,16 @@ export interface EvmReceipt {
   logs: unknown[]
 }
 
+/**
+ * What `quoteSendTransaction` / `quoteTransfer` answer: `fee`, the upper bound in wei (`gas` × the fee cap the
+ * transaction would be signed with), and `gas`, the gas units it prices — the transaction's own `gasLimit`, else the
+ * network's `eth_estimateGas` of it, without the headroom a send adds (`gasHeadroom`).
+ */
+export interface EvmFeeQuote {
+  fee: bigint
+  gas: bigint
+}
+
 /** Outcome of `simulateTransaction`: the gas used and return data, or the decoded revert reason. */
 export type SimulationResult =
   | { ok: true; gas: bigint; returnData: Hex }

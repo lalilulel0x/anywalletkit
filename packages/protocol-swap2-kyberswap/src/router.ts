@@ -261,11 +261,15 @@ export function kyberApiSlippage(amountOut: bigint, bps: number): number | null 
   return null;
 }
 
+/** The slippage a KyberSwap quote is held to when the request names none, in bps: 0.5 %, the provider's own default. */
+export const KYBER_DEFAULT_SLIPPAGE_BPS = 50;
+
 const chainIdOf = (caip2: string): number => (/^eip155:[0-9]+$/.test(caip2) ? Number(caip2.slice(7)) : NaN);
 
 /**
  * The app's own check of a KyberSwap quote (behind `remoteProvider`, or on any quote): one chain, the exact input,
- * a minimum at or under the expected output and at or above the caller's floor; an execution quote's transaction must
+ * a minimum at or under the expected output, within the slippage (default {@link KYBER_DEFAULT_SLIPPAGE_BPS}) and at or
+ * above the caller's floor; an execution quote's transaction must
  * pass {@link checkKyberTransaction} against this app's request. A dry quote carries no transaction. The reason it fails, or null.
  */
 export function kyberVerifyQuote(params: QuoteParams, quote: Quote): string | null {
@@ -279,9 +283,11 @@ export function kyberVerifyQuote(params: QuoteParams, quote: Quote): string | nu
     const min = BigInt(quote.minDestAmount), out = BigInt(quote.destAmount);
     if (min <= 0n || min > out) return notes.note("invalid quote amounts", "price_check_failed");
     if (params.minAmountOut !== undefined && min < BigInt(params.minAmountOut)) return notes.note("the quote's minimum is under the floor", "price_check_failed");
-    // The minimum is the expected output less the requested slippage, never more slippage than asked for.
-    const bps = params.slippageBps;
-    if (bps !== undefined && Number.isInteger(bps) && bps >= 0 && bps < 10_000 && min < kyberMinimum(out, bps)) {
+    // The minimum is the expected output less the requested slippage — the provider's default when the request names
+    // none — never more slippage than that: without a default, a backend's minimum of one unit would pass.
+    const bps = params.slippageBps ?? KYBER_DEFAULT_SLIPPAGE_BPS;
+    if (!Number.isInteger(bps) || bps < 0 || bps >= 10_000) return notes.note("invalid slippage", "policy_refused");
+    if (min < kyberMinimum(out, bps)) {
       return notes.note("the quote's minimum allows more slippage than requested", "price_check_failed");
     }
     const tx = quote.txRequest;
@@ -328,6 +334,9 @@ export const kyberPins: RemotePins = Object.freeze({
   callTargets: routerFor,
   spenders: routerFor,
   exactAllowanceOnly: kyberExactAllowanceOnly,
+  // As the provider: the engine dry-runs the call from the account and sends it with a limit built on that estimate
+  // (the build's gas, `venueGas`, as a floor), never a gas limit the backend quoted.
+  ownGasEstimate: true,
   verifyQuote: kyberVerifyQuote,
   reasonOf: (refusal: string) => notes.reasonOf(refusal),
 });

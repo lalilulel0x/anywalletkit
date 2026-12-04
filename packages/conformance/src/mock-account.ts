@@ -8,6 +8,12 @@ export interface MockAccountOptions {
   balance?: bigint
   tokenBalances?: Record<string, bigint>
   fee?: bigint
+  /**
+   * Gas units `quoteSendTransaction` reports with its fee (`{ fee, gas }`, as wallet-evm does): the call's own
+   * `gasLimit` when it carries one, else this figure (the "estimate"). Unset: it answers `{ fee }` only, an account
+   * that does not report its estimate.
+   */
+  gas?: bigint
   /** Receipt returned for any hash; default a successful one. */
   receipt?: Receipt | undefined
   /** Also expose swap2's `sendSerializedTransaction` hook (Solana aggregator legs), recorded in `sent` with its expectation. */
@@ -40,7 +46,11 @@ export function createMockAccount(opts: MockAccountOptions = {}): IWalletAccount
     getAddress: async () => rec('getAddress', [], address),
     getBalance: async () => rec('getBalance', [], opts.balance ?? 0n),
     getTokenBalance: async (token) => rec('getTokenBalance', [token], opts.tokenBalances?.[token] ?? 0n),
-    quoteSendTransaction: async (tx) => rec('quoteSendTransaction', [tx], { fee }),
+    quoteSendTransaction: async (tx) => {
+      if (opts.gas === undefined) return rec('quoteSendTransaction', [tx], { fee })
+      const limit = (tx as { gasLimit?: unknown } | null)?.gasLimit
+      return rec('quoteSendTransaction', [tx], { fee, gas: typeof limit === 'bigint' ? limit : opts.gas })
+    },
     quoteTransfer: async (o: TransferOptions) => rec('quoteTransfer', [o], { fee }),
     getTransactionReceipt: async (hash) => rec('getTransactionReceipt', [hash], 'receipt' in opts ? opts.receipt : { hash, status: 1 as const }),
     verify: async (m, s) => rec('verify', [m, s], true),
