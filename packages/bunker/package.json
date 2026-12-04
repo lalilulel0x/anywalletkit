@@ -1,0 +1,64 @@
+{
+  "name": "@anywalletkit/bunker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bunker mode for Any Wallet Kit: know which keys have shown their public key, keep protected accounts from showing theirs, and sweep to sealed addresses. An exposure ledger, per-chain sealability, an exposure scan and policies that compose over the kit's own. No new cryptography. EXPERIMENTAL (RFC 0001).",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.anywallet.tech",
+  "bugs": {
+    "url": "https://github.com/ultratestbro/anywalletkit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ultratestbro/anywalletkit.git",
+    "directory": "packages/bunker"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "peerDependencies": {
+    "@anywalletkit/kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@anywalletkit/conformance": "workspace:*",
+    "@anywalletkit/core": "workspace:*",
+    "@anywalletkit/kit": "workspace:*",
+    "@types/node": "^22",
+    "vitest": "^5.1.0"
+  },
+  "keywords": [
+    "bunker-mode",
+    "post-quantum",
+    "key-exposure",
+    "wallet",
+    "policies",
+    "anywalletkit"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
