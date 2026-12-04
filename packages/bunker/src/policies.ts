@@ -44,6 +44,16 @@ export interface BunkerOptions {
   mode?: 'enforce' | 'warn'
   /** `warn` mode: told what `enforce` would have refused, before `inner.confirm` runs. */
   onWarning?: (rule: BunkerRule, message: string, intent: WriteIntent) => void | Promise<void>
+  /**
+   * When the ledger cannot be saved for a write this package does not guard (an account that is not protected, or
+   * `warn` mode): `refuse` (default) signs nothing; `continue` tells {@link BunkerOptions.onLedgerError} and lets the
+   * write go on. The exposure then stays known in memory until the app restarts, and the chain scan finds a
+   * transaction later; an off-chain signature is lost to the ledger. A protected account in `enforce` mode is always
+   * refused.
+   */
+  ledgerFailure?: 'refuse' | 'continue'
+  /** `ledgerFailure: 'continue'`: told what the storage threw, before the write goes on. */
+  onLedgerError?: (error: unknown, intent: WriteIntent) => void | Promise<void>
   /** The app's own policies. Their lists and fee caps apply unchanged; their `confirm` runs after the bunker rules. */
   inner?: Policies
   /** Clock, for tests. */
@@ -99,7 +109,8 @@ export function bunkerPolicies(ledger: ExposureLedger, options: BunkerOptions): 
   return {
     ...inner,
     async confirm(intent: WriteIntent): Promise<boolean> {
-      if (await options.protect(intent)) {
+      const guarded = await options.protect(intent)
+      if (guarded) {
         const refused = await judge(intent, options)
         if (refused) {
           if (mode === 'enforce') throw new BunkerViolationError(refused[0], refused[1], intent)
@@ -109,7 +120,12 @@ export function bunkerPolicies(ledger: ExposureLedger, options: BunkerOptions): 
       if (typeof inner.confirm === 'function' && !(await inner.confirm(intent))) return false
       // Write-ahead: from here the kit signs. Record first, so a crash cannot leave a signed
       // transaction behind a key the ledger still calls sealed.
-      await ledger.record({ chain: intent.chain, address: intent.from, reason: reasonOf(intent), at: (options.now ?? Date.now)() })
+      try {
+        await ledger.record({ chain: intent.chain, address: intent.from, reason: reasonOf(intent), at: (options.now ?? Date.now)() })
+      } catch (error) {
+        if ((guarded && mode === 'enforce') || (options.ledgerFailure ?? 'refuse') === 'refuse') throw error
+        await options.onLedgerError?.(error, intent)
+      }
       return true
     },
   }

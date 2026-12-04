@@ -1,6 +1,6 @@
 # @anywalletkit/bunker
 
-> **Experimental, not published.** Part of [RFC 0001](../../rfcs/0001-pqai-hash-signatures.md).
+> **Experimental.** The first step of the post-quantum roadmap proposed in [#82](https://github.com/ultratestbro/anywalletkit/pull/82). The API may change in any release.
 
 Bunker mode: keep the public keys of large accounts unseen until their funds are behind a post-quantum key.
 
@@ -38,9 +38,11 @@ const wallet = new Wallet(signer, {
 
 Every confirmed write of every account, protected or not, is recorded. `mode: 'warn'` reports instead of refusing.
 
+The ledger keeps one entry per key and reason (the earliest). If it cannot be saved, the write is refused by default; `ledgerFailure: 'continue'` lets a write this package does not guard go on and tells `onLedgerError`. A protected account in `enforce` mode is always refused.
+
 ## Limits
 
 - The sweep transaction itself shows the key while it waits in the mempool.
-- Solana, NEAR and Taproot accounts cannot be sealed. They need a leanSPHINCS vault or the chain's own recovery keys (RFC 0001, sections 7 and 8).
-- Only an EVM probe ships. Bitcoin, Zcash, Tron and TON probes are listed in `rfcs/0001/IMPLEMENTATION.md`.
+- Solana, NEAR and Taproot accounts cannot be sealed. They need a post-quantum vault or the chain's own recovery keys (RFC 0001 in #82, sections 7 and 8).
+- Only an EVM probe ships. Bitcoin, Zcash, Tron and TON probes are planned.
 - A scan asks an RPC about every address, which links them at that provider.

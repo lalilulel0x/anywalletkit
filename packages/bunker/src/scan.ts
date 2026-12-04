@@ -71,22 +71,22 @@ export async function scanExposure(accounts: readonly ScanAccount[], options: { 
 /**
  * EVM probe: the key is exposed when its nonce is above zero on ANY of `chains`. One key is the
  * same address on every EVM network, so a transaction on an L2 exposes the mainnet account too.
- * `request` is a JSON-RPC call on the given network. A network that fails makes the answer
- * `undefined`, unless another network already shows a transaction.
+ * The nonce is read at `pending`: a transaction waiting in the mempool has already shown the key.
+ * `request` is a JSON-RPC call on the given network; the networks are asked together. A network
+ * that fails makes the answer `undefined`, unless another network already shows a transaction.
  */
 export function evmNonceProbe(chains: readonly string[], request: (chain: string, method: string, params: unknown[]) => Promise<unknown>): ExposureProbe {
   return async (account) => {
-    let failed = false
-    for (const chain of chains) {
+    const answers = await Promise.all(chains.map(async (chain) => {
       try {
-        const nonce = await request(chain, 'eth_getTransactionCount', [account.address, 'latest'])
-        if (typeof nonce !== 'string' || !/^0x[0-9a-f]+$/i.test(nonce)) failed = true
-        else if (BigInt(nonce) > 0n) return true
+        const nonce = await request(chain, 'eth_getTransactionCount', [account.address, 'pending'])
+        return typeof nonce === 'string' && /^0x[0-9a-f]+$/i.test(nonce) ? BigInt(nonce) > 0n : undefined
       } catch {
-        failed = true
+        return undefined
       }
-    }
-    return failed ? undefined : false
+    }))
+    if (answers.includes(true)) return true
+    return answers.includes(undefined) ? undefined : false
   }
 }
 

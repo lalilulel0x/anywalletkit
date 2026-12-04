@@ -39,6 +39,10 @@ export class ExposureLedger {
   private readonly list: ExposureEntry[]
   private readonly keys = new Set<string>()
   private readonly storage: LedgerStorage | undefined
+  /** Saves run one after another, so a slow save cannot overwrite a newer one. */
+  private saving: Promise<void> = Promise.resolve()
+  /** The last save failed: the next `record` saves again even when it adds nothing. */
+  private unsaved = false
 
   private constructor(entries: ExposureEntry[], storage: LedgerStorage | undefined) {
     this.list = entries
@@ -51,11 +55,26 @@ export class ExposureLedger {
     return new ExposureLedger([...((await storage?.load()) ?? [])], storage)
   }
 
-  /** Append an event and persist it. Resolves only once it is stored. */
+  /**
+   * Record an event and persist it. Resolves only once it is stored; rejects when the storage does, with the event
+   * still known in memory.
+   *
+   * One entry is kept per key and reason, the earliest: exposure is permanent, and a busy account would otherwise
+   * grow the ledger with every transaction it sends.
+   */
   async record(entry: ExposureEntry): Promise<void> {
-    this.list.push({ ...entry })
-    this.keys.add(exposureKey(entry.chain, entry.address))
-    await this.storage?.save(this.list.map((e) => ({ ...e })))
+    const key = exposureKey(entry.chain, entry.address)
+    const known = this.list.some((e) => e.reason === entry.reason && exposureKey(e.chain, e.address) === key)
+    if (known && !this.unsaved) return
+    if (!known) {
+      this.list.push({ ...entry })
+      this.keys.add(key)
+    }
+    const storage = this.storage
+    if (!storage) return
+    const run = this.saving.then(() => storage.save(this.list.map((e) => ({ ...e }))))
+    this.saving = run.then(() => { this.unsaved = false }, () => { this.unsaved = true })
+    await run
   }
 
   /** Has the key behind `address` been exposed, as far as this ledger knows? */
@@ -63,7 +82,7 @@ export class ExposureLedger {
     return this.keys.has(exposureKey(chain, address))
   }
 
-  /** Every event of one key, oldest first; all events when no account is given. */
+  /** The events of one key, oldest first (one per reason); all events when no account is given. */
   entries(chain?: string, address?: string): ExposureEntry[] {
     if (chain === undefined || address === undefined) return this.list.map((e) => ({ ...e }))
     const key = exposureKey(chain, address)
