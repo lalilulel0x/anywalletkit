@@ -11,6 +11,8 @@
 >
 > **Status (2026-12-04).** Checked against the leanSPHINCS specification and its known-answer vectors, the EIP drafts, and Vitalik Buterin's execution-layer plan of the same day. Sources are primary: EIPs, SIMDs, NEPs, specifications, repositories and the authors' own posts. Most of the standards involved are **drafts** and still moving. The proposal pins each one by commit and keeps everything experimental until it is final. The roadmap is Section 13.
 >
+> **Review (2026-12-04, [issue 83](https://github.com/ultratestbro/anywalletkit/issues/83)).** The maintainers accepted `PqSigner` as a separate interface (Q1), a native signing module as an exception, which they are building themselves (Q5), and the draft key type with the testnet lock (Q2). `packages/bunker` goes to `main` on its own, ahead of the rest. `PqSigner` and `pq-hash` stay on `feat/pqai` until a final key type and an audit plan exist. Lean vaults (Section 7) are taken up after Step 2 (Q12). Their review also found that the signer trusted stored public data; that is fixed (5.3, and Section 11, item 12).
+>
 > **This pull request already contains Step 1 as code**: the `PqSigner` interface in `core`, leanSPHINCS in TypeScript (`packages/pq-hash`, matching the reference vectors), Bunker mode (`packages/bunker`), a runnable example of every step (`examples/pqai`) and a Hermes check. Both packages are private and unpublished. [`rfcs/0001/IMPLEMENTATION.md`](0001/IMPLEMENTATION.md) lists every file, and the files each later step changes.
 
 ---
@@ -262,8 +264,8 @@ SK.seed = seed (L = 32)   // leanSPHINCS: the whole secret key
 - **One key per account, for every chain.** ERC-8499 has no chain in a key's name, so account `n` has one leanSPHINCS key and it protects that account on every chain. This is the design rule of this RFC taken literally, and it means any wallet, hardware wallet or recovery tool that implements the ERC restores the key behind every chain's vault from the phrase. What a signature is valid for is fixed by the signed bytes: a transaction hash, or `pqDigest`, which names the chain, the account and the nonce (Section 11, item 11). A wallet that wants a chain's key to be unlinkable from the others uses another account number for that chain and records it (Q2).
 - **Rotation** takes the key of the next unused `account`, as the ERC describes for a key that is replaced (6.3, 7.3). The account or vault names its current key; the keyring records which ERC-8499 account each wallet account uses.
 - **No new backup.** `seed-vault`, `backup-cloud` and `secure-storage-react-native` stay unchanged: the seed already covers every PQ key. Because the scheme is stateless, restoring a backup is always safe (unlike XMSS, Section 5.6).
-- Public keys are expensive: leanSPHINCS key generation is 271,361 Keccak-f permutations (the top tree; 0.3–0.5 s on V8, measured). So the keyring computes each PQ public key and address once and stores it in public metadata.
-- **Cache the top tree.** The same top tree (2,047 nodes, 32 KB) is rebuilt for every signature and is more than half of the signing work. Its nodes are public values (hashes of one-time public keys), so they can be cached per unlock or stored with the public metadata. This halves signing time (5.5). A corrupted cache can only produce an invalid signature, which verify-before-release rejects.
+- **The stored public key is for display, never the signer's source.** leanSPHINCS key generation is 271,361 Keccak-f permutations (the top tree; 0.3–0.5 s on V8, measured), so the keyring stores each PQ public key and address in public metadata and can list accounts while it is locked. Whoever can write that metadata can change it without the seed. So at unlock the signer computes the key again from the seed (one key generation), compares the stored one, and refuses a mismatch; the keyring shows no receive address of a key it has not checked in this session (Section 11, item 12).
+- **The top tree is kept in memory, and never stored.** The same top tree (2,047 nodes, 32 KB) is needed for every signature and is more than half of the signing work, so a signer keeps the one it built from the seed at unlock (5.5). Its nodes are public values, but a tree that does not belong to the seed is not harmless: the tree's root goes into the message digest, so a signature made over a foreign tree opens FORS leaves of the real key for a digest that key never produced, and a foreign tree that is consistent in itself gives a signature that verifies under the foreign root. An earlier revision of this RFC allowed the tree in stored metadata and said a bad cache could only give an invalid signature. The maintainers showed otherwise while porting the scheme. `leanSphincsSign` now takes only an opaque handle that key generation returned for the same seed in the same session, and `LeanSphincsSigner` takes no tree at all.
 
 The stored metadata:
 
@@ -286,7 +288,7 @@ ERC-8499 defines the key types of SLH-DSA and no other. A key type the ERC does 
 
 So there is nothing to register, and a purpose number is the wrong tool: [BIP-43](https://github.com/bitcoin/bips/blob/master/bip-0043.mediawiki) purposes belong to BIP-32 paths, and neither Draft uses one. (An earlier revision of this RFC used a SLIP-10-style tree under `m/8141'/…`. 8141 is the number of the frame-transaction EIP, not a registered purpose, and "HMAC-SHA512 over the BIP-39 seed, under its own label" is one of the divergences ERC-8499 was written to end.)
 
-**Until a proposal defines the key type**, `pq-hash` derives leanSPHINCS keys under a key type of its own, as the ERC allows a definer to: `docs.anywallet.tech/lean-sphincs/draft-0-testnet` (`LEAN_SPHINCS_KEY_TYPE`). Once a real key is derived, a change to the key type moves every key. So the draft is built to never produce a real key:
+**Until a proposal defines the key type**, `pq-hash` derives leanSPHINCS keys under a key type of its own, as the ERC allows a definer to: `anywallet.tech/lean-sphincs/draft-0-testnet` (`LEAN_SPHINCS_KEY_TYPE`). The definer name is the project's root domain, which is what the maintainers asked for: a docs host is a hosting detail. Once a real key is derived, a change to the key type moves every key. So the draft is built to never produce a real key:
 
 - **The key type says `draft` and `testnet`.** ERC-8499 requires another string for another procedure, so the final key type is a different string. No key of the draft is ever a key of the final scheme, and nobody has to keep the draft alive for mainnet funds. A change to the draft is a new string, never an edit. The key type is stored with every key.
 - **Locked to testnets in code**, not only in the README (`packages/pq-hash/src/testnets.ts`). While `PQ_TESTNET_ONLY` is `true`, every place that ties a key to a chain calls `assertPqTestnet(chain)`:
@@ -294,7 +296,7 @@ So there is nothing to register, and a purpose number is the wrong tool: [BIP-43
   - `commitBindings` refuses a binding for a mainnet address, because a published commitment is for good;
   - the account and vault address builders of Steps 2 and 3 must make the same call before they compute an address.
 
-  The list is an allowlist, equal to the SDK's default testnets (`DEFAULT_TESTNETS` in `networks`; a test keeps them equal), so an unknown chain is locked by default. There is no option that opens the lock. What it cannot do: stop someone who copies a public key into other code or edits the file. It stops accidents, and it keeps the SDK from producing or using a mainnet key of a draft key type.
+  The list is an allowlist, equal to the SDK's default testnets (`DEFAULT_TESTNETS` in `networks`; a test keeps them equal), so an unknown chain is locked by default. There is no option that opens the lock. What it cannot do: stop someone who copies a public key into other code or edits the file. The scheme functions and the derivation take no chain and are not behind it, and for a transaction hash the lock rests on the chain the caller states. It stops accidents, and it keeps the SDK from producing or using a mainnet key of a draft key type.
 
 **How it gets settled**, in this order of preference:
 
@@ -311,12 +313,12 @@ The lock opens in one release, which does all of this at once: takes the publish
 The measurements in 5.5 decide the split:
 
 - **`@anywalletkit/pq-hash` (pure TypeScript).** Key generation, signing and verification. It signs wherever JavaScript runs on a JIT: Node (backend bots) and the browser extension (`extension-kit` targets Chromium, which is V8). It **verifies** everywhere, Hermes included.
-- **`@anywalletkit/pq-hash-react-native` (native, new).** Key generation and signing on phones: one portable C file (Keccak-f and the scheme) behind an Expo module, built like `secure-storage-react-native`. Pure-TypeScript signing on Hermes takes 17–33 s on a desktop-class CPU (5.5), so it cannot ship.
+- **`@anywalletkit/pq-hash-react-native` (native, new, built by the maintainers).** Key generation and signing on phones: one portable C file (Keccak-f and the scheme) behind an Expo module, built like `secure-storage-react-native`. Pure-TypeScript signing on Hermes takes 17–33 s on a desktop-class CPU (5.5), so it cannot ship. The maintainers' first milestone, as they report it in [issue 83](https://github.com/ultratestbro/anywalletkit/issues/83): the C core gives the 5 reference vectors byte for byte, agrees with this package on 256 of 256 random cross-checks in both directions (C signs and TypeScript verifies, and the reverse), is clean under ASan and UBSan, and signs in about 119 ms on an M2 (57 ms with the kept top tree). It is not yet built into an app or measured on a device. Its wrapper checks the public key against the seed and keeps a top tree only from the same session, as the TypeScript signer does.
 - **The TypeScript verifier checks every native signature before it is released** (5.2). Two independent implementations must agree on every signature, which catches a miscompiled or faulted native signer.
 - **SLH-DSA (and the opt-in lattice tier):** `@noble/post-quantum@0.7.1`, pinned exactly. It is self-audited only and makes **no constant-time claim** ([README](https://github.com/paulmillr/noble-post-quantum)). Hash-based signing leaks less through side channels than Falcon: secrets only enter PRF calls, and there is no secret-dependent floating point.
 - **Cross-implementation checks (CI, Node only):** EthLib's known-answer vectors (key generation, signing, verification, pinned by `SHA256SUMS`); the Rust reference through `@kevaundray/lean-pq` ([npm](https://www.npmjs.com/package/@kevaundray/lean-pq), N-API, Node only) on random messages; SLH-DSA against NIST ACVP vectors; an EVM verifier on anvil (6.4).
 
-This needs a decision from maintainers: the README says native code lives only in the optional storage packages. A native signer is a new exception to that rule (Q5).
+The README says native code lives only in the optional storage packages. A native signer is a new exception to that rule, and the maintainers accepted it (Q5).
 
 ### 5.5 Performance (measured)
 
@@ -326,7 +328,7 @@ Measured on 2026-12-04 with the prototype, single thread, Apple M4 Max. "Unrolle
 |---|---|---|---|---|
 | Key generation | 0.48 s | 0.29 s | **18 s** | 55 s |
 | Sign | 0.87–0.96 s | 0.53 s | **33 s** | 101 s |
-| Sign, top tree cached (5.3) | 0.40–0.48 s | 0.28 s | **17 s** | 52 s |
+| Sign, top tree kept from key generation (5.3) | 0.40–0.48 s | 0.28 s | **17 s** | 52 s |
 | Verify | 1.0 ms | 0.6 ms | **35 ms** | 104 ms |
 
 What this means:
@@ -341,8 +343,8 @@ What this means:
 |---|---|---|
 | Sign on a phone (native module), p95 | ≤ 1 s on the reference Android device (Q5) | On-device harness, recorded per release |
 | Verify on Hermes (TypeScript) | ≤ 300 ms on the reference Android device | `pnpm test:hermes` plus the on-device harness |
-| Sign on V8 (TypeScript) | ≤ 1.5 s cold, ≤ 0.7 s with the top tree cached | `pnpm test` benchmark |
-| Key generation | Once per account, cached in `AccountMeta.pq` | — |
+| Sign on V8 (TypeScript) | ≤ 1.5 s cold, ≤ 0.7 s with the top tree kept | `pnpm test` benchmark |
+| Key generation | Once per account and unlock. The key stored in `AccountMeta.pq` is for display and is checked against it (5.3) | — |
 | UI thread | Never blocked | The native module runs off the JS thread. The TypeScript signer exposes a chunked `signAsync` that yields every N permutations, for the extension's service worker. |
 
 ### 5.6 Why no stateful schemes for wallet keys
@@ -596,7 +598,7 @@ A certificate **protects nothing until a chain accepts it**: an emergency fork t
 
 | Suite | Content |
 |---|---|
-| `describePqSigner` (new) | KATs: leanSPHINCS from EthLib's vectors at the pinned commit (key generation, signing, verification); SLH-DSA from NIST ACVP; derivation vectors (seed → `SK.seed` → public key) for `abandon … about` at indexes 0–4; sign→verify round trip; single-bit flips in the message, signature and public key all fail; the wrong message length throws; a digest not built by the domain-separation helper is refused; `dispose()` zeroizes and later calls throw; `JSON.stringify` / `util.inspect` show no secret. The same suite runs against the native signer. |
+| `describePqSigner` (in this pull request: `packages/conformance/src/pq-signer-suite.ts`) | What every `PqSigner` promises: it states its scheme, version and limit; its public key is stable and handed out as a copy; a signature verifies under that key and fails for a flipped bit in the message, the signature or the public key; a signature without a context is refused; leanSPHINCS refuses any message that is not 32 bytes; no secret can be read from the object or through JSON; `dispose()` ends it. Known answers and the requests a signer must refuse are passed in. `pq-hash` runs it for both of its signers with EthLib's signing vectors and its own refusals (a mainnet, a hash without its chain, a digest `pqDigest` did not build). The suite's own tests run it against seventeen signers that break one promise each, and each one fails. Still to add: SLH-DSA from NIST ACVP; derivation vectors (seed → `SK.seed` → public key) in `conformance`'s vector file once the key type is final; the native signer, in the maintainers' pull request. |
 | Cross-implementation (Node CI) | TypeScript signer vs Rust (N-API) on 10k random messages; TypeScript and native signers vs an EVM verifier on anvil (6.4); frame-transaction serialization vs execution-specs fixtures. |
 | Hermes (`pnpm test:hermes`) | Derivation and **verification** of every PQ algorithm against the vectors, with timings recorded. Signing is not run on Hermes (5.5); the native signer is tested on devices. |
 | `describePqVault` (new, Step 3) | Per chain, on its testnet or local validator: the vault verifier accepts EthLib's signing vectors and rejects single-bit flips; a replayed nonce fails; a payload for another vault or chain id fails; key rotation works and the old key then fails; a vault whose code hash is not pinned is refused; cost recorded. |
@@ -618,7 +620,8 @@ A certificate **protects nothing until a chain accepts it**: an emergency fork t
 8. **Privacy.** `scanExposure` queries RPCs for every address of a source. That links them at the RPC provider. Default to the user's own RPCs (`onlyOwnRpc`) and offer a slow, randomized scan mode.
 9. **One scheme is one point of failure.** If leanSPHINCS or Keccak-256 fails, every chain is affected together. On the device there is one more hash: the path from the BIP-39 seed to the leanSPHINCS secret is HKDF with HMAC-SHA512 (ERC-8499, 5.3), the primitive BIP-39 itself already uses. No chain verifies it, and breaking it means inverting a hash, not finding a collision. We accept this because the alternative is a different, less studied assumption per chain; chain-native second locks (Section 8) reduce it where they exist.
 10. **Vault code.** A vault on a non-EVM chain is new contract code with no formal proof. It must be immutable or upgradable only by `Q`, pinned by code hash, and audited before mainnet (7.3, 7.4).
-11. **One key on several chains.** leanSPHINCS verification checks no context, and ERC-8499 gives an account one key for every chain (5.3). A signature must therefore be useless anywhere but where it was meant: every signed 32 bytes bind their chain. An EVM transaction hash binds the chain id; everything else is a `pqDigest` over the chain, the account and the nonce, and the signer refuses a 'vault' or 'pq-message' signature over anything else. The price is linkability: the same `Q` appears in every chain's account or vault. A wallet that does not want that uses another ERC-8499 account for that chain. The 2^30 limit is shared by all chains of one key, which no wallet use approaches.
+11. **One key on several chains.** leanSPHINCS verification checks no context, and ERC-8499 gives an account one key for every chain (5.3). A signature must therefore be useless anywhere but where it was meant: every signed 32 bytes bind their chain. An EVM transaction hash binds the chain id; everything else is a `pqDigest` over the chain, the account and the nonce, and the signer refuses a 'vault' or 'pq-message' signature over anything else. The price is linkability: the same `Q` appears in every chain's account or vault. A wallet that does not want that uses another ERC-8499 account for that chain. The maintainers accepted one key for every chain for the testnet draft, and want this cost looked at again before a final key type (Q2). The 2^30 limit is shared by all chains of one key, which no wallet use approaches.
+12. **Stored public data.** The public key in the keyring's metadata, and anything else read from storage, can be changed by whoever can write there, without the seed. A signer that believes it signs under the wrong key or, with a stored top tree, opens one-time values of the real key for a digest that key never produced (5.3). So the signer trusts only the seed: it computes its public key and top tree from it at unlock, compares a stored public key and refuses a mismatch, and takes no top tree from outside. The same holds for a receive address: a wallet must not show one built from a stored key it has not checked in this session, or it may show an address someone else controls. And it holds for the request itself: the signer works on its own copy of the message and the options, a `pqDigest` counts only while the array still holds the bytes it was built with and only in the context of its domain, and a key held elsewhere (native module, HSM) is asked only after every check has passed.
 
 ---
 
@@ -648,11 +651,11 @@ Nothing here depends on anything outside this repository. The "In this PR" colum
 
 | # | Deliverable | Done when | In this PR |
 |---|---|---|---|
-| 1a | **Bunker mode** (Section 4): `packages/bunker`, kit policy composition, `nextSealedIndex`, docs | `describeBunker` green on Node and Hermes. Exposure verified on recorded fixtures for EVM / BTC / Tron / Zcash. Unsealable chains reported. | Ledger, sealability table, scan with an EVM probe, policies, sweep target; 13 tests through the kit's `applyPolicies` |
-| 1b | **leanSPHINCS signer** (Section 5): `PqSigner` in core, `externalPqSigner`, PQ derivation and vectors, leanSPHINCS in TypeScript and in the native module, SLH-DSA (noble), keyring `AccountMeta.pq` (state v2 and migration) | `describePqSigner` green on both signers against EthLib's vectors. Rust cross-check over 10k messages. The gates of 5.5 measured on the reference devices and published. | `PqSigner` in core; leanSPHINCS, signer, derivation in `pq-hash`; 30 tests; verification runs in `pnpm test:hermes`. Not yet: native module, SLH-DSA, keyring metadata |
+| 1a | **Bunker mode** (Section 4): `packages/bunker`, kit policy composition, `nextSealedIndex`, docs | `describeBunker` green on Node and Hermes. Exposure verified on recorded fixtures for EVM / BTC / Tron / Zcash. Unsealable chains reported. | Ledger, sealability table, scan with an EVM probe, policies, sweep target; 13 tests through the kit's `applyPolicies`. It leaves this pull request: the maintainers land `packages/bunker` on `main` as an experimental 0.1.0, with their review changes on top |
+| 1b | **leanSPHINCS signer** (Section 5): `PqSigner` in core, `externalPqSigner`, PQ derivation and vectors, leanSPHINCS in TypeScript and in the native module, SLH-DSA (noble), keyring `AccountMeta.pq` (state v2 and migration) | `describePqSigner` green on both signers against EthLib's vectors. Rust cross-check over 10k messages. The gates of 5.5 measured on the reference devices and published. | `PqSigner` in core; leanSPHINCS, the signer, the ERC-8499 derivation and the testnet lock in `pq-hash`; `describePqSigner` in `conformance`, passed by both signers; verification runs in `pnpm test:hermes`. Not yet: SLH-DSA, keyring metadata. The native module is the maintainers' (5.4) |
 | 1c | **One leanSPHINCS key per account on every chain**, stored as public metadata, and the optional commitment of every `(chain, address, Q)` binding, anchored on Ethereum (9.3) | Derivation vectors pinned for all seven chain families. Commitment builder and inclusion proofs tested. | `commitBindings`, `verifyBinding`; coin types for all seven families. Not yet: keyring integration |
 
-After Step 1 a user knows which keys are exposed, cannot expose a protected one by accident, and holds a leanSPHINCS key that signs and verifies on their device. **No mainnet funds are behind that key yet.** One decision is needed from maintainers: the native-module exception (Q5).
+After Step 1 a user knows which keys are exposed, cannot expose a protected one by accident, and holds a leanSPHINCS key that signs and verifies on their device. **No mainnet funds are behind that key yet.** The one decision Step 1 needed, the native-module exception (Q5), was accepted.
 
 ### Step 2: after Ethereum's PQAI update
 
@@ -671,6 +674,8 @@ After Step 1 a user knows which keys are exposed, cannot expose a protected one 
 - **Until then: Bunker mode** (Step 1a) is the protection.
 
 ### Step 3: every other chain, on the same key
+
+**Order.** The maintainers take the SDK side of this step up after Step 2 (Q12). Nothing in Steps 1 and 2 depends on it. The reference vaults are contract code and live outside this repository (7.3), so they can be written and checked against the same reference vectors in the meantime; trigger 3a needs nothing from the SDK.
 
 | # | Trigger | Depends on the chain? | The SDK then ships | Gap closed for |
 |---|---|---|---|---|
@@ -698,18 +703,25 @@ After Step 1 a user knows which keys are exposed, cannot expose a protected one 
 
 ## 14. Open questions for maintainers
 
-- **Q1.** Do you agree with `PqSigner` as a separate interface rather than widening `SignerCurve`/`SignScheme` (Section 3)?
-- **Q2.** The leanSPHINCS key type under ERC-8499 (5.3.1). Who defines it: the leanSPHINCS account proposal, or a short ERC from us and other wallets? Is `docs.anywallet.tech` the right definer name for the draft key type? And should every chain use the key of the same ERC-8499 account (one key, restorable anywhere, linkable across chains), or should the SDK give each chain family its own account number by a fixed rule?
+- **Q1.** Do you agree with `PqSigner` as a separate interface rather than widening `SignerCurve`/`SignScheme` (Section 3)? **Answered: yes.**
+- **Q2.** The leanSPHINCS key type under ERC-8499 (5.3.1). **Partly answered.** The draft's definer name is the root domain, `anywallet.tech`. One key per account for every chain is accepted for the testnet draft. Two things stay open, and both must be settled before a final key type:
+  - **Who defines the final key type:** the leanSPHINCS account proposal, or a short ERC from us and other wallets (the order of preference is in 5.3.1).
+  - **One key for every chain, or one per chain family.** Today's wallets do not link chain families: BIP-44 gives each coin type its own key. One leanSPHINCS key per account does, as soon as the account has an account or vault on two families, because each one names `Q`. The options:
+    1. *One key for every chain* (the draft). Any ERC-8499 tool restores it, and an account costs one key generation. `Q` links the account's addresses across families.
+    2. *One key type string per chain family*, for the same procedure. ERC-8499 forbids two procedures under one string, not two strings for one procedure. The account number keeps its meaning and nothing links families, but the definer of the key type has to define the family names, and each family costs one more key generation (0.3–0.5 s on V8, more on a phone).
+    3. *A fixed rule from (account, chain family) to an ERC-8499 account number.* Nothing links families, but the rule has to be standardized as well, or no other tool restores the keys, and account numbers stop meaning accounts.
+
+    If the families are to stay unlinked, option 2 is the one to raise with whoever defines the key type: it changes nothing in ERC-8499 itself.
 - **Q3.** The standard leanSPHINCS account: where is its specification, and which transport does it use before Hegotá? We found no public repository as of 2026-12-04.
 - **Q4.** The public mempool: with `MAX_VERIFY_GAS = 100,000`, does a leanSPHINCS account need the native scheme to be relayed, and which submission path should the SDK default to until then?
-- **Q5.** A native signing module for React Native (5.4): is this exception to the "pure TypeScript chain packages" rule acceptable? Which Android device is the reference for the gates in 5.5?
+- **Q5.** A native signing module for React Native (5.4): is this exception to the "pure TypeScript chain packages" rule acceptable? Which Android device is the reference for the gates in 5.5? **Answered: accepted**, and the maintainers are building the module (5.4). The reference Android device is still open.
 - **Q6.** Which SLH-DSA variant and context the Solana recovery-key program verifies, how it accepts signatures larger than 4,096 B, and where Ed25519-PoKoS is specified.
 - **Q7.** Audit: who, and when (before any Step 2 or Step 3 mainnet flag).
 - **Q8.** Bunker mode defaults. `warn` or `enforce`? Should `kit` offer it as a one-liner (`new Wallet(…, { bunker })`)?
 - **Q9.** The seed-proof prover: which hash-only STARK stack (Ethereum's leanVM, a Plonky3/FRI zkVM without a pairing wrapper, or another), and whether `seed-proof` lives in this repo or as a separate package.
 - **Q10.** Should the certificate format be proposed as a cross-chain standard (CAIP / SLIP) so that forks and recovery programs on different chains accept the same object?
-- **Q11.** This pull request carries Step 1 as code next to the RFC. Would you rather review the RFC alone first, with the code as separate pull requests per package?
-- **Q12.** Lean vaults (Section 7): do you want this SDK to drive leanSPHINCS accounts on Tron, Solana, TON and NEAR? If so, where should the reference vaults live (they are contract code, so not in this repository), and which chain goes first?
+- **Q11.** This pull request carries Step 1 as code next to the RFC. Would you rather review the RFC alone first, with the code as separate pull requests per package? **Answered: yes.** `bunker` goes first, to `main`, landed by the maintainers. The RFC is discussed in [issue 83](https://github.com/ultratestbro/anywalletkit/issues/83). `PqSigner` and `pq-hash` stay on `feat/pqai` until the key type and the audit plan are settled.
+- **Q12.** Lean vaults (Section 7): do you want this SDK to drive leanSPHINCS accounts on Tron, Solana, TON and NEAR? If so, where should the reference vaults live (they are contract code, so not in this repository), and which chain goes first? **Answered: not now.** The maintainers come back to it after Step 2. Still open for then: where the reference vaults live, and which chain goes first.
 - **Q13.** NEAR: can an ML-DSA-65 key (NEP-645) be a function-call access key, so that it works as a second lock on a vault (8.3)?
 
 ---
