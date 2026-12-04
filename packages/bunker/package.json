@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/bunker",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Bunker mode for Any Wallet Kit: know which keys have shown their public key, keep protected accounts from showing theirs, and sweep to sealed addresses. An exposure ledger, per-chain sealability, an exposure scan and policies that compose over the kit's own. No new cryptography. EXPERIMENTAL (RFC 0001).",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",
