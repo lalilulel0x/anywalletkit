@@ -30,31 +30,47 @@ export interface PqDigestInput {
   payload: Uint8Array
 }
 
-/** Every digest this module built, with the chain it names. */
-const BUILT = new WeakMap<Uint8Array, string>()
+/** Every digest this module built: what it was built for, and a copy of its bytes. */
+const BUILT = new WeakMap<Uint8Array, { domain: PqDigestDomain; chain: string; bytes: Uint8Array }>()
 
-/** The digest of `input`. The returned array is remembered: see {@link isPqDigest}. */
+/**
+ * The digest of `input`. The returned array is remembered with its domain, its chain and its
+ * bytes, so the signer can tell that an array came from here and still holds what was built.
+ */
 export function pqDigest(input: PqDigestInput): Uint8Array {
-  if (input.domain !== 'vault' && input.domain !== 'pq-message') throw new RangeError(`Unknown digest domain '${String(input.domain)}'.`)
-  if (!/^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$/.test(input.chain)) throw new RangeError(`Not a CAIP-2 chain id: ${input.chain}`)
-  if (input.account === '') throw new RangeError('A digest needs the account it acts for.')
-  const digest = keccak256(
-    keccak256('anywalletkit/pq-digest/v1/', input.domain),
-    keccak256(input.chain),
-    keccak256(input.account),
-    uint256(input.nonce),
-    keccak256(input.payload),
-  )
-  BUILT.set(digest, input.chain)
+  // Each field is read once: what is checked is what is hashed and what is remembered.
+  const { domain, chain, account, nonce, payload } = input
+  if (domain !== 'vault' && domain !== 'pq-message') throw new RangeError(`Unknown digest domain '${String(domain)}'.`)
+  if (typeof chain !== 'string' || !/^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$/.test(chain)) throw new RangeError(`Not a CAIP-2 chain id: ${String(chain)}`)
+  if (typeof account !== 'string' || account === '') throw new RangeError('A digest needs the account it acts for.')
+  const digest = keccak256(keccak256('anywalletkit/pq-digest/v1/', domain), keccak256(chain), keccak256(account), uint256(nonce), keccak256(payload))
+  BUILT.set(digest, { domain, chain, bytes: Uint8Array.from(digest) })
   return digest
 }
 
-/** True for an array returned by {@link pqDigest} (the same object, not a copy). */
+/** What `bytes` was built for, when it is an array {@link pqDigest} returned and nobody wrote to it since. */
+function builtFor(bytes: Uint8Array): { domain: PqDigestDomain; chain: string } | undefined {
+  const built = BUILT.get(bytes)
+  if (!built || bytes.length !== built.bytes.length) return undefined
+  let diff = 0
+  for (let i = 0; i < built.bytes.length; i++) diff |= bytes[i]! ^ built.bytes[i]!
+  return diff === 0 ? built : undefined
+}
+
+/**
+ * True for an array returned by {@link pqDigest}: the same object, not a copy, and with the bytes
+ * it was returned with. An array that was written to afterwards is no longer a digest.
+ */
 export function isPqDigest(bytes: Uint8Array): boolean {
-  return BUILT.has(bytes)
+  return builtFor(bytes) !== undefined
 }
 
 /** The chain a digest built by {@link pqDigest} names; `undefined` for any other bytes. */
 export function pqDigestChain(bytes: Uint8Array): string | undefined {
-  return BUILT.get(bytes)
+  return builtFor(bytes)?.chain
+}
+
+/** The domain a digest built by {@link pqDigest} is for; `undefined` for any other bytes. */
+export function pqDigestDomain(bytes: Uint8Array): PqDigestDomain | undefined {
+  return builtFor(bytes)?.domain
 }

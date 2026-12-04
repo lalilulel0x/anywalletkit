@@ -12,6 +12,11 @@
  * account and vault address builders of Steps 2 and 3. A chain that is not on the list below is
  * refused, so a new or unknown network is locked by default.
  *
+ * What is not behind the lock: the scheme functions (`leanSphincsKeygen`, `leanSphincsSign`,
+ * `leanSphincsVerify`) and the derivation. They take no chain; they are the scheme itself, for tests
+ * and for other implementations to check against. And for a transaction hash, which does not show
+ * its chain, the lock rests on the chain the caller states.
+ *
  * The list is the SDK's own table of default testnets (`DEFAULT_TESTNETS` in
  * `@anywalletkit/networks`); a test keeps the two equal.
  */

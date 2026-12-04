@@ -66,4 +66,18 @@ describe('binding commitment', () => {
     expect(() => commitBindings([], salt)).toThrow(RangeError)
     expect(() => commitBindings(bindings, new Uint8Array(16))).toThrow(RangeError)
   })
+
+  // Every part of a leaf has a fixed length, so a proof opens one binding and no other reading of the same bytes.
+  it('refuses a salt, a sibling, a root or a public key of the wrong length', () => {
+    const { root, proofs } = commitBindings(bindings, salt)
+    const proof = proofs[0]!
+    const binding = bindings[0]!
+    expect(verifyBinding(root, binding, proof)).toBe(true)
+    expect(verifyBinding(root, binding, { ...proof, leafSalt: new Uint8Array(0) })).toBe(false)
+    expect(verifyBinding(root, binding, { ...proof, leafSalt: proof.leafSalt.subarray(0, 31) })).toBe(false)
+    expect(verifyBinding(root, { ...binding, publicKey: new Uint8Array(64) }, proof)).toBe(false)
+    expect(verifyBinding(root.subarray(0, 31), binding, proof)).toBe(false)
+    if (proof.siblings.length > 0) expect(verifyBinding(root, binding, { ...proof, siblings: [proof.siblings[0]!.subarray(0, 31), ...proof.siblings.slice(1)] })).toBe(false)
+    expect(() => commitBindings([{ ...binding, publicKey: new Uint8Array(33) }], salt)).toThrow(RangeError)
+  })
 })

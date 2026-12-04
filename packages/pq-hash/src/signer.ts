@@ -1,43 +1,65 @@
 import { SignerError, externalPqSigner, type PqSignOptions, type PqSigner } from '@anywalletkit/core'
 import { HBKD_VERSION, LEAN_SPHINCS_KEY_TYPE, derivePqSecretSeed } from './derive.js'
-import { isPqDigest, pqDigestChain } from './digest.js'
+import { pqDigestChain, pqDigestDomain } from './digest.js'
 import { assertPqTestnet } from './testnets.js'
 import { toHex } from './keccak.js'
 import { LEAN_SPHINCS, LEAN_SPHINCS_VERSION, leanSphincsKeygen, leanSphincsSign, leanSphincsVerify, type LeanSphincsTopTree } from './lean-sphincs.js'
 
+/** The contexts leanSPHINCS signs in (the table in `@anywalletkit/core`'s `pq-signer.ts`). */
+const CONTEXTS: readonly string[] = ['evm-frame', 'evm-userop', 'vault', 'pq-message']
+
 /**
  * Contexts whose 32 bytes are not a chain's own transaction hash. For these the signer accepts
- * only a digest built by `pqDigest`, which binds the chain, the account and a nonce.
+ * only a digest built by `pqDigest` for that same context, which binds the chain, the account and
+ * a nonce.
  */
 const DIGEST_CONTEXTS: readonly string[] = ['vault', 'pq-message']
 
 /**
- * The checks every leanSPHINCS signature passes before any secret is touched: 32 bytes, a digest of
- * this package in the digest contexts, and a chain this package may act for.
+ * The checks every leanSPHINCS signature passes before any secret is touched or any backend is
+ * asked: a context this scheme signs in, 32 bytes, a digest of this package where the context
+ * needs one, and a chain this package may act for.
  *
  * In a digest context the chain is the one the digest names, so it cannot be misstated. In the
  * other contexts the 32 bytes are a chain's own transaction hash, which does not show its chain:
  * the caller states it in `options.chain`, and whoever builds the transaction passes its chain id.
+ * There the lock rests on that statement: it stops a wallet's own mistakes, not a caller that lies.
+ *
+ * Returns copies of the message and the options. What was checked is what gets signed, whatever
+ * the caller does with its own objects afterwards.
  */
-function checkRequest(message: Uint8Array, options: PqSignOptions): void {
-  if (typeof options?.context !== 'string' || options.context === '') throw new SignerError('A post-quantum signature needs a context.')
-  if (message.length !== LEAN_SPHINCS.messageBytes) throw new SignerError(`leanSPHINCS signs a 32-byte digest; got ${message.length} bytes.`)
-  let chain = options.chain
-  if (DIGEST_CONTEXTS.includes(options.context)) {
-    const named = pqDigestChain(message)
-    if (!isPqDigest(message) || named === undefined) {
-      throw new SignerError(`A '${options.context}' signature needs a digest built by pqDigest: leanSPHINCS checks no context of its own.`)
+function checkRequest(message: Uint8Array, options: PqSignOptions): { message: Uint8Array; options: PqSignOptions } {
+  const context: unknown = options?.context
+  const stated: unknown = options?.chain
+  if (typeof context !== 'string' || context === '') throw new SignerError('A post-quantum signature needs a context.')
+  if (!CONTEXTS.includes(context)) throw new SignerError(`leanSPHINCS signs in the contexts ${CONTEXTS.map((c) => `'${c}'`).join(', ')}; not in '${context}'.`)
+  if (!(message instanceof Uint8Array) || message.length !== LEAN_SPHINCS.messageBytes) {
+    throw new SignerError(`leanSPHINCS signs a 32-byte digest in a Uint8Array; got ${message instanceof Uint8Array ? `${message.length} bytes` : typeof message}.`)
+  }
+  if (stated !== undefined && typeof stated !== 'string') throw new SignerError('The chain of a signature is a CAIP-2 id.')
+  const domain = pqDigestDomain(message)
+  const named = pqDigestChain(message)
+  let chain = stated
+  if (DIGEST_CONTEXTS.includes(context)) {
+    if (domain === undefined || named === undefined) {
+      throw new SignerError(`A '${context}' signature needs a digest built by pqDigest: leanSPHINCS checks no context of its own.`)
     }
+    if (domain !== context) throw new SignerError(`The digest was built by pqDigest for '${domain}', not for '${context}'.`)
     if (chain !== undefined && chain !== named) throw new SignerError(`The digest is for '${named}', not for '${chain}'.`)
     chain = named
+  } else if (domain !== undefined) {
+    throw new SignerError(`A digest built by pqDigest for '${domain}' is signed in the '${domain}' context, not in '${context}'.`)
   }
-  assertPqTestnet(chain, `A leanSPHINCS '${options.context}' signature`)
+  assertPqTestnet(chain, `A leanSPHINCS '${context}' signature`)
+  return { message: Uint8Array.from(message), options: Object.freeze({ context, chain }) }
 }
 
 /** The secret seed of every signer, outside the object: never an own property. */
 const SECRETS = new WeakMap<LeanSphincsSigner, Uint8Array>()
-/** The top tree of every signer: public values, kept so that later signatures cost half. */
+/** The top tree of every signer, built from its own seed at construction: later signatures cost half. */
 const TOP_TREES = new WeakMap<LeanSphincsSigner, LeanSphincsTopTree>()
+/** The public key of every signer, computed from its seed. Outside the object, so nothing can replace it. */
+const PUBLIC_KEYS = new WeakMap<LeanSphincsSigner, Uint8Array>()
 
 function seedOf(signer: LeanSphincsSigner): Uint8Array {
   const seed = SECRETS.get(signer)
@@ -47,11 +69,16 @@ function seedOf(signer: LeanSphincsSigner): Uint8Array {
 
 /**
  * A leanSPHINCS key held locally. The 32-byte secret seed lives in one `Uint8Array`, zeroized by
- * `dispose()`. Every signature is verified before it is returned, which stops a faulty computation
- * from releasing a signature that helps a forger.
+ * `dispose()`.
+ *
+ * The signer trusts nothing but the seed. Its public key and its top tree are computed from the
+ * seed when it is built (one key generation, about 0.3 s on V8), never taken from stored data: a
+ * public key from the keyring's metadata is only compared with the computed one, and a mismatch
+ * ends construction. Every signature is then verified under that key before it is returned, which
+ * stops a faulty computation from releasing a signature that helps a forger.
  *
  * Signing takes about half a second on V8. On Hermes it takes tens of seconds: phones sign through
- * the native module and use this class to verify (RFC 0001, section 5.5).
+ * the native module and use this package to verify (RFC 0001, section 5.5).
  */
 export class LeanSphincsSigner implements PqSigner {
   readonly kind = 'seed' as const
@@ -64,37 +91,53 @@ export class LeanSphincsSigner implements PqSigner {
   readonly keyType: string | null
   /** The ERC-8499 account of the key; `null` for a bare secret seed. */
   readonly account: number | null
-  /** Public key, available without a call. */
-  readonly publicKey: Uint8Array
-
-  private constructor(secretSeed: Uint8Array, account: number | null, known?: { publicKey: Uint8Array; topTree?: LeanSphincsTopTree }) {
+  private constructor(secretSeed: Uint8Array, account: number | null, expectedPublicKey?: Uint8Array) {
     this.derivation = account === null ? 'none' : HBKD_VERSION
     this.keyType = account === null ? null : LEAN_SPHINCS_KEY_TYPE
     this.account = account
-    if (known) {
-      this.publicKey = known.publicKey.slice()
-      if (known.topTree) TOP_TREES.set(this, known.topTree)
-    } else {
-      const { publicKey, topTree } = leanSphincsKeygen(secretSeed)
-      this.publicKey = publicKey
-      TOP_TREES.set(this, topTree)
+    const { publicKey, topTree } = leanSphincsKeygen(secretSeed)
+    if (expectedPublicKey !== undefined) {
+      let diff = expectedPublicKey instanceof Uint8Array && expectedPublicKey.length === publicKey.length ? 0 : 1
+      if (diff === 0) for (let i = 0; i < publicKey.length; i++) diff |= expectedPublicKey[i]! ^ publicKey[i]!
+      if (diff !== 0) {
+        secretSeed.fill(0)
+        throw new SignerError('The stored leanSPHINCS public key is not the key of this seed: the stored data is wrong, or it is another seed or account. No signer was made; do not use the stored key or any address built from it.')
+      }
     }
+    PUBLIC_KEYS.set(this, publicKey)
+    TOP_TREES.set(this, topTree)
     SECRETS.set(this, secretSeed)
+    // Nothing on the object can be replaced or shadowed afterwards.
+    Object.freeze(this)
+  }
+
+  /** The public key, computed from the seed. Available without a call; each read is a copy. */
+  get publicKey(): Uint8Array {
+    return Uint8Array.from(PUBLIC_KEYS.get(this)!)
   }
 
   /**
    * The key of `account` under the 64-byte BIP-39 seed, derived as ERC-8499 does (see
-   * `derivePqSecretSeed`): a testnet key of the draft key type. Keeps no copy of the seed. Pass
-   * `known.publicKey` from the keyring's metadata to skip key generation (about 0.3 s).
+   * `derivePqSecretSeed`): a testnet key of the draft key type. Keeps no copy of the seed.
+   *
+   * `expectedPublicKey` is the public key the keyring stored for this account, if it has one. It
+   * is checked against the key the seed gives, before anything can be signed.
+   *
+   * @throws {@link SignerError} when `expectedPublicKey` is not the key of this seed and account.
    */
-  static fromSeed(seed: Uint8Array, account = 0, known?: { publicKey: Uint8Array; topTree?: LeanSphincsTopTree }): LeanSphincsSigner {
-    return new LeanSphincsSigner(derivePqSecretSeed(seed, 'lean-sphincs', account), account, known)
+  static fromSeed(seed: Uint8Array, account = 0, expectedPublicKey?: Uint8Array): LeanSphincsSigner {
+    return new LeanSphincsSigner(derivePqSecretSeed(seed, 'lean-sphincs', account), account, expectedPublicKey)
   }
 
-  /** Wrap a 32-byte secret seed. Takes ownership of `secretSeed` (zeroized on dispose). */
-  static fromSecretSeed(secretSeed: Uint8Array, known?: { publicKey: Uint8Array; topTree?: LeanSphincsTopTree }): LeanSphincsSigner {
+  /**
+   * Wrap a 32-byte secret seed. Takes ownership of `secretSeed`: it is zeroized on dispose, and
+   * also when `expectedPublicKey` (see {@link LeanSphincsSigner.fromSeed}) is not its key.
+   *
+   * @throws {@link SignerError} for a seed that is not 32 bytes, and for a wrong `expectedPublicKey`.
+   */
+  static fromSecretSeed(secretSeed: Uint8Array, expectedPublicKey?: Uint8Array): LeanSphincsSigner {
     if (secretSeed.length !== LEAN_SPHINCS.secretSeedBytes) throw new SignerError(`A leanSPHINCS secret seed is 32 bytes; got ${secretSeed.length}.`)
-    return new LeanSphincsSigner(secretSeed, null, known)
+    return new LeanSphincsSigner(secretSeed, null, expectedPublicKey)
   }
 
   /** Public view only, for logs and serializers. */
@@ -104,7 +147,7 @@ export class LeanSphincsSigner implements PqSigner {
 
   async getPublicKey(): Promise<Uint8Array> {
     seedOf(this)
-    return this.publicKey.slice()
+    return this.publicKey
   }
 
   /**
@@ -117,9 +160,16 @@ export class LeanSphincsSigner implements PqSigner {
    */
   async sign(message: Uint8Array, options: PqSignOptions): Promise<Uint8Array> {
     const seed = seedOf(this)
-    checkRequest(message, options)
-    const signature = leanSphincsSign(seed, message, TOP_TREES.get(this))
-    if (!leanSphincsVerify(this.publicKey, message, signature)) {
+    const request = checkRequest(message, options)
+    let signature: Uint8Array
+    try {
+      signature = leanSphincsSign(seed, request.message, TOP_TREES.get(this))
+    } catch (error) {
+      // The seed array is the caller's old one (`fromSecretSeed` took ownership): it was changed.
+      if (error instanceof RangeError) throw new SignerError('The secret seed of this signer was changed after the signer was made. Nothing was signed; make a new signer.')
+      throw error
+    }
+    if (!leanSphincsVerify(PUBLIC_KEYS.get(this)!, request.message, signature)) {
       signature.fill(0)
       TOP_TREES.delete(this)
       throw new SignerError('leanSPHINCS produced a signature that does not verify; nothing was released.')
@@ -149,10 +199,11 @@ export interface ExternalLeanSphincsSignerOptions {
  * A leanSPHINCS key held elsewhere: an HSM, a backend, or the React Native native module. Every
  * signature it returns is verified here, in TypeScript, before it is released, so two independent
  * implementations have to agree. Like the local signer it acts only for testnets while the package
- * is locked (`PQ_TESTNET_ONLY`).
+ * is locked (`PQ_TESTNET_ONLY`), and the backend is asked only after every check has passed, with
+ * copies of the message and the options.
  */
 export function externalLeanSphincsSigner(options: ExternalLeanSphincsSignerOptions): PqSigner {
-  if (options.publicKey.length !== LEAN_SPHINCS.publicKeyBytes) throw new SignerError(`A leanSPHINCS public key is 32 bytes; got ${options.publicKey.length}.`)
+  if (!(options.publicKey instanceof Uint8Array) || options.publicKey.length !== LEAN_SPHINCS.publicKeyBytes) throw new SignerError('A leanSPHINCS public key is 32 bytes in a Uint8Array.')
   const inner = externalPqSigner({
     algorithm: 'lean-sphincs',
     version: LEAN_SPHINCS_VERSION,
@@ -166,8 +217,9 @@ export function externalLeanSphincsSigner(options: ExternalLeanSphincsSignerOpti
   return {
     ...inner,
     async sign(message, signOptions) {
-      checkRequest(message, signOptions)
-      return inner.sign(message, signOptions)
+      // The backend is asked only for what passed the checks: copies, not the caller's objects.
+      const request = checkRequest(message, signOptions)
+      return inner.sign(request.message, request.options)
     },
   }
 }

@@ -38,11 +38,24 @@ export const LEAN_SPHINCS = {
 export const LEAN_SPHINCS_VERSION = 'lean-sphincs/v0+c4474ed'
 
 /**
- * The top hypertree layer of one key, level by level. It holds public values only (hashes of
- * one-time public keys), and it is the larger half of the work of every signature, so a signer
- * may keep it between calls. A wrong cache can only yield a signature that does not verify.
+ * A handle to the top hypertree layer of one key, as {@link leanSphincsKeygen} built it. The top
+ * layer is the larger half of the work of every signature, so a signer may keep it between calls.
+ *
+ * The handle is opaque on purpose. It carries no data, so a caller cannot store it, restore it or
+ * build one: the tree stays inside this module, tied to the seed it was built from, and
+ * {@link leanSphincsSign} refuses a handle that is not of its seed.
+ *
+ * A top tree that does not belong to the seed is not harmless. The message digest depends on the
+ * tree's root, so signing over a foreign tree opens FORS leaves of the real key for a digest the
+ * real key never produced, and when the foreign tree is consistent in itself the result verifies
+ * under the foreign root. A top tree is therefore never taken from stored data.
  */
-export type LeanSphincsTopTree = readonly Uint8Array[]
+export interface LeanSphincsTopTree {
+  readonly kind: 'lean-sphincs-top-tree'
+}
+
+/** The trees behind the handles: PK.seed of the seed that built each one, and its levels. */
+const TOP_TREES = new WeakMap<LeanSphincsTopTree, { pkSeed: Uint8Array; levels: Uint8Array[] }>()
 
 const N = 16
 const CHAINS = 64 // WOTS+C chains
@@ -152,6 +165,7 @@ function expand(h: Hasher, skSeed: Uint8Array): Keys {
   h.keccak(tmp, tmp.length, full, 0, 32)
   tmp.fill(0)
   const pkSeed = full.slice(0, N)
+  full.fill(0)
   h.setPublicSeed(pkSeed)
   return { skSeed, skPrf, pkSeed }
 }
@@ -253,27 +267,30 @@ function assertLength(what: string, bytes: Uint8Array, length: number): void {
   if (!(bytes instanceof Uint8Array) || bytes.length !== length) throw new RangeError(`leanSPHINCS: ${what} must be ${length} bytes.`)
 }
 
-/** Result of {@link leanSphincsKeygen}. Both fields are public values. */
+/** Result of {@link leanSphincsKeygen}. */
 export interface LeanSphincsPublic {
-  /** PK.seed ‖ PK.root, 32 bytes. */
+  /** PK.seed ‖ PK.root, 32 bytes. Public: store it, show it, build addresses from it. */
   publicKey: Uint8Array
-  /** The top tree, reusable by {@link leanSphincsSign}. */
+  /** A handle to the top tree, for {@link leanSphincsSign} with the same seed, in this session. */
   topTree: LeanSphincsTopTree
 }
 
 /**
- * The public key of `secretSeed`. Costs 271,361 Keccak-f permutations (the whole top tree), so
- * callers compute it once per key and store the result: it is public.
+ * The public key of `secretSeed`. Costs 271,361 Keccak-f permutations (the whole top tree). The
+ * public key may be stored. A stored public key is not proof of what the seed's key is: whoever
+ * signs computes it again from the seed (see `LeanSphincsSigner`).
  */
 export function leanSphincsKeygen(secretSeed: Uint8Array): LeanSphincsPublic {
   assertLength('the secret seed', secretSeed, LEAN_SPHINCS.secretSeedBytes)
   const h = new Hasher()
   const k = expand(h, secretSeed)
   try {
-    const topTree = buildTree(h, k, TOP, 0)
+    const levels = buildTree(h, k, TOP, 0)
     const publicKey = new Uint8Array(32)
     publicKey.set(k.pkSeed, 0)
-    publicKey.set(topTree[HEIGHTS[TOP]]!, N)
+    publicKey.set(levels[HEIGHTS[TOP]]!, N)
+    const topTree: LeanSphincsTopTree = Object.freeze({ kind: 'lean-sphincs-top-tree' })
+    TOP_TREES.set(topTree, { pkSeed: k.pkSeed.slice(), levels })
     return { publicKey, topTree }
   } finally {
     k.skPrf.fill(0)
@@ -283,11 +300,14 @@ export function leanSphincsKeygen(secretSeed: Uint8Array): LeanSphincsPublic {
 
 /**
  * Sign a 32-byte `message`. Deterministic: the same seed and message give the same signature.
- * `topTree` (from {@link leanSphincsKeygen} of the same seed) skips rebuilding the top tree, about
- * half of the work.
+ * `topTree` (the handle {@link leanSphincsKeygen} returned for the same seed, in this session) skips
+ * rebuilding the top tree, about half of the work.
  *
  * leanSPHINCS verification checks no context string. The 32 bytes must already bind the chain, the
  * account and a nonce: a transaction hash does, and `pqDigest` does for everything else.
+ *
+ * @throws RangeError for a seed or message of the wrong length, and for a `topTree` that
+ * `leanSphincsKeygen` did not return for this seed in this session. Nothing is signed then.
  */
 export function leanSphincsSign(secretSeed: Uint8Array, message: Uint8Array, topTree?: LeanSphincsTopTree): Uint8Array {
   assertLength('the secret seed', secretSeed, LEAN_SPHINCS.secretSeedBytes)
@@ -296,9 +316,17 @@ export function leanSphincsSign(secretSeed: Uint8Array, message: Uint8Array, top
   const k = expand(h, secretSeed)
   const secrets: Uint8Array[] = [k.skPrf]
   try {
-    const top = topTree ?? buildTree(h, k, TOP, 0)
-    const pkRoot = top[HEIGHTS[TOP]]
-    if (top.length !== HEIGHTS[TOP] + 1 || pkRoot?.length !== N) throw new RangeError('leanSPHINCS: not a top tree.')
+    let top: Uint8Array[]
+    if (topTree === undefined) {
+      top = buildTree(h, k, TOP, 0)
+    } else {
+      const kept = TOP_TREES.get(topTree)
+      let diff = kept ? 0 : 1
+      if (kept) for (let i = 0; i < N; i++) diff |= kept.pkSeed[i]! ^ k.pkSeed[i]!
+      if (!kept || diff !== 0) throw new RangeError('leanSPHINCS: not a top tree of this seed. A top tree is the handle leanSphincsKeygen returned for the same seed, in this session.')
+      top = kept.levels
+    }
+    const pkRoot = top[HEIGHTS[TOP]]!
 
     const sig = new Uint8Array(SIG_BYTES)
     let p = 0
@@ -464,7 +492,13 @@ export function leanSphincsVerify(publicKey: Uint8Array, message: Uint8Array, si
     }
     current = node.slice()
   }
-  if (stats) stats.permutations = h.permutations
+  if (stats) {
+    try {
+      stats.permutations = h.permutations
+    } catch {
+      // A caller's read-only object: the count is lost, the answer is not.
+    }
+  }
   let diff = 0
   for (let i = 0; i < N; i++) diff |= current[i]! ^ pkRoot[i]!
   return diff === 0

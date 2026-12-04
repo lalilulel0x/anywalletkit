@@ -100,10 +100,13 @@ export interface ExternalPqSignerOptions {
 /**
  * Wrap a signing callback (HSM, MPC, backend) as a {@link PqSigner}. The signature that comes back
  * is verified against `publicKey` before it is returned: a backend that answers with another key's
- * signature, or with a faulty one, does not get through.
+ * signature, or with a faulty one, does not get through. The backend gets copies of the message and
+ * the options, and nothing is released once `dispose()` has been called, even for a call in flight.
  */
 export function externalPqSigner(options: ExternalPqSignerOptions): PqSigner {
-  const publicKey = options.publicKey.slice()
+  if (!(options.publicKey instanceof Uint8Array)) throw new SignerError('A public key is a Uint8Array.')
+  // A real copy: `slice()` of a Node Buffer is a view of the caller's memory.
+  const publicKey = Uint8Array.from(options.publicKey)
   let disposed = false
   let count = 0n
   const alive = (): void => {
@@ -116,17 +119,25 @@ export function externalPqSigner(options: ExternalPqSignerOptions): PqSigner {
     lifetime: options.lifetime,
     async getPublicKey() {
       alive()
-      return publicKey.slice()
+      return Uint8Array.from(publicKey)
     },
     async sign(message, signOptions) {
       alive()
-      if (typeof signOptions?.context !== 'string' || signOptions.context === '') throw new SignerError('A post-quantum signature needs a context.')
+      const context: unknown = signOptions?.context
+      if (typeof context !== 'string' || context === '') throw new SignerError('A post-quantum signature needs a context.')
+      if (!(message instanceof Uint8Array)) throw new SignerError('A message to sign is a Uint8Array.')
+      // Copies: the caller keeps running while the backend is asked, and what is released has to be
+      // a signature of what was asked for, under the options that were given.
+      const asked = Uint8Array.from(message)
+      const askedOptions: PqSignOptions = Object.freeze({ ...signOptions, context })
       count += 1n
       await options.onSign?.(count)
-      const signature = await options.sign(message, signOptions)
+      alive()
+      const signature = await options.sign(Uint8Array.from(asked), askedOptions)
+      alive()
       let ok = false
       try {
-        ok = options.verify(publicKey, message, signature)
+        ok = signature instanceof Uint8Array && options.verify(publicKey, asked, signature)
       } catch {
         ok = false
       }

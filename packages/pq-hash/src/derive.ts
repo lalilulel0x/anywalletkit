@@ -19,8 +19,9 @@
  * - ERC-8499 requires another string for another procedure, so the final key type is a different
  *   string and no key derived here is ever a key of the final scheme. A change to this draft is a
  *   new string, never an edit.
- * - The signers and the commitment act only for testnets (`testnets.ts`), so no code path gives or
- *   uses a key for a mainnet.
+ * - The signers and the commitment act only for testnets (`testnets.ts`). The derivation itself and
+ *   the scheme functions take no chain and are not behind that lock: whoever calls them with a seed
+ *   is outside the SDK's signers.
  *
  * One key per account serves every chain: ERC-8499 has no chain in a key's name. What a signature
  * is valid for is fixed by the signed bytes (a transaction hash, or `pqDigest`, which names the
@@ -34,11 +35,11 @@ import type { PqAlgorithm } from '@anywalletkit/core'
 export const HBKD_VERSION = 'HBKD/v1'
 
 /**
- * The draft key type of leanSPHINCS: named by its definer, as ERC-8499 asks of a key type the ERC
- * does not define. A stateless key type with a 32-byte seed (leanSPHINCS's `SK.seed`) and a limit
+ * The draft key type of leanSPHINCS: named by its definer (the project's root domain), as ERC-8499
+ * asks of a key type the ERC does not define. A stateless key type with a 32-byte seed (leanSPHINCS's `SK.seed`) and a limit
  * of 2^30 signatures. It names the pinned parameter set `lean-sphincs/v0+c4474ed`.
  */
-export const LEAN_SPHINCS_KEY_TYPE = 'docs.anywallet.tech/lean-sphincs/draft-0-testnet'
+export const LEAN_SPHINCS_KEY_TYPE = 'anywallet.tech/lean-sphincs/draft-0-testnet'
 
 /** The ERC-8499 key type and seed length of each hash-based algorithm this package can derive. */
 const KEY_TYPES: Partial<Record<PqAlgorithm, { keyType: string; length: number }>> = {
@@ -79,6 +80,7 @@ export function hbkdRoot(ikm: Uint8Array): Uint8Array {
  *
  * @throws RangeError for a root that is not 64 bytes, an account outside 0 … 2^32 − 1, a length
  * outside 32 … 16320, a key type that is not 1 to 255 printable ASCII characters without a space,
+ * a key type with an empty definer before its `/`,
  * and a key type without `/` that ERC-8499 does not define or whose length is not the ERC's.
  */
 export function hbkdStatelessSeed(root: Uint8Array, account: number, keyType: string, length: number): Uint8Array {
@@ -86,6 +88,7 @@ export function hbkdStatelessSeed(root: Uint8Array, account: number, keyType: st
   if (!Number.isInteger(account) || account < 0 || account > 0xffffffff) throw new RangeError(`Bad account ${account}.`)
   if (!Number.isInteger(length) || length < 32 || length > 16320) throw new RangeError(`A seed is 32 to 16320 bytes; got ${length}.`)
   if (!/^[\x21-\x7e]{1,255}$/.test(keyType)) throw new RangeError('A key type is 1 to 255 printable ASCII characters, without a space.')
+  if (keyType.startsWith('/')) throw new RangeError('A key type that is not of ERC-8499 starts with the name of its definer, then `/`.')
   if (!keyType.includes('/')) {
     const erc = ERC_KEY_TYPES.exec(keyType)
     if (!erc) throw new RangeError(`'${keyType}' is not a key type of ERC-8499; any other key type starts with its definer and '/'.`)

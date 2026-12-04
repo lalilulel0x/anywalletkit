@@ -68,6 +68,7 @@ describe('leanSPHINCS verification refuses everything else', () => {
   })
 
   it('wrong lengths, without throwing', () => {
+    expect(leanSphincsVerify(publicKey, message, signature, Object.freeze({ permutations: 0 }))).toBe(true)
     expect(leanSphincsVerify(publicKey, message, signature.subarray(1))).toBe(false)
     expect(leanSphincsVerify(publicKey, message.subarray(1), signature)).toBe(false)
     expect(leanSphincsVerify(publicKey.subarray(1), message, signature)).toBe(false)
@@ -77,11 +78,23 @@ describe('leanSPHINCS verification refuses everything else', () => {
   it('signing refuses a message that is not 32 bytes, and a wrong top tree', () => {
     expect(() => leanSphincsSign(bytes(v.seed), new Uint8Array(31))).toThrow(RangeError)
     expect(() => leanSphincsSign(new Uint8Array(31), message)).toThrow(RangeError)
-    expect(() => leanSphincsSign(bytes(v.seed), message, [new Uint8Array(16)])).toThrow(RangeError)
+    expect(() => leanSphincsSign(bytes(v.seed), message, [new Uint8Array(16)] as never)).toThrow(RangeError)
   })
 
-  it('a top tree of another key gives a signature that does not verify', () => {
+  // A foreign top tree is not harmless: its root goes into the message digest, so signing over it
+  // opens FORS leaves of the real key for a digest the real key never produced.
+  it('signs over a top tree only when key generation built it from the same seed, in this session', () => {
+    const seed = bytes(v.seed)
+    const own = leanSphincsKeygen(seed)
     const other = leanSphincsKeygen(new Uint8Array(32).fill(7))
-    expect(leanSphincsVerify(publicKey, message, leanSphincsSign(bytes(v.seed), message, other.topTree))).toBe(false)
+    expect(hex(leanSphincsSign(seed, message, own.topTree))).toBe(v.signature)
+    // The handle carries no data, so there is nothing to store or to restore.
+    expect(Object.keys(own.topTree)).toEqual(['kind'])
+    expect(JSON.stringify(own.topTree)).toBe('{"kind":"lean-sphincs-top-tree"}')
+    for (const foreign of [other.topTree, { ...own.topTree }, JSON.parse(JSON.stringify(own.topTree)), structuredClone(own.topTree), [], {}, 'lean-sphincs-top-tree', null]) {
+      expect(() => leanSphincsSign(seed, message, foreign as never)).toThrow(/not a top tree of this seed/)
+    }
+    // A second key generation of the same seed is a tree of the same seed.
+    expect(hex(leanSphincsSign(seed, message, leanSphincsKeygen(seed).topTree))).toBe(v.signature)
   })
 })

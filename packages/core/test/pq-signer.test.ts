@@ -26,6 +26,37 @@ describe('externalPqSigner', () => {
     await expect(throws.sign(message, { context: 'evm-frame' })).rejects.toThrow(SignerError)
   })
 
+  it('gives the backend copies, verifies what it asked for, and releases nothing after dispose', async () => {
+    const asked: Array<{ message: Uint8Array; options: unknown }> = []
+    const signer = externalPqSigner({ ...base, sign: async (m, o) => { asked.push({ message: m, options: o }); m.fill(9); return good } })
+    const sent = message.slice()
+    const options = { context: 'evm-frame', chain: 'eip155:11155111' }
+    const pending = signer.sign(sent, options)
+    sent.fill(7)
+    options.context = 'vault'
+    expect(await pending).toEqual(good)
+    // The backend saw the message and the options as they were when sign() was called, and its own copy.
+    expect(asked[0]!.options).toEqual({ context: 'evm-frame', chain: 'eip155:11155111' })
+    expect(Object.isFrozen(asked[0]!.options)).toBe(true)
+    expect(asked[0]!.message).not.toBe(sent)
+    await expect(signer.sign(Array.from(message) as never, { context: 'evm-frame' })).rejects.toThrow(SignerError)
+    expect(asked.length).toBe(1)
+    const late = signer.sign(message, { context: 'evm-frame' })
+    signer.dispose()
+    await expect(late).rejects.toThrow(/disposed/)
+  })
+
+  it('keeps its own copy of the public key, also of a Node Buffer', async () => {
+    const buffer = Buffer.from(publicKey)
+    const signer = externalPqSigner({ ...base, publicKey: buffer, sign: async () => good })
+    const handed = await signer.getPublicKey()
+    handed.fill(0)
+    buffer.fill(0)
+    expect(await signer.getPublicKey()).toEqual(publicKey)
+    expect(await signer.sign(message, { context: 'evm-frame' })).toEqual(good)
+    expect(() => externalPqSigner({ ...base, publicKey: 'a'.repeat(32) as never, sign: async () => good })).toThrow(SignerError)
+  })
+
   it('needs a context', async () => {
     const signer = externalPqSigner({ ...base, sign: async () => good })
     await expect(signer.sign(message, { context: '' })).rejects.toThrow(/context/)

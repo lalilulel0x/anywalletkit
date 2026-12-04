@@ -40,7 +40,10 @@ const EMPTY = keccak256(Uint8Array.of(2))
 const LEAF = Uint8Array.of(0)
 const NODE = Uint8Array.of(1)
 
+/** Every part of a leaf has a fixed length, so two different bindings never give the same input. */
 function leafOf(binding: PqBinding, leafSalt: Uint8Array): Uint8Array {
+  if (leafSalt.length !== 32) throw new RangeError('A leaf salt is 32 bytes.')
+  if (binding.publicKey.length !== 32) throw new RangeError('A binding names a 32-byte public key.')
   return keccak256(LEAF, leafSalt, keccak256(binding.chain), keccak256(binding.address), keccak256(binding.version), binding.publicKey)
 }
 
@@ -79,9 +82,14 @@ export function commitBindings(bindings: readonly PqBinding[], salt: Uint8Array)
   return { root: row[0]!, proofs }
 }
 
-/** True when `binding` is the leaf at `proof.index` of the commitment `root`. */
+/**
+ * True when `binding` is the leaf at `proof.index` of the commitment `root`. Never throws: a proof,
+ * a salt, a sibling, a root or a public key of the wrong length is `false`.
+ */
 export function verifyBinding(root: Uint8Array, binding: PqBinding, proof: PqBindingProof): boolean {
   if (!Number.isInteger(proof.index) || proof.index < 0 || proof.index >= 2 ** proof.siblings.length) return false
+  if (root.length !== 32 || proof.leafSalt.length !== 32 || binding.publicKey.length !== 32) return false
+  if (proof.siblings.some((sibling) => sibling.length !== 32)) return false
   let node = leafOf(binding, proof.leafSalt)
   let at = proof.index
   for (const sibling of proof.siblings) {
