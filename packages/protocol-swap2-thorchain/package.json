@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-swap2-thorchain",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "description": "THORChain native cross-chain swaps for Any Wallet Kit: EVM deposits into the THORChain router and Tron sends to the inbound vault with a memo; standalone or as a provider of the swap2 router.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-swap2-layerswap",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Layerswap cross-chain transfers for Any Wallet Kit: from EVM through the pinned Layerswap Depository (call rebuilt byte for byte, receiver pinned), from Solana (the prepared transfer read instruction by instruction), TON and Tron (transfer with the swap's memo) and Bitcoin (a deposit address per swap), to any chain Layerswap serves — every swap read back and held to the request before a deposit is signed.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

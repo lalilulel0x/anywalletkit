@@ -1,5 +1,13 @@
 # @anywalletkit/protocol-staking-liquid-near
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+  - @anywalletkit/wallet-near@0.4.4
+
 ## 0.1.3
 
 ### Patch Changes

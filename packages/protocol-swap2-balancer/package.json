@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-swap2-balancer",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Balancer v2 same-chain swaps: routes suggested by the Balancer SOR API, priced and enforced on-chain by the Vault (queryBatchSwap \u2192 batchSwap with limits). The cp0x permissionless Balancer venue.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

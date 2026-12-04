@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-lending-mellow-evm",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "A simple package that lets @anywalletkit/wallet-evm wallet accounts use Mellow Core Vaults (Lido EarnETH / EarnUSD and any vault on the same contracts): supply through the sync or async deposit queue, redeem and claim through the redeem queue, read the position, fees, oracle reports and APY.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

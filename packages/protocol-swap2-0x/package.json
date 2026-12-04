@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-swap2-0x",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "0x Swap API v2 same-chain swaps for Any Wallet Kit: Permit2 quotes on Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche, BNB Smart Chain and Monad, settled through the 0x Settler read from the on-chain registry, with the Permit2 payload rebuilt and the transaction checked against the request before signing.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

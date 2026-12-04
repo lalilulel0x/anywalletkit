@@ -1,5 +1,12 @@
 # @anywalletkit/wallet-ton
 
+## 0.8.3
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+
 ## 0.8.2
 
 ### Patch Changes

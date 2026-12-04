@@ -1,5 +1,12 @@
 # @anywalletkit/protocol-staking-native-solana
 
+## 0.1.7
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+
 ## 0.1.6
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-staking-native-solana",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Native Solana staking for @anywalletkit/wallet-solana accounts: delegate SOL straight to the validators your app lists, through the Stake program. Seed-derived stake accounts (only the wallet signs, the position rebuilds from the wallet), exact activation status from StakeHistory, partial unstake by split, claim, re-delegate, merge, validator info with commission and APR, rewards per epoch.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

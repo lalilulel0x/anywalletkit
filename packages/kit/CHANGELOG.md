@@ -1,5 +1,13 @@
 # @anywalletkit/kit
 
+## 0.9.3
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+  - @anywalletkit/swap2-assets@0.3.0
+
 ## 0.9.2
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @anywalletkit/protocol-staking-native-monad
 
+## 0.2.7
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+
 ## 0.2.6
 
 ### Patch Changes

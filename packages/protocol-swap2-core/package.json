@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-swap2-core",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "The swap2 engine for Any Wallet Kit: one interface for swaps and bridges, quote binding, approvals, review gate, fee caps and status resume; providers plug in as separate packages.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

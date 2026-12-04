@@ -1,6 +1,6 @@
 {
   "name": "@anywalletkit/protocol-lending-aave-evm",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Aave v3 for @anywalletkit/wallet-evm accounts: supply, withdraw, borrow (variable rate) and repay on any Aave v3 market, native coin through WrappedTokenGatewayV3, one-transaction supply/repay with EIP-2612 permits, reserves with rates and caps, health factor and position. Only the PoolAddressesProvider is trusted; the Pool is read on-chain and cross-checked.",
   "license": "Apache-2.0",
   "homepage": "https://docs.anywallet.tech",

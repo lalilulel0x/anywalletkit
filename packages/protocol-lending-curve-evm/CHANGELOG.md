@@ -1,5 +1,12 @@
 # @anywalletkit/protocol-lending-curve-evm
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+
 ## 0.1.1
 
 ### Patch Changes

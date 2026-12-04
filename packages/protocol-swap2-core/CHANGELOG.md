@@ -1,5 +1,25 @@
 # @anywalletkit/protocol-swap2-core
 
+## 0.19.0
+
+### Minor Changes
+
+- 27f804e: Fix: a swap through an `ownGasEstimate` provider no longer goes out with the wallet's own estimate and its small headroom, which ran out of gas on routes through oracle-priced pools. Measured on Ethereum on 2026-12-04, KyberSwap, 19 WETH → USDC, three execution quotes in a row: sent with the wallet's estimate × 1.2, at limits of 1 187 136 and 2 882 809, two ran out of gas and reverted as "Call failed". The third, at 4 316 655, used 2 864 620. `eth_estimateGas` never fails for lack of gas, so the dry run passed each time.
+  
+  Such a call now goes out with an explicit limit: `max(the dry run's estimate, txRequest.venueGas) × 1.3 + 100 000` (`ownGasLimit`). Above 10 000 000 (`OWN_GAS_LIMIT_MAX`; 30 000 000 on Monad, its per-transaction limit, `ownGasLimitMax`) the swap is refused as `policy_refused`, nothing sent. The native-gas check prices that limit: before the first approval when it can be told then (from the estimate, or with approvals pending from the venue's figure, the lowest the limit can be), and again right before the broadcast. If the balance falls short there, the swap is refused (`Swap2InsufficientGasError`) and the approval is taken back. The providers are KyberSwap, 0x (native sales and Permit2 calls), Uniswap, the CoW eth-flow order and the Layerswap Depository call.
+  
+  - New optional `TxRequest.venueGas` / `UnsignedTx.venueGas`: the venue's own figure for the call's gas, a decimal string from 21 000 to 10 000 000 (`validVenueGas`). It is a floor, never a ceiling: the limit is never below the account's estimate, and the figure never stands in for an estimate. A build must carry the quote's value unchanged, and a deposit-address build may not add one. A swap2 server seals a valid one with the quote and drops an invalid one.
+  - The estimate comes from the account's `quoteSendTransaction` (`gas`, which wallet-evm now reports). An account that does not report it keeps the earlier behaviour: no limit passed, its own estimate decides. A Permit2 call of a provider without `ownGasEstimate` keeps the earlier behaviour too. Providers without `ownGasEstimate` are unchanged.
+  - `remoteProvider({ownGasEstimate: true})` (and `RemotePins.ownGasEstimate`) declares the flag on a stub, so its calls are sent this way, never with a backend's quoted limit.
+  
+  What changes for an app: the balance must cover the limit × the fee cap, so a native "max" swap must leave more for gas. A kit `maxFee` policy and wallet-evm's `transactionMaxFee` now price the explicit limit. On Monad, which charges the whole gas limit, such swaps cost that limit. A call that needs more than about 7.6 million gas is refused.
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+  - @anywalletkit/swap2-assets@0.3.0
+
 ## 0.18.0
 
 ### Minor Changes

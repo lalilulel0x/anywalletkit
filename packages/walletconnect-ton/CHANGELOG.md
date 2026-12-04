@@ -1,5 +1,11 @@
 # @anywalletkit/walletconnect-ton
 
+## 0.1.3
+
+### Patch Changes
+
+- @anywalletkit/wallet-ton@0.8.3
+
 ## 0.1.2
 
 ### Patch Changes

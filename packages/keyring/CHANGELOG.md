@@ -1,5 +1,12 @@
 # @anywalletkit/keyring
 
+## 0.3.12
+
+### Patch Changes
+
+- Updated dependencies [27f804e]
+  - @anywalletkit/core@0.10.0
+
 ## 0.3.11
 
 ### Patch Changes
