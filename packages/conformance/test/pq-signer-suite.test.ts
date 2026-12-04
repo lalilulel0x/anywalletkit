@@ -52,12 +52,70 @@ describe('describePqSigner catches a signer that breaks a promise', () => {
     })
   }
 
-  // Each of these kept the secret readable in a way the first version of the suite did not see.
-  for (const leak of ['property', 'numbers', 'buffer', 'base64', 'json', 'getter', 'accessor', 'map', 'after-sign']) {
+  // Second audit, 2026-12-04: signers that passed the suite as it was, one per run.
+  const defects: Array<[defect: string, what: string, failing: RegExp, saying: RegExp]> = [
+    ['wrongFromThirdSignature', 'is right twice and then signs under another key', /keeps one key over several signatures/, /signature 3, of another message/],
+    ['keyChangesAfterSign', 'moves to a new key after its first signature', /keeps one key over several signatures/, /signature 2, of another message/],
+    ['sharesSignature', 'hands the same signature array out again', /keeps one key over several signatures/, /the first message again, after the others|a signature is a new array every time/],
+    ['wipesMessageOnSecondSign', "wipes the caller's message on a later signature", /signs: the signature verifies|keeps one key over several signatures/, /signing must not change the message/],
+    ['writesOptions', "writes into the caller's options", /signs: the signature verifies/, /signing must not change the options/],
+    ['writesOptionsOnRefusal', "writes into the caller's options when it refuses", /refuses a signature without a context/, /signing must not change the options/],
+    ['signsNonBytes', 'signs a message that is not a Uint8Array', /refuses a message that is not a Uint8Array/, /an array of numbers: expected a SignerError, and the call was answered/],
+    ['copiesThroughIterator', "copies the message through the array's own iterator", /signs the bytes the array holds/, /it signed what the methods answered/],
+    ['garbageInFlight', 'releases zeros when disposed while it signs', /a call in flight when dispose\(\) is called/, /must still be a right one/],
+    ['signsOnSecondTryAfterDispose', 'refuses once after dispose() and then signs', /dispose\(\) is idempotent and ends the signer/, /sign after dispose\(\), attempt 2: expected a SignerError, and the call was answered/],
+    ['publicKeyOnSecondTryAfterDispose', 'gives its public key again after dispose()', /dispose\(\) is idempotent and ends the signer/, /getPublicKey after dispose\(\), attempt 2: expected a SignerError/],
+    ['signsAfterDisposeOnceUsed', 'signs after dispose() once it has signed before', /dispose\(\) is idempotent and ends the signer/, /sign after a signature and dispose\(\), attempt 1: expected a SignerError/],
+  ]
+  for (const [defect, what, failing, saying] of defects) {
+    it(`a signer that ${what} fails the suite`, () => {
+      const r = run('PqSignerDefect.suite.ts', { PQ_TOY_DEFECT: defect })
+      expect(r.passed, r.output).toBe(false)
+      expect(r.output).toMatch(failing)
+      expect(r.output).toMatch(saying)
+    })
+  }
+  it('the same signer without a defect passes', () => {
+    const r = run('PqSignerDefect.suite.ts', { PQ_TOY_DEFECT: '' })
+    expect(r.passed, r.output).toBe(true)
+  })
+
+  // Each of these kept the secret readable in a way an earlier version of the suite did not see.
+  const leaks: Array<[leak: string, where: RegExp]> = [
+    ['property', /the signer before it signs/],
+    ['numbers', /the signer before it signs/],
+    ['buffer', /the signer before it signs/],
+    ['base64', /the signer before it signs/],
+    ['json', /the signer before it signs/],
+    ['getter', /the signer before it signs/],
+    ['accessor', /the signer before it signs/],
+    ['map', /the signer before it signs/],
+    ['after-sign', /the signer after it signed/],
+    // Second audit, 2026-12-04.
+    ['symbol', /the signer before it signs/],
+    ['tail', /from byte 16\) are readable from the signer before it signs/],
+    ['shifted-base64', /the signer before it signs/],
+    ['colon-hex', /the signer before it signs/],
+    ['decimal', /the signer before it signs/],
+    ['latin1', /the signer before it signs/],
+    ['bigint', /the signer before it signs/],
+    ['deep', /the signer before it signs/],
+    ['key-name', /the signer before it signs/],
+    ['inspect', /the signer before it signs/],
+    ['to-string', /the signer before it signs/],
+    ['public-key-buffer', /the public key it returns, or the buffer behind it/],
+    ['signature-buffer', /the signature it returns, or the buffer behind it/],
+    ['after-refusal', /the signer after it refused/],
+    ['error', /an error it throws/],
+    ['error-cause', /an error it throws/],
+    ['error-after-dispose', /an error it throws/],
+  ]
+  for (const [leak, where] of leaks) {
     it(`a signer whose secret is readable (${leak}) fails the suite`, () => {
       const r = run('PqSignerLeak.suite.ts', { PQ_TOY_LEAK: leak })
       expect(r.passed, r.output).toBe(false)
       expect(r.output).toMatch(/shows no secret/)
+      expect(r.output).toMatch(where)
     })
   }
   it('the same signer without the leak passes', () => {
