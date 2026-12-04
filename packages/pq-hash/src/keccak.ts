@@ -24,3 +24,26 @@ export function toHex(bytes: Uint8Array): string {
   for (const b of bytes) s += b.toString(16).padStart(2, '0')
   return s
 }
+
+const TYPED_ARRAY = Object.getPrototypeOf(Uint8Array.prototype) as object
+const tagOf = Object.getOwnPropertyDescriptor(TYPED_ARRAY, Symbol.toStringTag)!.get as (this: unknown) => string | undefined
+
+/**
+ * A plain copy of the bytes of a `Uint8Array` (a Node `Buffer` and any subclass included), or
+ * `undefined` for anything else: another typed array, an array of numbers, a Proxy, a detached
+ * buffer.
+ *
+ * It reads the array's own storage and nothing a caller can put on the object. `instanceof`, a
+ * `length` property, `subarray`, `buffer` and the iterator (which `Uint8Array.from` copies through)
+ * can all be replaced on an object or on its prototype, so none of them says what the bytes are.
+ * Everything in this package that checks bytes and then uses them works on a copy made here, so
+ * what was checked is what is used.
+ */
+export function plainBytes(value: unknown): Uint8Array | undefined {
+  try {
+    if (tagOf.call(value) !== 'Uint8Array') return undefined
+    return new Uint8Array(value as Uint8Array)
+  } catch {
+    return undefined
+  }
+}

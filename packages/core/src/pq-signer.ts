@@ -97,57 +97,80 @@ export interface ExternalPqSignerOptions {
   dispose?: () => void
 }
 
+const TYPED_ARRAY = Object.getPrototypeOf(Uint8Array.prototype) as object
+const tagOf = Object.getOwnPropertyDescriptor(TYPED_ARRAY, Symbol.toStringTag)!.get as (this: unknown) => string | undefined
+
+/**
+ * A plain copy of a `Uint8Array`'s own bytes, or `undefined` for anything else. It reads the
+ * array's storage: `Uint8Array.from` would copy through an iterator, and `instanceof`, `length`
+ * and `subarray` are properties, all of which a caller or a backend can replace on its object.
+ */
+function plainBytes(value: unknown): Uint8Array | undefined {
+  try {
+    if (tagOf.call(value) !== 'Uint8Array') return undefined
+    return new Uint8Array(value as Uint8Array)
+  } catch {
+    return undefined
+  }
+}
+
 /**
  * Wrap a signing callback (HSM, MPC, backend) as a {@link PqSigner}. The signature that comes back
  * is verified against `publicKey` before it is returned: a backend that answers with another key's
  * signature, or with a faulty one, does not get through. The backend gets copies of the message and
  * the options, and nothing is released once `dispose()` has been called, even for a call in flight.
+ *
+ * The options are read once, here: changing the object afterwards changes nothing. What is
+ * released is the signer's own copy of the bytes that were verified, not the backend's array.
  */
 export function externalPqSigner(options: ExternalPqSignerOptions): PqSigner {
-  if (!(options.publicKey instanceof Uint8Array)) throw new SignerError('A public key is a Uint8Array.')
+  const { algorithm, version, lifetime, verify, sign, onSign, dispose } = options
   // A real copy: `slice()` of a Node Buffer is a view of the caller's memory.
-  const publicKey = Uint8Array.from(options.publicKey)
+  const publicKey = plainBytes(options.publicKey)
+  if (!publicKey) throw new SignerError('A public key is a Uint8Array.')
+  if (typeof verify !== 'function' || typeof sign !== 'function') throw new SignerError('An external signer needs a verifier and a signing callback.')
   let disposed = false
   let count = 0n
   const alive = (): void => {
     if (disposed) throw new SignerError('This signer has been disposed.')
   }
-  return {
-    kind: 'external',
-    algorithm: options.algorithm,
-    version: options.version,
-    lifetime: options.lifetime,
+  return Object.freeze({
+    kind: 'external' as const,
+    algorithm,
+    version,
+    lifetime,
     async getPublicKey() {
       alive()
-      return Uint8Array.from(publicKey)
+      return new Uint8Array(publicKey)
     },
-    async sign(message, signOptions) {
+    async sign(message: Uint8Array, signOptions: PqSignOptions) {
       alive()
       const context: unknown = signOptions?.context
       if (typeof context !== 'string' || context === '') throw new SignerError('A post-quantum signature needs a context.')
-      if (!(message instanceof Uint8Array)) throw new SignerError('A message to sign is a Uint8Array.')
       // Copies: the caller keeps running while the backend is asked, and what is released has to be
       // a signature of what was asked for, under the options that were given.
-      const asked = Uint8Array.from(message)
+      const asked = plainBytes(message)
+      if (!asked) throw new SignerError('A message to sign is a Uint8Array.')
       const askedOptions: PqSignOptions = Object.freeze({ ...signOptions, context })
       count += 1n
-      await options.onSign?.(count)
+      await onSign?.(count)
       alive()
-      const signature = await options.sign(Uint8Array.from(asked), askedOptions)
+      // The backend's answer is copied once. The copy is what is verified and what is released.
+      const signature = plainBytes(await sign(new Uint8Array(asked), askedOptions))
       alive()
       let ok = false
       try {
-        ok = signature instanceof Uint8Array && options.verify(publicKey, asked, signature)
+        ok = signature !== undefined && verify(new Uint8Array(publicKey), new Uint8Array(asked), new Uint8Array(signature)) === true
       } catch {
         ok = false
       }
-      if (!ok) throw new SignerError(`External signer returned a signature that does not verify against its public key ('${options.algorithm}').`)
+      if (!ok || !signature) throw new SignerError(`External signer returned a signature that does not verify against its public key ('${algorithm}').`)
       return signature
     },
     dispose() {
       if (disposed) return
       disposed = true
-      options.dispose?.()
+      dispose?.()
     },
-  }
+  })
 }

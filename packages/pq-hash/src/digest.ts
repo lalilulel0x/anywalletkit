@@ -8,11 +8,13 @@
  *            ‖ keccak256(chain) ‖ keccak256(account) ‖ uint256(nonce) ‖ keccak256(payload) )
  *
  * Five 32-byte words, so a contract on any chain can rebuild it with one Keccak call per field.
+ * An EVM account is hashed in lowercase (`canonicalAccount`); any other account as it is written.
  * The signer refuses a 'vault' or 'pq-message' signature over bytes this module did not build.
  *
  * PROVISIONAL: a vault specification fixes the final layout (RFC 0001, section 7).
  */
-import { keccak256, uint256 } from './keccak.js'
+import { canonicalAccount } from './derive.js'
+import { keccak256, plainBytes, uint256 } from './keccak.js'
 
 /** What a digest is for. A signature for one domain is not valid for the other. */
 export type PqDigestDomain = 'vault' | 'pq-message'
@@ -43,7 +45,10 @@ export function pqDigest(input: PqDigestInput): Uint8Array {
   if (domain !== 'vault' && domain !== 'pq-message') throw new RangeError(`Unknown digest domain '${String(domain)}'.`)
   if (typeof chain !== 'string' || !/^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$/.test(chain)) throw new RangeError(`Not a CAIP-2 chain id: ${String(chain)}`)
   if (typeof account !== 'string' || account === '') throw new RangeError('A digest needs the account it acts for.')
-  const digest = keccak256(keccak256('anywalletkit/pq-digest/v1/', domain), keccak256(chain), keccak256(account), uint256(nonce), keccak256(payload))
+  if (typeof nonce !== 'bigint') throw new RangeError('A nonce is a bigint.')
+  const body = plainBytes(payload)
+  if (!body) throw new RangeError('A payload is a Uint8Array.')
+  const digest = keccak256(keccak256('anywalletkit/pq-digest/v1/', domain), keccak256(chain), keccak256(canonicalAccount(chain, account)), uint256(nonce), keccak256(body))
   BUILT.set(digest, { domain, chain, bytes: Uint8Array.from(digest) })
   return digest
 }
@@ -51,9 +56,11 @@ export function pqDigest(input: PqDigestInput): Uint8Array {
 /** What `bytes` was built for, when it is an array {@link pqDigest} returned and nobody wrote to it since. */
 function builtFor(bytes: Uint8Array): { domain: PqDigestDomain; chain: string } | undefined {
   const built = BUILT.get(bytes)
-  if (!built || bytes.length !== built.bytes.length) return undefined
+  // The array's own storage, not its `length` or its iterator: the same copy the signer signs.
+  const now = built && plainBytes(bytes)
+  if (!built || !now || now.length !== built.bytes.length) return undefined
   let diff = 0
-  for (let i = 0; i < built.bytes.length; i++) diff |= bytes[i]! ^ built.bytes[i]!
+  for (let i = 0; i < built.bytes.length; i++) diff |= now[i]! ^ built.bytes[i]!
   return diff === 0 ? built : undefined
 }
 

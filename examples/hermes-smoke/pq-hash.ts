@@ -31,7 +31,8 @@ export function smokePqHash(check: Check, note: (line: string) => void): void {
   }
   check('pq-hash: at least two vectors verified', verified >= 2, String(verified))
   const seed = bytes('5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4')
-  check('pq-hash: ERC-8499 derivation from the BIP-39 seed', hex(derivePqSecretSeed(seed, 'lean-sphincs')) === 'd6a83c77762fc5b588a1337ce62b0a40ff921896d838b8f5b181254fa852990f')
+  check('pq-hash: ERC-8499 derivation from the BIP-39 seed, EVM family', hex(derivePqSecretSeed(seed, 'lean-sphincs', 0, 'evm')) === 'e712ca37522c86b99bab4bbfda2851d9443c786eab25b460bde31ec45239752d')
+  check('pq-hash: ERC-8499 derivation from the BIP-39 seed, Tron family', hex(derivePqSecretSeed(seed, 'lean-sphincs', 0, 'tron')) === 'fc3b9d937470d9e83ec4941e4515a8431330eb3d6d06fbf23bb9fde95bd4c7f0')
   check('pq-hash: locked to testnets', PQ_TESTNET_ONLY && isPqChainAllowed('eip155:11155111') && !isPqChainAllowed('eip155:1'))
   const digest = pqDigest({ domain: 'vault', chain: 'eip155:1', account: '0x000000000000000000000000000000000000dEaD', nonce: 7n, payload: Uint8Array.of(1, 2, 3) })
   check('pq-hash: vault digest is 32 bytes', digest.length === 32)

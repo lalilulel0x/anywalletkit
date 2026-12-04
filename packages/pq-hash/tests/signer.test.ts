@@ -4,18 +4,21 @@ import { SignerError, pqAssumption } from '@anywalletkit/core'
 import {
   HBKD_VERSION,
   LEAN_SPHINCS,
-  LEAN_SPHINCS_KEY_TYPE,
+  LEAN_SPHINCS_KEY_TYPE_DRAFT,
+  PQ_CHAIN_FAMILIES,
   LeanSphincsSigner,
   derivePqSecretSeed,
   externalLeanSphincsSigner,
   isPqDigest,
   hbkdRoot,
   hbkdStatelessSeed,
+  leanSphincsKeyType,
   leanSphincsKeygen,
   leanSphincsSign,
   leanSphincsVerify,
   pqDigest,
   pqDigestChain,
+  pqFamilyOf,
   pqKeyType,
 } from '../src/index.js'
 
@@ -27,6 +30,8 @@ const txHash = new Uint8Array(32).fill(0xab)
 const SEPOLIA = 'eip155:11155111'
 /** Options of a transaction-hash signature on a testnet. */
 const frame = { context: 'evm-frame', chain: SEPOLIA }
+/** The secret seed of an account's key in a chain family (the EVM one unless named). */
+const secretOf = (account = 0, family: 'evm' | 'tron' = 'evm') => derivePqSecretSeed(SEED, 'lean-sphincs', account, family)
 
 // ERC-8499's own test vectors (its "Test Cases" section, as of ethereum/ERCs e4f5340).
 const ERC = {
@@ -78,22 +83,51 @@ describe('derivation from the BIP-39 seed: ERC-8499', () => {
   })
 
   // Expected values computed with Python's hmac, not with this package.
-  it('derives leanSPHINCS under the draft key type, one key per account', () => {
-    expect(LEAN_SPHINCS_KEY_TYPE).toBe('anywallet.tech/lean-sphincs/draft-0-testnet')
-    expect(pqKeyType('lean-sphincs')).toEqual({ keyType: LEAN_SPHINCS_KEY_TYPE, length: 32 })
-    expect(hex(derivePqSecretSeed(ERC.S, 'lean-sphincs'))).toBe('a6f9b1074acfae402f9c20da6b81264eaf4fffb6e12b21c6eb347e95cca8e21f')
-    expect(hex(derivePqSecretSeed(ERC.S, 'lean-sphincs', 1))).toBe('dca7ca0ccaf7ed3422b39a9bda8dbb432138de76b8d834eea0928c73e01660fe')
-    expect(hex(derivePqSecretSeed(SEED, 'lean-sphincs'))).toBe('d6a83c77762fc5b588a1337ce62b0a40ff921896d838b8f5b181254fa852990f')
+  it('derives leanSPHINCS under one draft key type per chain family: seven keys for an account', () => {
+    expect(LEAN_SPHINCS_KEY_TYPE_DRAFT).toBe('anywallet.tech/lean-sphincs/draft-0-testnet')
+    expect(PQ_CHAIN_FAMILIES).toEqual(['evm', 'solana', 'ton', 'tron', 'btc', 'near', 'zcash'])
+    expect(leanSphincsKeyType('evm')).toBe('anywallet.tech/lean-sphincs/draft-0-testnet/evm')
+    expect(pqKeyType('lean-sphincs', 'tron')).toEqual({ keyType: 'anywallet.tech/lean-sphincs/draft-0-testnet/tron', length: 32 })
+    const expected = {
+      evm: '459811f5c2a598e8e378d6126531bb2bc8616e77fd409a280b9ebfd8e105ab03',
+      solana: 'd7841a366bd7f598fc5fd8954b245913b8cd6a2d627b57c526e8c42d3eb54aea',
+      ton: '9a812c847e20f6dc81dfc9e99079a0c222b431cb7b6886a1b30d1640e74fdf42',
+      tron: '71972dd0beb705e6a21d540c74bd5edd666f71b19f9b6fc1f4f514ef34701c2d',
+      btc: '6fda8a659bf94b2908f4ab618fb7fbec11e640385f8863cb83cb240bd36ff1df',
+      near: '791e138e30d3e57f139f5bf411b144740bfbb93bc4419f564fe5334399f55236',
+      zcash: 'f1b58f46da75109a070b0525f5021770d832920fe43ed8223cd2b11cd8e56cfb',
+    }
+    for (const family of PQ_CHAIN_FAMILIES) expect(hex(derivePqSecretSeed(ERC.S, 'lean-sphincs', 0, family)), family).toBe(expected[family])
+    expect(hex(derivePqSecretSeed(ERC.S, 'lean-sphincs', 1, 'evm'))).toBe('552d93935c8dcbe2851634db2005912063ac3875ad86456e224783fa69cc386f')
+    expect(hex(derivePqSecretSeed(SEED, 'lean-sphincs', 0, 'evm'))).toBe('e712ca37522c86b99bab4bbfda2851d9443c786eab25b460bde31ec45239752d')
+    expect(hex(derivePqSecretSeed(SEED, 'lean-sphincs', 0, 'tron'))).toBe('fc3b9d937470d9e83ec4941e4515a8431330eb3d6d06fbf23bb9fde95bd4c7f0')
+    // The key type the first draft used, with no family in it, names no key any more.
+    expect(Object.values(expected)).not.toContain('a6f9b1074acfae402f9c20da6b81264eaf4fffb6e12b21c6eb347e95cca8e21f')
+  })
+
+  it('needs a chain family for leanSPHINCS, and takes none for the key types of the ERC', () => {
+    expect(() => derivePqSecretSeed(SEED, 'lean-sphincs')).toThrow(/one chain family/)
+    expect(() => pqKeyType('lean-sphincs')).toThrow(RangeError)
+    for (const family of ['EVM', 'eip155', 'bitcoin', '', 'evm/x', '__proto__', 0, null]) expect(() => leanSphincsKeyType(family as never), String(family)).toThrow(RangeError)
+    expect(() => derivePqSecretSeed(SEED, 'slh-dsa-sha2-128s', 0, 'evm')).toThrow(/no chain family/)
+  })
+
+  it('reads the family of a chain from its CAIP-2 namespace', () => {
+    expect(['eip155:11155111', 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1', 'ton:-3', 'tron:nile', 'bip122:00000000da84f2bafbbc53dee25a72ae', 'near:testnet', 'zcash:testnet'].map(pqFamilyOf)).toEqual(PQ_CHAIN_FAMILIES)
+    expect(pqFamilyOf('bitcoin:testnet')).toBe('btc')
+    for (const chain of ['cosmos:cosmoshub-4', 'EIP155:1', ' eip155:1', '', 'constructor:1', '__proto__:1', 'toString', 1, null, undefined]) expect(pqFamilyOf(chain as never), String(chain)).toBeUndefined()
   })
 
   it('derives no lattice key, and takes only a 64-byte BIP-39 seed', () => {
     expect(() => derivePqSecretSeed(SEED, 'ml-dsa-65')).toThrow(/hash-based keys only/)
-    expect(() => derivePqSecretSeed(SEED.slice(0, 32), 'lean-sphincs')).toThrow(/64 bytes/)
+    expect(() => derivePqSecretSeed(SEED.slice(0, 32), 'lean-sphincs', 0, 'evm')).toThrow(/64 bytes/)
+    expect(() => derivePqSecretSeed(Array.from(SEED) as never, 'lean-sphincs', 0, 'evm')).toThrow(/64 bytes/)
   })
 })
 
 describe('LeanSphincsSigner', () => {
-  const signer = LeanSphincsSigner.fromSeed(SEED)
+  const signer = LeanSphincsSigner.fromSeed(SEED, 'evm')
+  const tron = LeanSphincsSigner.fromSeed(SEED, 'tron')
 
   it('is a hash-based PqSigner with the pinned version and limit', async () => {
     expect(signer.kind).toBe('seed')
@@ -113,35 +147,33 @@ describe('LeanSphincsSigner', () => {
   })
 
   it('computes its public key from the seed, and only compares a stored one', async () => {
-    expect(hex(signer.publicKey)).toBe(hex(leanSphincsKeygen(derivePqSecretSeed(SEED, 'lean-sphincs')).publicKey))
-    const checked = LeanSphincsSigner.fromSeed(SEED, 0, signer.publicKey)
+    expect(hex(signer.publicKey)).toBe(hex(leanSphincsKeygen(secretOf()).publicKey))
+    const checked = LeanSphincsSigner.fromSeed(SEED, 'evm', 0, signer.publicKey)
     expect(hex(checked.publicKey)).toBe(hex(signer.publicKey))
     expect(leanSphincsVerify(signer.publicKey, txHash, await checked.sign(txHash, frame))).toBe(true)
   })
 
-  it('makes no signer when the stored public key is not the key of the seed', () => {
+  it('makes no signer when the stored public key is not the key of the seed, the account and the family', () => {
     const flipped = signer.publicKey.slice()
     flipped[31] = flipped[31]! ^ 1
-    const other = LeanSphincsSigner.fromSeed(SEED, 1)
-    for (const stored of [new Uint8Array(32), flipped, other.publicKey, signer.publicKey.slice(0, 31)]) {
-      expect(() => LeanSphincsSigner.fromSeed(SEED, 0, stored)).toThrow(/not the key of this seed/)
+    const other = LeanSphincsSigner.fromSeed(SEED, 'evm', 1)
+    for (const stored of [new Uint8Array(32), flipped, other.publicKey, tron.publicKey, signer.publicKey.slice(0, 31)]) {
+      expect(() => LeanSphincsSigner.fromSeed(SEED, 'evm', 0, stored)).toThrow(/not the key of this seed/)
     }
-    expect(() => LeanSphincsSigner.fromSeed(SEED, 1, signer.publicKey)).toThrow(SignerError)
-    // The seed a refused signer was given is wiped: it took ownership.
-    const secretSeed = derivePqSecretSeed(SEED, 'lean-sphincs')
-    expect(() => LeanSphincsSigner.fromSecretSeed(secretSeed, flipped)).toThrow(SignerError)
-    expect(secretSeed.every((b) => b === 0)).toBe(true)
+    expect(() => LeanSphincsSigner.fromSeed(SEED, 'evm', 1, signer.publicKey)).toThrow(SignerError)
+    expect(() => LeanSphincsSigner.fromSeed(SEED, 'tron', 0, signer.publicKey)).toThrow(SignerError)
+    expect(() => LeanSphincsSigner.fromSecretSeed(secretOf(), 'evm', flipped)).toThrow(SignerError)
   })
 
   // Found by the maintainers while porting: stored `{ publicKey, topTree }` used to be trusted, and
   // a pair that matched each other but not the seed gave signatures under the wrong key.
   it('takes no top tree and no public key from stored data', async () => {
-    const foreign = leanSphincsKeygen(derivePqSecretSeed(SEED, 'lean-sphincs', 7))
-    expect(() => LeanSphincsSigner.fromSeed(SEED, 0, foreign as never)).toThrow(/not the key of this seed/)
-    expect(() => LeanSphincsSigner.fromSeed(SEED, 0, { publicKey: signer.publicKey, topTree: foreign.topTree } as never)).toThrow(SignerError)
+    const foreign = leanSphincsKeygen(secretOf(7))
+    expect(() => LeanSphincsSigner.fromSeed(SEED, 'evm', 0, foreign as never)).toThrow(/not the key of this seed/)
+    expect(() => LeanSphincsSigner.fromSeed(SEED, 'evm', 0, { publicKey: signer.publicKey, topTree: foreign.topTree } as never)).toThrow(SignerError)
     // Whatever a signer is built with, what it signs verifies under the key of its seed.
-    const again = LeanSphincsSigner.fromSeed(SEED)
-    expect(hex(await again.sign(txHash, frame))).toBe(hex(leanSphincsSign(derivePqSecretSeed(SEED, 'lean-sphincs'), txHash)))
+    const again = LeanSphincsSigner.fromSeed(SEED, 'evm')
+    expect(hex(await again.sign(txHash, frame))).toBe(hex(leanSphincsSign(secretOf(), txHash)))
   })
 
   it('needs a context, and 32 bytes', async () => {
@@ -151,24 +183,25 @@ describe('LeanSphincsSigner', () => {
   })
 
   it("signs a 'vault' or 'pq-message' only over a digest built by pqDigest", async () => {
-    await expect(signer.sign(txHash, { context: 'vault' })).rejects.toThrow(/pqDigest/)
+    await expect(tron.sign(txHash, { context: 'vault' })).rejects.toThrow(/pqDigest/)
     const digest = pqDigest({ domain: 'vault', chain: 'tron:nile', account: 'TXYZ', nonce: 0n, payload: Uint8Array.of(1, 2, 3) })
     // A copy has the same bytes but did not come from the helper.
-    await expect(signer.sign(digest.slice(), { context: 'vault' })).rejects.toThrow(/pqDigest/)
-    expect(leanSphincsVerify(signer.publicKey, digest, await signer.sign(digest, { context: 'vault' }))).toBe(true)
+    await expect(tron.sign(digest.slice(), { context: 'vault' })).rejects.toThrow(/pqDigest/)
+    expect(leanSphincsVerify(tron.publicKey, digest, await tron.sign(digest, { context: 'vault' }))).toBe(true)
   })
 
   // The next four were found by an independent review of the rules around signing.
   it('signs a digest only with the bytes pqDigest gave it, and only in its own context', async () => {
     const fields = { domain: 'vault', chain: 'tron:nile', account: 'TXYZ', nonce: 0n, payload: Uint8Array.of(1, 2, 3) } as const
     const digest = pqDigest(fields)
-    await expect(signer.sign(digest, { context: 'pq-message' })).rejects.toThrow(/built by pqDigest for 'vault'/)
-    await expect(signer.sign(digest, frame)).rejects.toThrow(/signed in the 'vault' context/)
+    await expect(tron.sign(digest, { context: 'pq-message' })).rejects.toThrow(/built by pqDigest for 'vault'/)
+    const message = pqDigest({ ...fields, domain: 'pq-message', chain: SEPOLIA, account: '0x' + '11'.repeat(20) })
+    await expect(signer.sign(message, frame)).rejects.toThrow(/signed in the 'pq-message' context/)
     // Writing to the array ends it as a digest: its chain would no longer say what the bytes are for.
     digest.set(pqDigest({ ...fields, chain: 'tron:0x2b6653dc' }))
     expect(isPqDigest(digest)).toBe(false)
     expect(pqDigestChain(digest)).toBeUndefined()
-    await expect(signer.sign(digest, { context: 'vault' })).rejects.toThrow(/pqDigest/)
+    await expect(tron.sign(digest, { context: 'vault' })).rejects.toThrow(/pqDigest/)
     // A field that changes its answer is read once: the chain remembered is the chain hashed.
     let reads = 0
     const shifty = { ...fields, get chain() { return reads++ === 0 ? 'tron:nile' : 'tron:0x2b6653dc' } }
@@ -197,42 +230,58 @@ describe('LeanSphincsSigner', () => {
     expect(hex(signer.publicKey)).toBe(expected)
   })
 
-  it('fails closed, as a SignerError, when the seed it was given is changed under it', async () => {
-    const secretSeed = derivePqSecretSeed(SEED, 'lean-sphincs', 4)
-    const own = LeanSphincsSigner.fromSecretSeed(secretSeed)
+  // The maintainers' second note: `fromSecretSeed` used to keep the caller's array, so the caller held a
+  // live reference to the secret of a running signer and could change it under the signer.
+  it('keeps a copy of the secret seed it is given: the caller holds nothing of the signer', async () => {
+    const secretSeed = secretOf(4)
+    const before = hex(secretSeed)
+    const own = LeanSphincsSigner.fromSecretSeed(secretSeed, 'evm')
+    expect(hex(secretSeed)).toBe(before) // not changed, not wiped: it is the caller's
+    const expected = hex(leanSphincsSign(secretOf(4), txHash))
     secretSeed.fill(1)
-    await expect(own.sign(txHash, frame)).rejects.toThrow(/was changed/)
+    expect(hex(await own.sign(txHash, frame))).toBe(expected)
+    secretSeed.fill(0)
+    expect(hex(await own.sign(txHash, frame))).toBe(expected)
+    expect(hex(own.publicKey)).toBe(hex(leanSphincsKeygen(secretOf(4)).publicKey))
+    // A Node Buffer's memory is not shared either.
+    const buffer = Buffer.from(secretOf(4))
+    const fromBuffer = LeanSphincsSigner.fromSecretSeed(buffer, 'evm')
+    buffer.fill(9)
+    expect(hex(await fromBuffer.sign(txHash, frame))).toBe(expected)
   })
 
   it('shows no secret to JSON, inspect or Object.keys', () => {
-    const secret = hex(derivePqSecretSeed(SEED, 'lean-sphincs'))
+    const secret = hex(secretOf())
     for (const view of [JSON.stringify(signer), inspect(signer, { depth: 5, showHidden: true }), Object.keys(signer).join()]) {
       expect(view).not.toContain(secret)
       expect(view).not.toContain(secret.slice(0, 16))
     }
-    expect(JSON.parse(JSON.stringify(signer))).toEqual({ kind: 'seed', algorithm: 'lean-sphincs', version: signer.version, derivation: HBKD_VERSION, keyType: LEAN_SPHINCS_KEY_TYPE, account: 0, publicKey: hex(signer.publicKey) })
+    expect(JSON.parse(JSON.stringify(signer))).toEqual({ kind: 'seed', algorithm: 'lean-sphincs', version: signer.version, family: 'evm', derivation: HBKD_VERSION, keyType: leanSphincsKeyType('evm'), account: 0, publicKey: hex(signer.publicKey) })
   })
 
-  it('dispose() zeroizes the seed it owns and ends the signer', async () => {
-    const secretSeed = derivePqSecretSeed(SEED, 'lean-sphincs', 3)
-    const own = LeanSphincsSigner.fromSecretSeed(secretSeed)
+  it('dispose() ends the signer, and leaves the caller its own array', async () => {
+    const secretSeed = secretOf(3)
+    const before = hex(secretSeed)
+    const own = LeanSphincsSigner.fromSecretSeed(secretSeed, 'evm')
     own.dispose()
     own.dispose()
-    expect(secretSeed.every((b) => b === 0)).toBe(true)
+    expect(hex(secretSeed)).toBe(before)
     await expect(own.sign(txHash, frame)).rejects.toThrow(/disposed/)
     await expect(own.getPublicKey()).rejects.toThrow(/disposed/)
-    expect(() => LeanSphincsSigner.fromSecretSeed(new Uint8Array(31))).toThrow(SignerError)
+    expect(() => LeanSphincsSigner.fromSecretSeed(new Uint8Array(31), 'evm')).toThrow(SignerError)
+    expect(() => LeanSphincsSigner.fromSecretSeed(Array.from(secretSeed) as never, 'evm')).toThrow(SignerError)
+    expect(() => LeanSphincsSigner.fromSecretSeed(undefined as never, 'evm')).toThrow(SignerError)
   })
 })
 
 describe('externalLeanSphincsSigner', () => {
-  const secret = derivePqSecretSeed(SEED, 'lean-sphincs', 1)
-  const other = derivePqSecretSeed(SEED, 'lean-sphincs', 2)
+  const secret = secretOf(1)
+  const other = secretOf(2)
   const { publicKey, topTree } = leanSphincsKeygen(secret)
 
   it('releases a signature of its key and counts signatures', async () => {
     const counts: bigint[] = []
-    const signer = externalLeanSphincsSigner({ publicKey, sign: async (m) => leanSphincsSign(secret, m, topTree), onSign: (n) => void counts.push(n) })
+    const signer = externalLeanSphincsSigner({ publicKey, family: 'evm', sign: async (m) => leanSphincsSign(secret, m, topTree), onSign: (n) => void counts.push(n) })
     expect(signer.kind).toBe('external')
     expect((await signer.sign(txHash, frame)).length).toBe(LEAN_SPHINCS.signatureBytes)
     await signer.sign(txHash, frame)
@@ -240,14 +289,14 @@ describe('externalLeanSphincsSigner', () => {
   })
 
   it("refuses another key's signature, garbage, and anything after a budget stop", async () => {
-    const wrongKey = externalLeanSphincsSigner({ publicKey, sign: async (m) => leanSphincsSign(other, m) })
+    const wrongKey = externalLeanSphincsSigner({ publicKey, family: 'evm', sign: async (m) => leanSphincsSign(other, m) })
     await expect(wrongKey.sign(txHash, frame)).rejects.toThrow(/does not verify/)
-    const garbage = externalLeanSphincsSigner({ publicKey, sign: async () => new Uint8Array(LEAN_SPHINCS.signatureBytes) })
+    const garbage = externalLeanSphincsSigner({ publicKey, family: 'evm', sign: async () => new Uint8Array(LEAN_SPHINCS.signatureBytes) })
     await expect(garbage.sign(txHash, frame)).rejects.toThrow(/does not verify/)
-    const budget = externalLeanSphincsSigner({ publicKey, sign: async (m) => leanSphincsSign(secret, m, topTree), onSign: (n) => { if (n > 1n) throw new SignerError('Signature budget used up: rotate the key.') } })
+    const budget = externalLeanSphincsSigner({ publicKey, family: 'evm', sign: async (m) => leanSphincsSign(secret, m, topTree), onSign: (n) => { if (n > 1n) throw new SignerError('Signature budget used up: rotate the key.') } })
     await budget.sign(txHash, frame)
     await expect(budget.sign(txHash, frame)).rejects.toThrow(/budget/)
-    await expect(budget.sign(txHash, { context: 'vault' })).rejects.toThrow(/pqDigest/)
+    await expect(budget.sign(txHash, { context: 'pq-message', chain: SEPOLIA })).rejects.toThrow(/pqDigest/)
   })
 
   it('asks the backend only for what passed the checks, and releases nothing after dispose', async () => {
@@ -256,7 +305,7 @@ describe('externalLeanSphincsSigner', () => {
       asked.push({ message: hex(m), options: { ...(o as object) } })
       return leanSphincsSign(secret, m, topTree)
     }
-    const signer = externalLeanSphincsSigner({ publicKey, sign: backend })
+    const signer = externalLeanSphincsSigner({ publicKey, family: 'evm', sign: backend })
     // The caller rewrites its own objects while the call is in flight.
     const message = txHash.slice()
     const options = { ...frame }
@@ -279,12 +328,12 @@ describe('externalLeanSphincsSigner', () => {
 
   it('keeps its own copy of the public key, also of a Node Buffer', async () => {
     const buffer = Buffer.from(publicKey)
-    const signer = externalLeanSphincsSigner({ publicKey: buffer, sign: async (m) => leanSphincsSign(secret, m, topTree) })
+    const signer = externalLeanSphincsSigner({ publicKey: buffer, family: 'evm', sign: async (m) => leanSphincsSign(secret, m, topTree) })
     const handed = await signer.getPublicKey()
     handed[0] = handed[0]! ^ 0xff
     buffer.fill(0)
     expect(hex(await signer.getPublicKey())).toBe(hex(publicKey))
     expect((await signer.sign(txHash, frame)).length).toBe(LEAN_SPHINCS.signatureBytes)
-    expect(() => externalLeanSphincsSigner({ publicKey: 'a'.repeat(32) as never, sign: async () => new Uint8Array(0) })).toThrow(SignerError)
+    expect(() => externalLeanSphincsSigner({ publicKey: 'a'.repeat(32) as never, family: 'evm', sign: async () => new Uint8Array(0) })).toThrow(SignerError)
   })
 })

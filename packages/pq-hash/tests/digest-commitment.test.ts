@@ -38,10 +38,11 @@ describe('pqDigest', () => {
 
 describe('binding commitment', () => {
   const key = (n: number) => new Uint8Array(32).fill(n)
+  // One chain family per commitment: three accounts of the EVM family.
   const bindings: PqBinding[] = [
     { chain: 'eip155:11155111', address: '0x9858EfFD232B4033E47d90003D41EC34EcaEda94', version: 'lean-sphincs/v0+c4474ed', publicKey: key(1) },
-    { chain: 'bip122:00000000da84f2bafbbc53dee25a72ae', address: 'tb1qcr8te4kr609gcawutmrza0j4xv80jy8zmfp6l0', version: 'lean-sphincs/v0+c4474ed', publicKey: key(2) },
-    { chain: 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1', address: 'HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk', version: 'lean-sphincs/v0+c4474ed', publicKey: key(3) },
+    { chain: 'eip155:84532', address: '0x6fac4d18c912343bf86fa7049364dd4e424ab9c0', version: 'lean-sphincs/v0+c4474ed', publicKey: key(2) },
+    { chain: 'eip155:11155111', address: '0xb6716976a3ebe8d39aceb04372f22ff8e6802d7a', version: 'lean-sphincs/v0+c4474ed', publicKey: key(3) },
   ]
   const salt = new Uint8Array(32).fill(9)
 

@@ -17,18 +17,24 @@ const frame = { context: 'evm-frame', chain: 'eip155:11155111' }
 const vectors = reference.sign.filter((v) => v.seed === known.seed).map((v) => ({ name: v.name, message: bytes(v.message), signature: bytes(v.signature) }))
 const txHash = new Uint8Array(32).fill(0xab)
 
+const ACCOUNT = '0x9858effd232b4033e47d90003d41ec34ecaeda94'
+// Both signers hold the key of the EVM family.
 const refuses: PqSignerRefusal[] = [
   { name: 'a mainnet', message: txHash, options: { context: 'evm-frame', chain: 'eip155:1' } },
   { name: 'a network this package does not list', message: txHash, options: { context: 'evm-frame', chain: 'eip155:999999' } },
   { name: 'a transaction hash that does not say its chain', message: txHash, options: { context: 'evm-frame' } },
-  { name: "a 'vault' signature over bytes pqDigest did not build", message: txHash, options: { context: 'vault' } },
-  { name: 'a digest for a mainnet', message: pqDigest({ domain: 'vault', chain: 'tron:0x2b6653dc', account: 'TXYZ', nonce: 0n, payload: Uint8Array.of(1) }), options: { context: 'vault' } },
-  { name: 'a digest stated for another chain than it names', message: pqDigest({ domain: 'vault', chain: 'tron:nile', account: 'TXYZ', nonce: 0n, payload: Uint8Array.of(1) }), options: { context: 'vault', chain: 'near:testnet' } },
+  { name: 'a testnet of another chain family', message: txHash, options: { context: 'evm-frame', chain: 'tron:nile' } },
+  { name: 'a context its chain family does not have', message: pqDigest({ domain: 'vault', chain: 'tron:nile', account: 'TXYZ', nonce: 0n, payload: Uint8Array.of(1) }), options: { context: 'vault' } },
+  { name: "a 'pq-message' signature over bytes pqDigest did not build", message: txHash, options: { context: 'pq-message', chain: 'eip155:11155111' } },
+  { name: 'a digest for a mainnet', message: pqDigest({ domain: 'pq-message', chain: 'eip155:1', account: ACCOUNT, nonce: 0n, payload: Uint8Array.of(1) }), options: { context: 'pq-message' } },
+  { name: 'a digest stated for another chain than it names', message: pqDigest({ domain: 'pq-message', chain: 'eip155:11155111', account: ACCOUNT, nonce: 0n, payload: Uint8Array.of(1) }), options: { context: 'pq-message', chain: 'eip155:84532' } },
+  { name: 'a digest for a testnet of another chain family', message: pqDigest({ domain: 'pq-message', chain: 'near:testnet', account: 'alice.testnet', nonce: 0n, payload: Uint8Array.of(1) }), options: { context: 'pq-message' } },
+  { name: 'a digest in a transaction context', message: pqDigest({ domain: 'pq-message', chain: 'eip155:11155111', account: ACCOUNT, nonce: 0n, payload: Uint8Array.of(1) }), options: frame },
 ]
 const expected = { algorithm: 'lean-sphincs', version: LEAN_SPHINCS_VERSION, lifetime: LEAN_SPHINCS.lifetime, publicKey, signatureBytes: LEAN_SPHINCS.signatureBytes } as const
 
 describePqSigner('LeanSphincsSigner', {
-  create: () => LeanSphincsSigner.fromSecretSeed(secretSeed.slice()),
+  create: () => LeanSphincsSigner.fromSecretSeed(secretSeed, 'evm'),
   verify: leanSphincsVerify,
   signOptions: frame,
   expected: { ...expected, kind: 'seed' },
@@ -43,7 +49,7 @@ describePqSigner('externalLeanSphincsSigner', {
   create: () => {
     const held = secretSeed.slice()
     const { topTree } = leanSphincsKeygen(held)
-    return externalLeanSphincsSigner({ publicKey, sign: async (message) => leanSphincsSign(held, message, topTree), dispose: () => void held.fill(0) })
+    return externalLeanSphincsSigner({ publicKey, family: 'evm', sign: async (message) => leanSphincsSign(held, message, topTree), dispose: () => void held.fill(0) })
   },
   verify: leanSphincsVerify,
   signOptions: frame,

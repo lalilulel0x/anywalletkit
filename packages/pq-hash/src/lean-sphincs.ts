@@ -19,9 +19,10 @@
  * file matches; a changed specification gets a new version and new vectors.
  */
 import { keccakP } from '@noble/hashes/sha3.js'
+import { plainBytes } from './keccak.js'
 
 /** Parameters of the pinned leanSPHINCS set. */
-export const LEAN_SPHINCS = {
+export const LEAN_SPHINCS = Object.freeze({
   /** Hash output length in bytes. */
   n: 16,
   secretSeedBytes: 32,
@@ -32,7 +33,7 @@ export const LEAN_SPHINCS = {
   lifetime: 1n << 30n,
   /** Keccak-f permutations of one verification. */
   verifyPermutations: 515,
-} as const
+} as const)
 
 /** The pinned parameter set: scheme, format version and the EthLib commit of the vectors. */
 export const LEAN_SPHINCS_VERSION = 'lean-sphincs/v0+c4474ed'
@@ -263,8 +264,11 @@ function position(index: number, layer: number): [tree: number, leaf: number] {
   return [0, index >>> 16]
 }
 
-function assertLength(what: string, bytes: Uint8Array, length: number): void {
-  if (!(bytes instanceof Uint8Array) || bytes.length !== length) throw new RangeError(`leanSPHINCS: ${what} must be ${length} bytes.`)
+/** A copy of `bytes` to work on: the caller's object is read once and cannot change under the computation. */
+function bytesOf(what: string, bytes: Uint8Array, length: number): Uint8Array {
+  const copy = plainBytes(bytes)
+  if (!copy || copy.length !== length) throw new RangeError(`leanSPHINCS: ${what} must be ${length} bytes in a Uint8Array.`)
+  return copy
 }
 
 /** Result of {@link leanSphincsKeygen}. */
@@ -281,9 +285,9 @@ export interface LeanSphincsPublic {
  * signs computes it again from the seed (see `LeanSphincsSigner`).
  */
 export function leanSphincsKeygen(secretSeed: Uint8Array): LeanSphincsPublic {
-  assertLength('the secret seed', secretSeed, LEAN_SPHINCS.secretSeedBytes)
+  const seed = bytesOf('the secret seed', secretSeed, 32)
   const h = new Hasher()
-  const k = expand(h, secretSeed)
+  const k = expand(h, seed)
   try {
     const levels = buildTree(h, k, TOP, 0)
     const publicKey = new Uint8Array(32)
@@ -293,6 +297,7 @@ export function leanSphincsKeygen(secretSeed: Uint8Array): LeanSphincsPublic {
     TOP_TREES.set(topTree, { pkSeed: k.pkSeed.slice(), levels })
     return { publicKey, topTree }
   } finally {
+    seed.fill(0)
     k.skPrf.fill(0)
     h.wipe()
   }
@@ -310,11 +315,11 @@ export function leanSphincsKeygen(secretSeed: Uint8Array): LeanSphincsPublic {
  * `leanSphincsKeygen` did not return for this seed in this session. Nothing is signed then.
  */
 export function leanSphincsSign(secretSeed: Uint8Array, message: Uint8Array, topTree?: LeanSphincsTopTree): Uint8Array {
-  assertLength('the secret seed', secretSeed, LEAN_SPHINCS.secretSeedBytes)
-  assertLength('the message', message, LEAN_SPHINCS.messageBytes)
+  const seed = bytesOf('the secret seed', secretSeed, 32)
+  message = bytesOf('the message', message, 32)
   const h = new Hasher()
-  const k = expand(h, secretSeed)
-  const secrets: Uint8Array[] = [k.skPrf]
+  const k = expand(h, seed)
+  const secrets: Uint8Array[] = [seed, k.skPrf]
   try {
     let top: Uint8Array[]
     if (topTree === undefined) {
@@ -420,12 +425,40 @@ export function leanSphincsSign(secretSeed: Uint8Array, message: Uint8Array, top
 
 /**
  * True when `signature` is a leanSPHINCS signature of the 32-byte `message` under `publicKey`.
- * Never throws: a malformed input is `false`. `stats.permutations` reports the Keccak-f count.
+ * Never throws: a malformed input is `false`. It verifies its own copies of the three arrays, read
+ * from their storage: a `length`, a `subarray` or a `buffer` put on an object changes nothing.
+ * `stats.permutations` reports the Keccak-f count: 515 for a signature that verifies, fewer when a
+ * check fails early, 0 for input that is not bytes of the right length. All inputs are public.
  */
 export function leanSphincsVerify(publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array, stats?: { permutations: number }): boolean {
-  if (!(publicKey instanceof Uint8Array) || !(message instanceof Uint8Array) || !(signature instanceof Uint8Array)) return false
-  if (publicKey.length !== 32 || message.length !== 32 || signature.length !== SIG_BYTES) return false
-  const h = new Hasher()
+  let permutations = 0
+  let ok = false
+  try {
+    const key = plainBytes(publicKey)
+    const signed = plainBytes(message)
+    const proof = plainBytes(signature)
+    if (key && signed && proof && key.length === 32 && signed.length === 32 && proof.length === SIG_BYTES) {
+      const h = new Hasher()
+      try {
+        ok = verify(h, key, signed, proof)
+      } finally {
+        permutations = h.permutations
+      }
+    }
+  } catch {
+    ok = false
+  }
+  if (stats) {
+    try {
+      stats.permutations = permutations
+    } catch {
+      // A caller's read-only object: the count is lost, the answer is not.
+    }
+  }
+  return ok
+}
+
+function verify(h: Hasher, publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean {
   const pkSeed = publicKey.subarray(0, N)
   const pkRoot = publicKey.subarray(N)
   h.setPublicSeed(pkSeed)
@@ -491,13 +524,6 @@ export function leanSphincsVerify(publicKey: Uint8Array, message: Uint8Array, si
       merge((leaf >> z) & 1)
     }
     current = node.slice()
-  }
-  if (stats) {
-    try {
-      stats.permutations = h.permutations
-    } catch {
-      // A caller's read-only object: the count is lost, the answer is not.
-    }
   }
   let diff = 0
   for (let i = 0; i < N; i++) diff |= current[i]! ^ pkRoot[i]!
